@@ -38,7 +38,7 @@ public class TileEntityTurretHoward extends TileEntityTurretRadarCommandBase {
     protected int timer;
 
     public TileEntityTurretHoward(BlockPos pos, BlockState state) {
-        this(ModBlockEntities.TURRET_HOWARD.get(), pos, state);
+        this(ModBlockEntities.TURRET_RICHARD.get(), pos, state);
     }
 
     protected TileEntityTurretHoward(BlockEntityType<?> type, BlockPos pos, BlockState state) {

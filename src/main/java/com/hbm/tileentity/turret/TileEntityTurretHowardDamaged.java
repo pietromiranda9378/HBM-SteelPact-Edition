@@ -21,7 +21,7 @@ import net.minecraft.world.level.block.state.BlockState;
 public class TileEntityTurretHowardDamaged extends TileEntityTurretHoward {
 
     public TileEntityTurretHowardDamaged(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.TURRET_HOWARD_DAMAGED.get(), pos, state);
+        super(ModBlockEntities.TURRET_RICHARD.get(), pos, state);
     }
 
     @Override

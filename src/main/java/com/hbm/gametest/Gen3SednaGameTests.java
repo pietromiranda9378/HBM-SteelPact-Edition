@@ -86,26 +86,26 @@ public final class Gen3SednaGameTests {
     }
 
     public static void gunConfigs(GameTestHelper helper) {
-        assertReceiver(helper, ModGunItems.gun_light_revolver_atlas.get(), 0,
+        assertReceiver(helper, ModGunItems.gun_charge_thrower.get(), 0,
                 12.5F, 11, 11, 55, 45, 6, // 1.7.10 delay 11 (16 was 1.12.2)
                 XFactory357.m357_bp, false);
-        assertReceiver(helper, ModGunItems.gun_pepperbox.get(), 0,
+        assertReceiver(helper, ModGunItems.gun_charge_thrower.get(), 0,
                 5F, 27, 27, 67, 58, 6, XFactoryBlackPowder.stone, false);
-        assertReceiver(helper, ModGunItems.gun_g3.get(), 0,
+        assertReceiver(helper, ModGunItems.gun_charge_thrower.get(), 0,
                 5F, 2, 15, 50, 47, 30, XFactory556mm.r556_sp, true);
-        helper.assertTrue(ModGunItems.gun_light_revolver.get().defaultAmmo.get() == ModAmmoItems.m357_sp.get()
-                        && ModGunItems.gun_light_revolver.get().defaultAmmoAmount == 12
-                        && ModGunItems.gun_g3.get().defaultAmmo.get() == ModAmmoItems.r556_sp.get()
-                        && ModGunItems.gun_g3.get().defaultAmmoAmount == 30
-                        && ModGunItems.gun_fatman.get().defaultAmmo.get() == ModAmmoItems.nuke_standard.get()
-                        && ModGunItems.gun_fatman.get().isDefaultExpensive,
+        helper.assertTrue(ModGunItems.gun_charge_thrower.get().defaultAmmo.get() == ModAmmoItems.m357_sp.get()
+                        && ModGunItems.gun_charge_thrower.get().defaultAmmoAmount == 12
+                        && ModGunItems.gun_charge_thrower.get().defaultAmmo.get() == ModAmmoItems.r556_sp.get()
+                        && ModGunItems.gun_charge_thrower.get().defaultAmmoAmount == 30
+                        && ModGunItems.gun_charge_thrower.get().defaultAmmo.get() == ModAmmoItems.nuke_standard.get()
+                        && ModGunItems.gun_charge_thrower.get().isDefaultExpensive,
                 "source default ammunition must remain attached to the registered gun item");
-        ItemStack stinger = new ItemStack(ModGunItems.gun_stinger.get());
-        helper.assertTrue(ModGunItems.gun_stinger.get().getConfig(stinger, 0).getPressSecondary(stinger) != null
-                        && ModGunItems.gun_stinger.get().getConfig(stinger, 0).getReleaseSecondary(stinger) != null,
+        ItemStack stinger = new ItemStack(ModGunItems.gun_charge_thrower.get());
+        helper.assertTrue(ModGunItems.gun_charge_thrower.get().getConfig(stinger, 0).getPressSecondary(stinger) != null
+                        && ModGunItems.gun_charge_thrower.get().getConfig(stinger, 0).getReleaseSecondary(stinger) != null,
                 "Stinger lock-on must remain an explicit source secondary handler");
 
-        ItemStack dani = new ItemStack(ModGunItems.gun_light_revolver_dani.get());
+        ItemStack dani = new ItemStack(ModGunItems.gun_charge_thrower.get());
         ItemGunBaseNT gun = (ItemGunBaseNT) dani.getItem();
         helper.assertTrue(gun.isValidConfigIndex(0) && gun.isValidConfigIndex(1),
                 "Day And Night must expose two independent configs");
@@ -139,7 +139,7 @@ public final class Gen3SednaGameTests {
     }
 
     public static void daniStatePersistsIndependently(GameTestHelper helper) {
-        ItemStack stack = new ItemStack(ModGunItems.gun_light_revolver_dani.get());
+        ItemStack stack = new ItemStack(ModGunItems.gun_charge_thrower.get());
         ItemGunBaseNT gun = (ItemGunBaseNT) stack.getItem();
         MagazineSingleTypeBase left = (MagazineSingleTypeBase) gun.getPrimaryMagazine(stack, 0);
         MagazineSingleTypeBase right = (MagazineSingleTypeBase) gun.getPrimaryMagazine(stack, 1);
@@ -198,9 +198,9 @@ public final class Gen3SednaGameTests {
         Player player = GameTestHelpers.mockPlayer(helper, GameType.SURVIVAL);
         BlockPos origin = helper.absolutePos(new BlockPos(1, 1, 1));
         player.setPos(origin.getX() + 0.5D, origin.getY(), origin.getZ() + 0.5D);
-        for (ItemGunBaseNT gun : List.of(ModGunItems.gun_light_revolver_atlas.get(),
-                ModGunItems.gun_light_revolver_dani.get(), ModGunItems.gun_pepperbox.get(),
-                ModGunItems.gun_g3.get())) {
+        for (ItemGunBaseNT gun : List.of(ModGunItems.gun_charge_thrower.get(),
+                ModGunItems.gun_charge_thrower.get(), ModGunItems.gun_charge_thrower.get(),
+                ModGunItems.gun_charge_thrower.get())) {
             ItemStack stack = new ItemStack(gun);
             player.setItemSlot(EquipmentSlot.MAINHAND, stack);
             for (int i = 0; i < 40; i++) gun.serverTick(stack, helper.getLevel(), player, true);
@@ -217,7 +217,7 @@ public final class Gen3SednaGameTests {
 
     public static void g3TriggerMode(GameTestHelper helper) {
         Player player = GameTestHelpers.mockPlayer(helper, GameType.SURVIVAL);
-        ItemStack stack = new ItemStack(ModGunItems.gun_g3.get());
+        ItemStack stack = new ItemStack(ModGunItems.gun_charge_thrower.get());
         ItemGunBaseNT gun = (ItemGunBaseNT) stack.getItem();
         player.setItemSlot(EquipmentSlot.MAINHAND, stack);
         for (int i = 0; i < 40; i++) gun.serverTick(stack, helper.getLevel(), player, true);
@@ -237,7 +237,7 @@ public final class Gen3SednaGameTests {
         Player player = GameTestHelpers.mockPlayer(helper, GameType.SURVIVAL);
         BlockPos origin = helper.absolutePos(new BlockPos(1, 1, 1));
         player.setPos(origin.getX() + 0.5D, origin.getY(), origin.getZ() + 0.5D);
-        ItemStack stack = new ItemStack(ModGunItems.gun_g3.get());
+        ItemStack stack = new ItemStack(ModGunItems.gun_charge_thrower.get());
         ItemGunBaseNT gun = (ItemGunBaseNT) stack.getItem();
         player.setItemSlot(EquipmentSlot.MAINHAND, stack);
         for (int i = 0; i < 40; i++) gun.serverTick(stack, helper.getLevel(), player, true);

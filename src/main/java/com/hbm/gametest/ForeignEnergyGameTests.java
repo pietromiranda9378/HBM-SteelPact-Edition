@@ -397,7 +397,7 @@ public final class ForeignEnergyGameTests {
     private static void turretCellPush(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos core = helper.absolutePos(GameTests.paddedCentre(6, 2));
-        MultiblockHandlerXR.placeAssembled(level, core, ModTurretBlocks.turret_chekhov.get(), Direction.NORTH);
+        MultiblockHandlerXR.placeAssembled(level, core, ModTurretBlocks.turret_richard.get(), Direction.NORTH);
         helper.runAfterDelay(5, () -> {
             IEnergyHandlerMK2 turret = (IEnergyHandlerMK2) level.getBlockEntity(core);
             for (BlockPos cell : new BlockPos[]{core.east(), core.south(), core.east().south()}) {

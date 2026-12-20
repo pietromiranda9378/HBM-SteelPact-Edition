@@ -15,18 +15,6 @@ public class WeaponModSawedOff extends WeaponModBase {
         if (Receiver.F_SPREADINNATE.equals(key)) return cast(Math.max(0.025F, (Float) base), base);
         if (Receiver.F_SPREADAMMO.equals(key)) return cast((Float) base * 1.5F, base);
         if (Receiver.F_BASEDAMAGE.equals(key)) return cast((Float) base * 1.35F, base);
-        if (gun.is(ModGunItems.gun_maresleg.get())) {
-            if (GunConfig.FUN_ANIMNATIONS.equals(key)) {
-                @SuppressWarnings("unchecked") BiFunction<ItemStack, GunAnimation, BusAnimation> original =
-                        (BiFunction<ItemStack, GunAnimation, BusAnimation>) base;
-                BiFunction<ItemStack, GunAnimation, BusAnimation> replacement = (stack, type) -> {
-                    BusAnimation animation = shortAnimation(type);
-                    return animation != null ? animation : original == null ? null : original.apply(stack, type);
-                };
-                return cast(replacement, base);
-            }
-            if (GunConfig.I_DRAWDURATION.equals(key)) return cast(5, base);
-        }
         return base;
     }
 

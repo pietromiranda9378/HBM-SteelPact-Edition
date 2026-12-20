@@ -179,7 +179,7 @@ public final class RadioProviderGameTests {
                 "VAL:extension", "FUN:setextension!amount");
         assertInteractive(helper, new BlockEntityRBMKTerminal(pos(30), state(ModRBMKBlocks.rbmk_terminal.get())),
                 "FUN:clear", "FUN:write!text", "FUN:set<line#>!text", "FUN:submit!command");
-        assertInteractive(helper, new TileEntityTurretSentry(pos(25), state(ModTurretBlocks.turret_sentry.get())),
+        assertInteractive(helper, new TileEntityTurretSentry(pos(25), state(ModTurretBlocks.turret_richard.get())),
                 "FUN:setactive!active (0 or 1)", "FUN:targetplayers!enabled (0 or 1)",
                 "FUN:targetanimals!enabled (0 or 1)", "FUN:targetmobs!enabled (0 or 1)",
                 "FUN:targetmachines!enabled (0 or 1)", "FUN:addwhitelist!name", "FUN:removewhitelist!name");
@@ -310,7 +310,7 @@ public final class RadioProviderGameTests {
         helper.assertTrue("4".equals(geiger.provideRORValue("VAL:rad")),
                 "Geiger rounds its reading up, so 3.2 must read as 4");
 
-        TileEntityTurretSentry sentry = new TileEntityTurretSentry(pos(7), state(ModTurretBlocks.turret_sentry.get()));
+        TileEntityTurretSentry sentry = new TileEntityTurretSentry(pos(7), state(ModTurretBlocks.turret_richard.get()));
         sentry.runRORFunction("FUN:setactive", new String[]{"1"});
         sentry.runRORFunction("FUN:targetplayers", new String[]{"1"});
         sentry.runRORFunction("FUN:targetmobs", new String[]{"0"});

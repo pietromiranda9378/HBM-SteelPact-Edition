@@ -101,8 +101,7 @@ public final class Orchestras {
             if (ctx.entity.level().isClientSide()) return;
             GunAnimation type = ItemGunBaseNT.getLastAnim(stack, ctx.configIndex);
             int timer = ItemGunBaseNT.getAnimTimer(stack, ctx.configIndex);
-            if (((muzzle == Muzzle.CYCLE || (muzzle == Muzzle.NI4NI_CYCLE
-                    && stack.getItem() == ModGunItems.gun_n_i_4_n_i.get()))
+            if ((muzzle == Muzzle.CYCLE
                     && type == GunAnimation.CYCLE && timer == 0)
                     || (muzzle == Muzzle.CYCLE_OR_ALT
                     && (type == GunAnimation.CYCLE || type == GunAnimation.ALT_CYCLE) && timer == 0))
@@ -443,8 +442,7 @@ public final class Orchestras {
         SpentCasing casing = casing(stack, ctx, 0);
         if (casing != null) {
             boolean aiming = ItemGunBaseNT.getIsAiming(stack)
-                    && !(stack.getItem() == ModGunItems.gun_g3_zebra.get()
-                    || XWeaponModManager.hasUpgrade(stack, 0, XWeaponModManager.ID_SCOPE));
+                    && !XWeaponModManager.hasUpgrade(stack, 0, XWeaponModManager.ID_SCOPE);
             CasingCreator.composeEffect(ctx.entity.level(), ctx.entity, 0.5D,
                     aiming ? 0D : -0.125D, aiming ? 0D : -0.25D, 0D, 0.18D, -0.12D, 0.01D,
                     (float) ctx.entity.getRandom().nextGaussian() * 5F,
@@ -520,8 +518,7 @@ public final class Orchestras {
         SpentCasing casing = casing(stack, ctx, 0);
         if (casing != null) {
             boolean aiming = ItemGunBaseNT.getIsAiming(stack);
-            int cba = (stack.getItem() == ModGunItems.gun_aberrator_eott.get()
-                    && ctx.configIndex == 0) ? -1 : 1;
+            int cba = 1;
             CasingCreator.composeEffect(ctx.entity.level(), ctx.entity, 0.5D,
                     aiming ? 0D : -0.125D, aiming ? -0.0625D : -0.25D * cba,
                     -0.05D, 0.25D, -0.05D * cba, 0.01D,

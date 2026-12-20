@@ -207,7 +207,7 @@ public final class AddonContentGameTests {
             helper.assertTrue(XWeaponModManager.nameOf(entry.getValue()) != null, "1.7 mod id " + entry.getKey() + " has no name");
         }
 
-        ItemStack pepperbox = new ItemStack(ModGunItems.gun_pepperbox.get());
+        ItemStack pepperbox = new ItemStack(ModGunItems.gun_charge_thrower.get());
         XWeaponModManager.install(helper.getLevel(), pepperbox, 0,
                 ModWeaponModItems.weapon_mod_generic.stack(GunFactory.EnumModGeneric.IRON_DAMAGE));
         CompoundTag data = ItemGunBaseNT.getGunData(pepperbox);
@@ -217,7 +217,7 @@ public final class AddonContentGameTests {
                 "the iron damage mod must be saved as its name, got " + data);
 
         // a gun modded before names: the numeric list is not read (one WARN), the gun has no mods
-        ItemStack old = new ItemStack(ModGunItems.gun_pepperbox.get());
+        ItemStack old = new ItemStack(ModGunItems.gun_charge_thrower.get());
         CompoundTag legacy = ItemGunBaseNT.getGunData(old);
         legacy.putIntArray(XWeaponModManager.KEY_MOD_LIST + 0, new int[] {100});
         ItemGunBaseNT.setGunData(old, legacy);

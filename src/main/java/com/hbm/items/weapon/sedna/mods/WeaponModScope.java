@@ -15,7 +15,6 @@ public class WeaponModScope extends WeaponModBase {
     @Override public <T> T eval(T base, ItemStack gun, String key, Object parent) {
         if (GunConfig.O_SCOPETEXTURE.equals(key)) {
             if (overrideTexture != null) return cast(overrideTexture, base);
-            if (gun.is(ModGunItems.gun_heavy_revolver.get())) return cast(Ids.of(Constants.MOD_ID, "textures/misc/scope_44.png"), base);
             if (((ItemGunBaseNT) gun.getItem()).quality == WeaponQuality.UTILITY) return cast(Ids.of(Constants.MOD_ID, "textures/misc/scope_tool.png"), base);
             return cast(Ids.of(Constants.MOD_ID, "textures/misc/scope_bolt.png"), base);
         }

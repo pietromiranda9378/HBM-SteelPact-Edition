@@ -27,7 +27,7 @@ public class TileEntityTurretJeremy extends TileEntityTurretBaseNT {
     private int reload;
 
     public TileEntityTurretJeremy(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.TURRET_JEREMY.get(), pos, state);
+        super(ModBlockEntities.TURRET_RICHARD.get(), pos, state);
     }
 
     @Override

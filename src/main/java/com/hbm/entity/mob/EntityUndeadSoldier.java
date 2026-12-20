@@ -100,14 +100,6 @@ public final class EntityUndeadSoldier extends CompatMonster {
         setItemSlot(EquipmentSlot.CHEST, ModArmorItems.taurun_plate.get().getDefaultInstance());
         setItemSlot(EquipmentSlot.LEGS, ModArmorItems.taurun_legs.get().getDefaultInstance());
         setItemSlot(EquipmentSlot.FEET, ModArmorItems.taurun_boots.get().getDefaultInstance());
-        switch (random.nextInt(5)) {
-            case 0 -> setItemSlot(EquipmentSlot.MAINHAND, ModGunItems.gun_heavy_revolver.get().getDefaultInstance());
-            case 1 -> setItemSlot(EquipmentSlot.MAINHAND, ModGunItems.gun_light_revolver.get().getDefaultInstance());
-            case 2 -> setItemSlot(EquipmentSlot.MAINHAND, ModGunItems.gun_carbine.get().getDefaultInstance());
-            case 3 -> setItemSlot(EquipmentSlot.MAINHAND, ModGunItems.gun_maresleg.get().getDefaultInstance());
-            case 4 -> setItemSlot(EquipmentSlot.MAINHAND, ModGunItems.gun_greasegun.get().getDefaultInstance());
-            default -> throw new IllegalStateException();
-        }
         for (EquipmentSlot slot : EquipmentSlot.values()) setDropChance(slot, 0F);
     }
 

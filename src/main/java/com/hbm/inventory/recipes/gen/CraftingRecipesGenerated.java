@@ -151,54 +151,6 @@ public final class CraftingRecipesGenerated {
                 "C", ItemIds.casing_large, "P", TagIds.plates_gunmetal);
         shaped(NS, "casing_buckshot_advanced", ItemIds.casing_buckshot_advanced, 2, rows("P", "C"),
                 "C", ItemIds.casing_large_steel, "P", TagIds.ingots_any_plastic);
-        shaped(NS, "gun_maresleg", ItemIds.gun_maresleg, rows("BRM", "BGS"),
-                "B", TagIds.barrels_light_steel, "G", TagIds.bolts_steel, "M", TagIds.mechanisms_gunmetal, "R", TagIds.receivers_light_steel, "S", TagIds.stocks_wood);
-        shaped(NS, "gun_maresleg_akimbo", ItemIds.gun_maresleg_akimbo, rows("SMS"),
-                "M", TagIds.mechanisms_weaponsteel, "S", ItemIds.gun_maresleg);
-        shaped(NS, "gun_flaregun", ItemIds.gun_flaregun, rows("BRM", "  G"),
-                "B", TagIds.barrels_heavy_steel, "G", TagIds.grips_steel, "M", TagIds.mechanisms_gunmetal, "R", TagIds.receivers_light_steel);
-        shaped(NS, "gun_liberator", ItemIds.gun_liberator, rows("BB ", "BBM", "G G"),
-                "B", TagIds.barrels_light_dura_steel, "G", TagIds.grips_wood, "M", TagIds.mechanisms_gunmetal);
-        shaped(NS, "gun_congolake", ItemIds.gun_congolake, rows("BM ", "BRS", "G  "),
-                "B", TagIds.barrels_heavy_dura_steel, "G", TagIds.grips_wood, "M", TagIds.mechanisms_gunmetal, "R", TagIds.receivers_light_dura_steel, "S", TagIds.stocks_wood);
-        shaped(NS, "gun_flamer", ItemIds.gun_flamer, rows(" MG", "BBR", " GM"),
-                "B", TagIds.barrels_heavy_dura_steel, "G", TagIds.grips_dura_steel, "M", TagIds.mechanisms_gunmetal, "R", TagIds.receivers_heavy_dura_steel);
-        shaped(NS, "gun_flamer_topaz", ItemIds.gun_flamer_topaz, rows(" M ", "MFM", " M "),
-                "F", ItemIds.gun_flamer, "M", TagIds.mechanisms_weaponsteel);
-        shaped(NS, "gun_carbine", ItemIds.gun_carbine, rows("BRM", "G S"),
-                "B", TagIds.barrels_light_desh, "G", TagIds.grips_wood, "M", TagIds.mechanisms_gunmetal, "R", TagIds.receivers_light_desh, "S", TagIds.stocks_wood);
-        shaped(NS, "gun_spas12", ItemIds.gun_spas12, rows("BRM", "BGS"),
-                "B", TagIds.barrels_light_desh, "G", TagIds.grips_any_plastic, "M", TagIds.mechanisms_gunmetal, "R", TagIds.receivers_light_desh, "S", TagIds.stocks_desh);
-        shaped(NS, "gun_panzerschreck", ItemIds.gun_panzerschreck, rows("BBB", "PGM"),
-                "B", TagIds.barrels_heavy_desh, "G", TagIds.grips_desh, "M", TagIds.mechanisms_gunmetal, "P", TagIds.plates_cast_steel);
-        shaped(NS, "gun_g3_zebra", ItemIds.gun_g3_zebra, rows(" M ", "MPM", " M "),
-                "M", TagIds.mechanisms_saturnite, "P", ItemIds.gun_g3);
-        shaped(NS, "gun_stinger", ItemIds.gun_stinger, rows("BBB", "PGM"),
-                "B", TagIds.barrels_heavy_weaponsteel, "G", TagIds.grips_weaponsteel, "M", TagIds.mechanisms_weaponsteel, "P", ItemIds.circuit_advanced);
-        shaped(NS, "gun_mk108", ItemIds.gun_mk108, rows(" GG", "BRM", " D "),
-                "B", TagIds.barrels_heavy_weaponsteel, "D", TagIds.shells_weaponsteel, "G", TagIds.grips_any_plastic, "M", TagIds.mechanisms_weaponsteel, "R", TagIds.receivers_heavy_weaponsteel);
-        shaped(NS, "gun_m2", ItemIds.gun_m2, rows("  G", "BRM", "  G"),
-                "B", TagIds.barrels_heavy_ferrouranium, "G", TagIds.grips_wood, "M", TagIds.mechanisms_weaponsteel, "R", TagIds.receivers_heavy_ferrouranium);
-        shaped(NS, "gun_autoshotgun", ItemIds.gun_autoshotgun, rows("BRM", "G G"),
-                "B", TagIds.barrels_heavy_ferrouranium, "G", TagIds.grips_any_plastic, "M", TagIds.mechanisms_weaponsteel, "R", TagIds.receivers_heavy_ferrouranium);
-        shaped(NS, "gun_autoshotgun_shredder", ItemIds.gun_autoshotgun_shredder, rows(" M ", "MAM", " M "),
-                "A", ItemIds.gun_autoshotgun, "M", TagIds.mechanisms_saturnite);
-        shaped(NS, "gun_quadro", ItemIds.gun_quadro, rows("BCB", "BMB", "GG "),
-                "B", TagIds.barrels_heavy_ferrouranium, "C", ItemIds.circuit_advanced, "G", TagIds.grips_any_plastic, "M", TagIds.mechanisms_weaponsteel);
-        shaped(NS, "gun_minigun", ItemIds.gun_minigun, rows("BMG", "BRE", "BGM"),
-                "B", TagIds.barrels_light_any_resistant_alloy, "E", ItemIds.motor_desh, "G", TagIds.grips_any_plastic, "M", TagIds.mechanisms_weaponsteel, "R", TagIds.receivers_heavy_any_resistant_alloy);
-        shaped(NS, "gun_missile_launcher", ItemIds.gun_missile_launcher, rows(" CM", "BBB", "G  "),
-                "B", TagIds.barrels_heavy_any_resistant_alloy, "C", ItemIds.circuit_advanced, "G", TagIds.grips_any_plastic, "M", TagIds.mechanisms_weaponsteel);
-        shaped(NS, "gun_tesla_cannon", ItemIds.gun_tesla_cannon, rows("CCC", "BRB", "MGE"),
-                "B", TagIds.barrels_heavy_any_resistant_alloy, "C", ItemIds.coil_copper, "E", ItemIds.circuit_advanced, "G", TagIds.grips_any_plastic, "M", TagIds.mechanisms_weaponsteel, "R", TagIds.receivers_heavy_any_resistant_alloy);
-        shaped(NS, "gun_laser_pistol", ItemIds.gun_laser_pistol, rows("CRM", "GG "),
-                "C", ItemIds.crystal_redstone, "G", TagIds.grips_any_hardplastic, "M", TagIds.mechanisms_saturnite, "R", TagIds.receivers_light_saturnite);
-        shaped(NS, "gun_laser_pistol_pew_pew", ItemIds.gun_laser_pistol_pew_pew, rows(" M ", "MPM", " M "),
-                "M", TagIds.mechanisms_saturnite, "P", ItemIds.gun_laser_pistol);
-        shaped(NS, "gun_fatman", ItemIds.gun_fatman, rows("PPP", "BSR", "G M"),
-                "B", TagIds.barrels_heavy_saturnite, "G", TagIds.grips_any_hardplastic, "M", TagIds.mechanisms_saturnite, "P", TagIds.plates_saturnite, "R", TagIds.receivers_heavy_saturnite, "S", TagIds.shells_saturnite);
-        shaped(NS, "gun_tau", ItemIds.gun_tau, rows(" RD", "CTT", "GMS"),
-                "C", TagIds.pipes_copper, "D", ItemIds.circuit_bismoid, "G", TagIds.grips_any_hardplastic, "M", TagIds.mechanisms_saturnite, "R", TagIds.receivers_light_saturnite, "S", TagIds.stocks_any_hardplastic, "T", ItemIds.coil_copper_torus);
         shaped(NS, "gun_charge_thrower", ItemIds.gun_charge_thrower, rows("MMM", "BBL", "GG "),
                 "B", TagIds.barrels_heavy_steel, "G", TagIds.grips_steel, "L", VanillaIds.leather, "M", TagIds.mechanisms_gunmetal);
         shaped(NS, "gun_charge_thrower_1", ItemIds.gun_charge_thrower, rows("MMM", "BBL", "GG "),

@@ -134,10 +134,6 @@ public class Meteorite {
                 // 1.7: no case 11; falls through
                 case 12 -> {
                     explode(level, pos, 10F);
-                    ItemStack blaster = new ItemStack(ModGunItems.gun_b92.get());
-                    ItemStacks.setCustomName(blaster, Component.translatable("desc.item.gunB92.starBlaster"));
-                    level.addFreshEntity(new ItemEntity(level.getLevel(), pos.getX() + 0.5D, pos.getY() + 0.5D,
-                            pos.getZ() + 0.5D, blaster));
                     return;
                 }
                 default -> {

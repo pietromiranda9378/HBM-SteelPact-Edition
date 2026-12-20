@@ -124,7 +124,7 @@ public final class CounterControllerGameTests {
      * walk, only cells with no ROR block entity, and 1.12.2 had no such thing to port a rule from.
      */
     public static void controllerResolvesFoldedMultiblock(GameTestHelper helper) {
-        BlockMultiblockCore block = ModTurretBlocks.turret_chekhov.get();
+        BlockMultiblockCore block = ModTurretBlocks.turret_richard.get();
         BlockPos clicked = helper.absolutePos(new BlockPos(2, 1, 2));
         Player player = GameTestHelpers.mockPlayer(helper, GameType.SURVIVAL);
         player.setYRot(0F);

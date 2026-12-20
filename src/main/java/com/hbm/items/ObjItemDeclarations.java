@@ -2274,78 +2274,18 @@ public final class ObjItemDeclarations {
                         .itemTranslate(0.0, 0.0, 0.0).itemPreTranslate(0.0, 0.0, 0.0)
                         .guiTranslate(-3.0, -4.0, 0.0).rotatePivot(0.0, 3.0, 0.0)
                         .parts("Base", "Carriage", "Cannon", "Barrel").rotateParts("Cannon", "Barrel")).oversizedInGui().register();
-        Dejson.item(NS, "turret_chekhov")
-                .definition(MachineObjModel.of("hbm:models/turrets/turret_chekhov.obj", "hbm:textures/models/turrets/base.png").scale(1.0)
-                        .yaw(0.0).guiScale(4.0).rawLegacyTransform().itemTranslate(-0.75, 0.0, 0.0)
-                        .itemPreTranslate(0.0, 0.0, 0.0).guiTranslate(0.0, -3.0, 0.0).parts("Base")
-                        .passes(MachineObjModel.pass("hbm:textures/models/turrets/carriage.png").parts("Carriage"),
-                                MachineObjModel.pass("hbm:textures/models/turrets/chekhov.png").parts("Body"),
-                                MachineObjModel.pass("hbm:textures/models/turrets/chekhov_barrels.png").parts("Barrels"))).oversizedInGui().register();
-        Dejson.item(NS, "turret_friendly")
-                .definition(MachineObjModel.of("hbm:models/turrets/turret_chekhov.obj", "hbm:textures/models/turrets/base_friendly.png")
-                        .scale(1.0).yaw(0.0).guiScale(4.0).rawLegacyTransform().itemTranslate(-0.75, 0.0, 0.0)
-                        .itemPreTranslate(0.0, 0.0, 0.0).guiTranslate(0.0, -3.0, 0.0).parts("Base")
-                        .passes(MachineObjModel.pass("hbm:textures/models/turrets/carriage_friendly.png").parts("Carriage"),
-                                MachineObjModel.pass("hbm:textures/models/turrets/chekhov.png").parts("Body"),
-                                MachineObjModel.pass("hbm:textures/models/turrets/chekhov_barrels.png").parts("Barrels"))).oversizedInGui().register();
-        Dejson.item(NS, "turret_fritz")
-                .definition(MachineObjModel.of("hbm:models/turrets/turret_chekhov.obj", "hbm:textures/models/turrets/base.png").scale(1.0)
-                        .yaw(0.0).guiScale(4.0).rawLegacyTransform().itemTranslate(0.0, 0.0, 0.0)
-                        .itemPreTranslate(0.0, 0.0, 0.0).guiTranslate(0.0, -2.0, 0.0).parts("Base")
-                        .passes(MachineObjModel.pass("hbm:textures/models/turrets/carriage.png").parts("Carriage"),
-                                MachineObjModel.pass("hbm:textures/models/turrets/fritz.png").obj("hbm:models/turrets/turret_fritz.obj").parts("Gun"))).oversizedInGui().register();
         Dejson.item(NS, "turret_himars")
                 .definition(MachineObjModel.of("hbm:models/turrets/turret_arty.obj", "hbm:textures/models/turrets/arty.png").scale(0.5)
                         .yaw(-90.0).guiScale(3.5).rawLegacyTransform().itemTranslate(0.0, 0.0, 0.0)
                         .itemPreTranslate(0.0, 0.0, 0.0).guiTranslate(0.0, -2.0, 0.0).parts("Base")
                         .passes(MachineObjModel.pass("hbm:textures/models/turrets/himars.png").obj("hbm:models/turrets/turret_himars.obj").parts("Carriage", "Launcher", "Crane"),
                                 MachineObjModel.pass("hbm:textures/models/projectiles/himars_standard.png").obj("hbm:models/turrets/turret_himars.obj").parts("TubeStandard"))).oversizedInGui().register();
-        Dejson.item(NS, "turret_howard")
-                .definition(MachineObjModel.of("hbm:models/turrets/turret_chekhov.obj", "hbm:textures/models/turrets/base.png").scale(1.0)
-                        .yaw(0.0).guiScale(4.0).rawLegacyTransform().itemTranslate(-0.75, 0.0, 0.0)
-                        .itemPreTranslate(0.0, 0.0, 0.0).guiTranslate(0.0, -4.5, 0.0).parts("Base")
-                        .passes(MachineObjModel.pass("hbm:textures/models/turrets/carriage_ciws.png").obj("hbm:models/turrets/turret_howard.obj").parts("Carriage"),
-                                MachineObjModel.pass("hbm:textures/models/turrets/howard.png").obj("hbm:models/turrets/turret_howard.obj").parts("Body"),
-                                MachineObjModel.pass("hbm:textures/models/turrets/howard_barrels.png").obj("hbm:models/turrets/turret_howard.obj").parts("BarrelsTop", "BarrelsBottom"))).oversizedInGui().register();
-        Dejson.item(NS, "turret_howard_damaged")
-                .definition(MachineObjModel.of("hbm:models/turrets/turret_chekhov.obj", "hbm:textures/models/turrets/rusted/base.png")
-                        .scale(1.0).yaw(0.0).guiScale(4.0).rawLegacyTransform().itemTranslate(-0.75, 0.0, 0.0)
-                        .itemPreTranslate(0.0, 0.0, 0.0).guiTranslate(0.0, -4.5, 0.0).parts("Base")
-                        .passes(MachineObjModel.pass("hbm:textures/models/turrets/rusted/carriage_ciws.png").obj("hbm:models/turrets/turret_howard.obj").parts("Carriage"),
-                                MachineObjModel.pass("hbm:textures/models/turrets/rusted/howard.png").obj("hbm:models/turrets/turret_howard_damaged.obj").parts("Body"),
-                                MachineObjModel.pass("hbm:textures/models/turrets/rusted/howard_barrels.png").obj("hbm:models/turrets/turret_howard_damaged.obj").parts("BarrelsTop", "BarrelsBottom"))).oversizedInGui().register();
-        Dejson.item(NS, "turret_jeremy")
-                .definition(MachineObjModel.of("hbm:models/turrets/turret_chekhov.obj", "hbm:textures/models/turrets/base.png").scale(1.0)
-                        .yaw(0.0).guiScale(2.5).rawLegacyTransform().itemTranslate(-0.5, 0.0, 0.0)
-                        .itemPreTranslate(0.0, 0.0, 0.0).guiTranslate(0.0, -2.0, 0.0).parts("Base")
-                        .passes(MachineObjModel.pass("hbm:textures/models/turrets/carriage.png").parts("Carriage"),
-                                MachineObjModel.pass("hbm:textures/models/turrets/jeremy.png").obj("hbm:models/turrets/turret_jeremy.obj").parts("Gun"))).oversizedInGui().register();
-        Dejson.item(NS, "turret_maxwell")
-                .definition(MachineObjModel.of("hbm:models/turrets/turret_chekhov.obj", "hbm:textures/models/turrets/base.png").scale(1.0)
-                        .yaw(0.0).guiScale(4.0).rawLegacyTransform().itemTranslate(0.0, 0.0, 0.0)
-                        .itemPreTranslate(0.0, 0.0, 0.0).guiTranslate(-1.0, -3.0, 0.0).parts("Base")
-                        .passes(MachineObjModel.pass("hbm:textures/models/turrets/carriage_ciws.png").obj("hbm:models/turrets/turret_howard.obj").parts("Carriage"),
-                                MachineObjModel.pass("hbm:textures/models/turrets/maxwell.png").obj("hbm:models/turrets/turret_microwave.obj").parts("Microwave"))).oversizedInGui().register();
         Dejson.item(NS, "turret_richard")
                 .definition(MachineObjModel.of("hbm:models/turrets/turret_chekhov.obj", "hbm:textures/models/turrets/base.png").scale(1.0)
                         .yaw(0.0).guiScale(5.0).rawLegacyTransform().itemTranslate(0.0, 0.0, 0.0)
                         .itemPreTranslate(0.0, 0.0, 0.0).guiTranslate(0.0, -2.0, 0.0).parts("Base")
                         .passes(MachineObjModel.pass("hbm:textures/models/turrets/carriage.png").parts("Carriage"),
                                 MachineObjModel.pass("hbm:textures/models/turrets/richard.png").obj("hbm:models/turrets/turret_richard.obj").parts("Launcher"))).oversizedInGui().register();
-        Dejson.item(NS, "turret_sentry")
-                .definition(MachineObjModel.of("hbm:models/turrets/turret_sentry.obj", "hbm:textures/models/turrets/sentry.png")
-                        .scale(1.0).yaw(90.0).guiScale(7.0).rawLegacyTransform().itemTranslate(0.0, 0.0, 0.0)
-                        .itemPreTranslate(0.0, 0.0, 0.0).guiTranslate(0.0, -4.0, 0.0)).oversizedInGui().register();
-        Dejson.item(NS, "turret_sentry_damaged")
-                .definition(MachineObjModel.of("hbm:models/turrets/turret_sentry.obj", "hbm:textures/models/turrets/sentry_damaged.png")
-                        .scale(1.0).yaw(90.0).guiScale(7.0).rawLegacyTransform().itemTranslate(0.0, 0.0, 0.0)
-                        .itemPreTranslate(0.0, 0.0, 0.0).guiTranslate(0.0, -4.0, 0.0)).oversizedInGui().register();
-        Dejson.item(NS, "turret_tauon")
-                .definition(MachineObjModel.of("hbm:models/turrets/turret_chekhov.obj", "hbm:textures/models/turrets/base.png").scale(1.0)
-                        .yaw(0.0).guiScale(5.0).rawLegacyTransform().itemTranslate(0.0, 0.0, 0.0)
-                        .itemPreTranslate(0.0, 0.0, 0.0).guiTranslate(0.0, -2.0, 0.0).parts("Base")
-                        .passes(MachineObjModel.pass("hbm:textures/models/turrets/carriage.png").parts("Carriage"),
-                                MachineObjModel.pass("hbm:textures/models/turrets/tauon.png").obj("hbm:models/turrets/turret_tauon.obj").parts("Cannon", "Rotor"))).oversizedInGui().register();
         Dejson.item(NS, "vault_door")
                 .definition(MachineObjModel.of("hbm:models/pheodoors/vault_door.obj", "hbm:textures/models/pheodoors/vault/vault_door_3.png")
                         .scale(1.0).ty(0.0).yaw(0.0).guiScale(3.5).rawLegacyTransform().noCull()

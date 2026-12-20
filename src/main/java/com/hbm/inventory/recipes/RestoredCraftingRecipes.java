@@ -310,21 +310,6 @@ public final class RestoredCraftingRecipes {
     // WeaponRecipes
 
     private static void weapons() {
-        // :89, :100, :103 the three guns with a scope
-        componentShaped(NS, "gun_amat", stack(ItemIds.gun_amat), rows(" C ", "BRS", " MG"),
-                k("G", TagIds.grips_wood), k("B", TagIds.barrels_heavy_ferrouranium),
-                k("R", TagIds.receivers_heavy_ferrouranium), k("M", TagIds.mechanisms_weaponsteel),
-                key("C", specialMod("SCOPE")), k("S", TagIds.stocks_wood));
-        componentShaped(NS, "gun_stg77", stack(ItemIds.gun_stg77), rows(" D ", "BRS", "GGM"),
-                key("D", specialMod("SCOPE")), k("B", TagIds.barrels_light_saturnite),
-                k("R", TagIds.receivers_light_saturnite), k("S", TagIds.stocks_any_hardplastic),
-                k("G", TagIds.grips_any_hardplastic), k("M", TagIds.mechanisms_saturnite));
-        componentShaped(NS, "gun_lasrifle", stack(ItemIds.gun_lasrifle), rows("DLC", "BRS", "MG "),
-                k("D", ItemIds.crystal_redstone), key("L", specialMod("SCOPE")), k("C", ItemIds.circuit_bismoid),
-                k("B", TagIds.barrels_light_any_bismoid_bronze), k("R", TagIds.receivers_light_any_bismoid_bronze),
-                k("S", TagIds.stocks_any_hardplastic), k("M", TagIds.mechanisms_saturnite),
-                k("G", TagIds.grips_any_hardplastic));
-
         // :175 schrabidium missile
         componentShapeless(NS, "missile_schrabidium", stack(ItemIds.missile_schrabidium), item(ItemIds.missile_assembly),
                 item(ItemIds.ducttape), cell(ASCHRAB), item(ItemIds.circuit_quantum));

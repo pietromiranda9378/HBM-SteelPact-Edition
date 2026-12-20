@@ -21,7 +21,7 @@ import net.minecraft.world.phys.Vec3;
 public class TileEntityTurretSentryDamaged extends TileEntityTurretSentry {
 
     public TileEntityTurretSentryDamaged(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.TURRET_SENTRY_DAMAGED.get(), pos, state);
+        super(ModBlockEntities.TURRET_RICHARD.get(), pos, state);
     }
 
     @Override

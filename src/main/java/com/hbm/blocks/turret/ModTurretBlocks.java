@@ -47,72 +47,8 @@ public final class ModTurretBlocks {
             .tag(BlockTag.PICKAXE)
             .tag(BlockTag.NEEDS_IRON_TOOL);
 
-    public static final RegistryObject<TurretChekhov> turret_chekhov = REG.block(
-            "turret_chekhov", TurretChekhov::new, p -> turretProperties(p, 6.0F))
-            .transform(TURRET)
-            .tag(BlockTag.PICKAXE)
-            .tag(BlockTag.NEEDS_IRON_TOOL);
-
-    public static final RegistryObject<TurretFriendly> turret_friendly = REG.block(
-            "turret_friendly", TurretFriendly::new, p -> turretProperties(p, 6.0F))
-            .transform(TURRET)
-            .tag(BlockTag.PICKAXE)
-            .tag(BlockTag.NEEDS_IRON_TOOL);
-
-    public static final RegistryObject<TurretSentry> turret_sentry = REG.block(
-            "turret_sentry", TurretSentry::new, p -> turretProperties(p, 3.0F))
-            .transform(Presets.rendered(Variants.simple()))
-            .loot(Loot.self())
-            .tag(BlockTag.PICKAXE)
-            .tag(BlockTag.NEEDS_IRON_TOOL);
-
-    public static final RegistryObject<TurretSentryDamaged> turret_sentry_damaged = REG.block(
-            "turret_sentry_damaged", TurretSentryDamaged::new, p -> turretProperties(p, 3.0F))
-            .transform(Presets.rendered(Variants.simple()))
-            .loot(Loot.nothing())
-            .tag(BlockTag.PICKAXE)
-            .tag(BlockTag.NEEDS_IRON_TOOL);
-
-    public static final RegistryObject<TurretHoward> turret_howard = REG.block(
-            "turret_howard", TurretHoward::new, p -> turretProperties(p, 36.0F))
-            .transform(TURRET)
-            .tag(BlockTag.PICKAXE)
-            .tag(BlockTag.NEEDS_IRON_TOOL);
-
-    public static final RegistryObject<TurretHowardDamaged> turret_howard_damaged = REG.block(
-            "turret_howard_damaged", TurretHowardDamaged::new, p -> turretProperties(p, 360.0F))
-            // 1.7 TurretHowardDamaged.getItemDropped returns null: the wreck drops nothing (TURRET would add a self drop)
-            .transform(Presets.rendered(Variants.uniform("facing", "north", "east", "south", "west")))
-            .loot(Loot.nothing())
-            .tag(BlockTag.PICKAXE)
-            .tag(BlockTag.NEEDS_IRON_TOOL);
-
-    public static final RegistryObject<TurretTauon> turret_tauon = REG.block(
-            "turret_tauon", TurretTauon::new, p -> turretProperties(p, 36.0F))
-            .transform(TURRET)
-            .tag(BlockTag.PICKAXE)
-            .tag(BlockTag.NEEDS_IRON_TOOL);
-
-    public static final RegistryObject<TurretMaxwell> turret_maxwell = REG.block(
-            "turret_maxwell", TurretMaxwell::new, p -> turretProperties(p, 36.0F))
-            .transform(TURRET)
-            .tag(BlockTag.PICKAXE)
-            .tag(BlockTag.NEEDS_IRON_TOOL);
-
-    public static final RegistryObject<TurretJeremy> turret_jeremy = REG.block(
-            "turret_jeremy", TurretJeremy::new, p -> turretProperties(p, 360.0F))
-            .transform(TURRET)
-            .tag(BlockTag.PICKAXE)
-            .tag(BlockTag.NEEDS_IRON_TOOL);
-
     public static final RegistryObject<TurretRichard> turret_richard = REG.block(
             "turret_richard", TurretRichard::new, p -> turretProperties(p, 360.0F))
-            .transform(TURRET)
-            .tag(BlockTag.PICKAXE)
-            .tag(BlockTag.NEEDS_IRON_TOOL);
-
-    public static final RegistryObject<TurretFritz> turret_fritz = REG.block(
-            "turret_fritz", TurretFritz::new, p -> turretProperties(p, 6.0F))
             .transform(TURRET)
             .tag(BlockTag.PICKAXE)
             .tag(BlockTag.NEEDS_IRON_TOOL);
@@ -130,17 +66,7 @@ public final class ModTurretBlocks {
             .tag(BlockTag.NEEDS_IRON_TOOL);
 
     static {
-        blockItem("turret_chekhov", turret_chekhov);
-        blockItem("turret_friendly", turret_friendly);
-        blockItem("turret_sentry", turret_sentry);
-        blockItem("turret_sentry_damaged", turret_sentry_damaged);
-        blockItem("turret_howard", turret_howard);
-        blockItem("turret_howard_damaged", turret_howard_damaged);
-        blockItem("turret_tauon", turret_tauon);
-        blockItem("turret_maxwell", turret_maxwell);
-        blockItem("turret_jeremy", turret_jeremy);
         blockItem("turret_richard", turret_richard);
-        blockItem("turret_fritz", turret_fritz);
         blockItem("turret_himars", turret_himars);
         blockItem("turret_arty", turret_arty);
     }

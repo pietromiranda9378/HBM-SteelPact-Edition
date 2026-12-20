@@ -41,7 +41,7 @@ public class TileEntityTurretFritz extends TileEntityTurretBaseNT implements IFl
     public final FluidTankNTM tank = new FluidTankNTM(Fluids.DIESEL, 16000);
 
     public TileEntityTurretFritz(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.TURRET_FRITZ.get(), pos, state);
+        super(ModBlockEntities.TURRET_RICHARD.get(), pos, state);
     }
 
     @Override

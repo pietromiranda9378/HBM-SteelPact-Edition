@@ -488,28 +488,8 @@ public final class HbmBlockEntityRenderers {
                 () -> new MachineObjRenderer<TileEntityRadioAUTOCAL>(90F, 1F,
                         new ModelDef(Ids.of(Constants.MOD_ID, "models/machines/autocal.obj"),
                                 Ids.of(Constants.MOD_ID, "textures/models/machines/autocal.png"), true)));
-        regGem(sink, ModBlockEntities.TURRET_CHEKHOV.get(),
-                RenderTurretChekhov::new);
-        regGem(sink, ModBlockEntities.TURRET_FRIENDLY.get(),
-                RenderTurretFriendly::new);
-        regGem(sink, ModBlockEntities.TURRET_SENTRY.get(),
-                RenderTurretSentry::new);
-        regGem(sink, ModBlockEntities.TURRET_SENTRY_DAMAGED.get(),
-                RenderTurretSentryDamaged::new);
-        regGem(sink, ModBlockEntities.TURRET_HOWARD.get(),
-                RenderTurretHoward::new);
-        regGem(sink, ModBlockEntities.TURRET_HOWARD_DAMAGED.get(),
-                RenderTurretHowardDamaged::new);
-        regGem(sink, ModBlockEntities.TURRET_TAUON.get(),
-                RenderTurretTauon::new);
-        regGem(sink, ModBlockEntities.TURRET_MAXWELL.get(),
-                RenderTurretMaxwell::new);
-        regGem(sink, ModBlockEntities.TURRET_JEREMY.get(),
-                RenderTurretJeremy::new);
         regGem(sink, ModBlockEntities.TURRET_RICHARD.get(),
                 RenderTurretRichard::new);
-        regGem(sink, ModBlockEntities.TURRET_FRITZ.get(),
-                RenderTurretFritz::new);
         regGem(sink, ModBlockEntities.TURRET_HIMARS.get(),
                 RenderTurretHIMARS::new);
         regGem(sink, ModBlockEntities.TURRET_ARTY.get(),

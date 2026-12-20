@@ -86,7 +86,7 @@ public final class RcGear2GameTests {
     /** Holding the tau cannon's charge past 200 ticks blows the shooter up and wears the gun. */
     public static void tauOvercharge(GameTestHelper helper) {
         Player player = player(helper);
-        ItemStack gun = new ItemStack(ModGunItems.gun_tau.get());
+        ItemStack gun = new ItemStack(ModGunItems.gun_charge_thrower.get());
         player.setItemSlot(EquipmentSlot.MAINHAND, gun);
         player.getInventory().add(new ItemStack(ModAmmoItems.tau_uranium.get(), 30));
         ItemGunBaseNT item = (ItemGunBaseNT) gun.getItem();
@@ -113,7 +113,7 @@ public final class RcGear2GameTests {
     /** A released charge fires with the rounds already spent and spends no more. */
     public static void tauChargedShot(GameTestHelper helper) {
         Player player = player(helper);
-        ItemStack gun = new ItemStack(ModGunItems.gun_tau.get());
+        ItemStack gun = new ItemStack(ModGunItems.gun_charge_thrower.get());
         player.setItemSlot(EquipmentSlot.MAINHAND, gun);
         player.getInventory().add(new ItemStack(ModAmmoItems.tau_uranium.get(), 30));
         ItemGunBaseNT item = (ItemGunBaseNT) gun.getItem();

@@ -520,8 +520,6 @@ public final class ItemPoolSource extends DataSource<PoolFile> {
                 weighted("hbm:steel_legs", 1, 1, 5),
                 weighted("hbm:steel_pickaxe", 1, 1, 5),
                 weighted("hbm:steel_shovel", 1, 1, 5),
-                weighted("hbm:gun_maresleg", 1, 1, 5),
-                weighted("hbm:gun_light_revolver", 1, 1, 1),
                 weighted("hbm:grenade_universal", grenade(4, "frag", "he", "s3", "frag_sleeve"), 1, 2, 5), // ItemGrenadeUniversal.make(EnumGrenadeShell.FRAG, EnumGrenadeFilling.HE, EnumGrenadeFuze.S3, EnumGrenadeExtra.FRAG_SLEEVE)
                 weighted("hbm:grenade_universal", grenade(4, "stick", "demo", "impact"), 1, 2, 3), // ItemGrenadeUniversal.make(EnumGrenadeShell.STICK, EnumGrenadeFilling.DEMO, EnumGrenadeFuze.IMPACT)
                 weighted("hbm:ammo_standard_g12", 4, 4, 10), // ammo_standard, EnumAmmo.G12
@@ -552,7 +550,7 @@ public final class ItemPoolSource extends DataSource<PoolFile> {
                 weighted("hbm:iv_blood", 1, 1, 15),
                 weighted("hbm:siox", 1, 1, 5));
         pool(POOL_PILE_MAKESHIFT_GUN,
-                weighted("hbm:gun_maresleg", 1, 1, 10));
+                weighted("hbm:wrench", 1, 1, 10));
         pool(POOL_PILE_MAKESHIFT_WRENCH,
                 weighted("hbm:wrench", 1, 1, 10));
         pool(POOL_PILE_MAKESHIFT_PLATES,
@@ -627,16 +625,7 @@ public final class ItemPoolSource extends DataSource<PoolFile> {
                 weighted("hbm:med_bag", 1, 1, 3),
                 weighted("hbm:radaway", 1, 5, 10));
         pool(POOL_WEAPONS,
-                weighted("hbm:gun_light_revolver", 1, 1, 100),
-                weighted("hbm:gun_henry", 1, 1, 100),
-                weighted("hbm:gun_maresleg", 1, 1, 100),
-                weighted("hbm:gun_greasegun", 1, 1, 100),
-                weighted("hbm:gun_carbine", 1, 1, 50),
-                weighted("hbm:gun_heavy_revolver", 1, 1, 50),
-                weighted("hbm:gun_panzerschreck", 1, 1, 20),
-                weighted("hbm:gun_fliegerfaust", 1, 1, 20),
-                weighted("hbm:gun_double_barrel", 1, 1, 10),
-                weighted("hbm:gun_n_i_4_n_i", 1, 1, 1));
+                weighted("hbm:steel_sword", 1, 1, 10));
         pool(POOL_AMMO,
                 weighted("hbm:ammo_standard_m357_sp", 12, 12, 10), // ammo_standard, EnumAmmo.M357_SP
                 weighted("hbm:ammo_standard_m357_fmj", 6, 6, 10), // ammo_standard, EnumAmmo.M357_FMJ

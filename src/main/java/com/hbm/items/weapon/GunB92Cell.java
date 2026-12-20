@@ -34,20 +34,7 @@ public final class GunB92Cell extends CompatItem {
     @Override
     protected void compatInventoryTick(ItemStack stack, ServerLevel level,
                                        Entity owner, EquipmentSlot slot, boolean held) {
-        if (!(owner instanceof Player player) || getPower(stack) >= 25) return;
-
-        for (int slotIndex = 0; slotIndex < 36; slotIndex++) {
-            ItemStack gun = player.getInventory().getItem(slotIndex);
-            if (gun.getItem() != ModGunItems.gun_b92.get()) continue;
-
-            int power = GunB92.getPower(gun);
-            if (power > 1) {
-                GunB92.setPower(gun, power - 1);
-                int cellPower = getPower(stack) + 1;
-                setPower(stack, cellPower);
-                return;
-            }
-        }
+        // gun_b92 removed; cell no longer siphons charge from a carried B92.
     }
 
     @Override

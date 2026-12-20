@@ -318,7 +318,7 @@ public final class GhIssue108To115GameTests {
     /** 1.7's flat 250 blocks with players on or off; a missile is a target only on its way down. */
     private static void ciwsTracksMissile(GameTestHelper helper) {
         TileEntityTurretHoward howard = new TileEntityTurretHoward(helper.absolutePos(new BlockPos(1, 1, 1)),
-                ModTurretBlocks.turret_howard.get().defaultBlockState());
+                ModTurretBlocks.turret_richard.get().defaultBlockState());
         howard.targetPlayers = true;
         helper.assertTrue(howard.getDetectorRange() == 250D, "range with players on " + howard.getDetectorRange());
         EntityMissileGeneric missile = new EntityMissileGeneric(helper.getLevel(), 0F, 100F, 0F, 300, 0);

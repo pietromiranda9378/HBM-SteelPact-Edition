@@ -17,7 +17,7 @@ public class TileEntityTurretFriendly extends TileEntityTurretChekhov {
     private static @Nullable List<BulletConfig> configs;
 
     public TileEntityTurretFriendly(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.TURRET_FRIENDLY.get(), pos, state);
+        super(ModBlockEntities.TURRET_RICHARD.get(), pos, state);
     }
 
     @Override

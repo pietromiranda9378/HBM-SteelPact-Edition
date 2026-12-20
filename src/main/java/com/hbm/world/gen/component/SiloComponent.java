@@ -184,8 +184,7 @@ public class SiloComponent extends Component {
 		fillWithMetadataBlocks(world, box, 27, 27, 18, 32, 27, 18, Mod.concrete_slab, 1);
 		fillWithMetadataBlocks(world, box, 32, 27, 14, 32, 27, 17, Mod.concrete_slab, 1);
 		//Methusalem
-		placeCore(world, box, Mod.turret_howard_damaged, ForgeDirection.SOUTH, 29, 27, 15);
-		fillSpace(world, box, 29, 27, 15, new int[] { 0, 0, 1, 0, 1, 0 }, Mod.turret_howard_damaged, ForgeDirection.SOUTH);
+		// removed turrets: turret_howard_damaged
 		//Destroyed platform
 		placeBlockAtCurrentPosition(world, Mod.concrete_pillar, 0, 34, 26, 13, box);
 		placeBlockAtCurrentPosition(world, Mod.concrete_pillar, 0, 39, 26, 13, box);
@@ -436,7 +435,7 @@ public class SiloComponent extends Component {
 		placeBlockAtCurrentPosition(world, Mod.deco_steel, 0, 32, 23, 11, box);
 		fillWithMetadataBlocks(world, box, 32, 23, 12, 32, 23, 15, Mod.deco_pipe_framed_green_rusted, pillarNS);
 		
-		placeBlockAtCurrentPosition(world, Mod.turret_sentry_damaged, 0, 30, 21, 16, box);
+		// removed turret: turret_sentry_damaged
 		//Desk Area
 		fillWithBlocks(world, box, 27, 21, 9, 28, 21, 9, Mod.deco_steel);
 		placeBlockAtCurrentPosition(world, Mod.deco_beryllium, 0, 26, 21, 8, box);

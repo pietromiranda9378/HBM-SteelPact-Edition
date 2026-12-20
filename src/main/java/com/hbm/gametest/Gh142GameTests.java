@@ -47,7 +47,7 @@ public final class Gh142GameTests {
                 ModMachineBlocks.machine_liquefactor.get(), ModMachineBlocks.machine_solidifier.get(),
                 ModMachineBlocks.machine_wood_burner.get(), ModBatteryBlocks.machine_battery_socket.get(),
                 ModSatelliteBlocks.sat_dock.get(), ModRBMKBlocks.rbmk_outgasser.get(), ModRBMKBlocks.rbmk_storage.get(),
-                ModTurretBlocks.turret_chekhov.get(), ModTurretBlocks.turret_arty.get());
+                ModTurretBlocks.turret_richard.get(), ModTurretBlocks.turret_arty.get());
         List<String> closed = new ArrayList<>();
         for (int i = 0; i < blocks.size(); i++) {
             BlockPos core = FoldedTestSupport.assemble(helper, blocks.get(i), new BlockPos(14 + 26 * (i % 4), 2, 14 + 26 * (i / 4)));

@@ -82,7 +82,7 @@ public final class Gh159To160GameTests {
     }
 
     private static void jeremyCasing(GameTestHelper helper) {
-        BlockPos core = TurretGameTests.place(helper, new BlockPos(1, 1, 2), ModTurretBlocks.turret_jeremy.get());
+        BlockPos core = TurretGameTests.place(helper, new BlockPos(1, 1, 2), ModTurretBlocks.turret_richard.get());
         TileEntityTurretJeremy jeremy = (TileEntityTurretJeremy) helper.getLevel().getBlockEntity(core);
         jeremy.setItem(TileEntityTurretBaseNT.SLOT_AMMO_FIRST, new ItemStack(ModAmmoItems.shell_explosive.get(), 8));
         var zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(22, 2, 2));

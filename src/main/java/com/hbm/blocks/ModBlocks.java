@@ -1,5 +1,6 @@
 package com.hbm.blocks;
 
+import com.hbm.blocks.generic.BlockDecoIngotDrop;
 import com.hbm.blocks.generic.BlockOutgas;
 import java.util.ArrayList;
 import java.util.List;
@@ -14,6 +15,7 @@ import com.hbm.blocks.generic.HbmStairBlock;
 import com.hbm.creativetabs.HbmTab;
 import dev.golem.core.registry.BlockTag;
 import dev.golem.core.registry.Loot;
+import com.hbm.items.ModItems;
 import com.hbm.registration.Presets;
 import com.hbm.registration.Reg;
 import dev.golem.core.dejson.Models;
@@ -193,21 +195,21 @@ public final class ModBlocks {
             .transform(Presets.cubeAll()).loot(Loot.self());
     public static final RegistryObject<Block> ore_tektite_osmiridium = block("ore_tektite_osmiridium", HbmTab.RESOURCES, p -> p.strength(2.5F, 0.5F).sound(SoundType.STONE))
             .transform(Presets.cubeAll()).loot(Loot.self());
-    public static final RegistryObject<Block> deco_titanium = block("deco_titanium", HbmTab.BLOCKS, p -> p.requiresCorrectToolForDrops().strength(5.0F, 6.0F))
+    public static final RegistryObject<Block> deco_titanium = block("deco_titanium", HbmTab.BLOCKS, p -> new BlockDecoIngotDrop(p, ModItems.ingot_titanium::get), p -> p.requiresCorrectToolForDrops().strength(5.0F, 6.0F))
             .transform(Presets.cubeAll()).loot(Loot.self()).tag(BlockTag.PICKAXE);
-    public static final RegistryObject<Block> deco_red_copper = block("deco_red_copper", HbmTab.BLOCKS, p -> p.requiresCorrectToolForDrops().strength(5.0F, 6.0F))
+    public static final RegistryObject<Block> deco_red_copper = block("deco_red_copper", HbmTab.BLOCKS, p -> new BlockDecoIngotDrop(p, ModItems.ingot_red_copper::get), p -> p.requiresCorrectToolForDrops().strength(5.0F, 6.0F))
             .transform(Presets.cubeAll()).loot(Loot.self()).tag(BlockTag.PICKAXE);
-    public static final RegistryObject<Block> deco_tungsten = block("deco_tungsten", HbmTab.BLOCKS, p -> p.requiresCorrectToolForDrops().strength(5.0F, 6.0F))
+    public static final RegistryObject<Block> deco_tungsten = block("deco_tungsten", HbmTab.BLOCKS, p -> new BlockDecoIngotDrop(p, ModItems.ingot_tungsten::get), p -> p.requiresCorrectToolForDrops().strength(5.0F, 6.0F))
             .transform(Presets.cubeAll()).loot(Loot.self()).tag(BlockTag.PICKAXE);
-    public static final RegistryObject<Block> deco_aluminium = block("deco_aluminium", HbmTab.BLOCKS, p -> p.requiresCorrectToolForDrops().strength(5.0F, 6.0F))
+    public static final RegistryObject<Block> deco_aluminium = block("deco_aluminium", HbmTab.BLOCKS, p -> new BlockDecoIngotDrop(p, ModItems.ingot_aluminium::get), p -> p.requiresCorrectToolForDrops().strength(5.0F, 6.0F))
             .transform(Presets.cubeAll()).loot(Loot.self()).tag(BlockTag.PICKAXE);
-    public static final RegistryObject<Block> deco_steel = block("deco_steel", HbmTab.BLOCKS, p -> p.requiresCorrectToolForDrops().strength(5.0F, 6.0F))
+    public static final RegistryObject<Block> deco_steel = block("deco_steel", HbmTab.BLOCKS, p -> new BlockDecoIngotDrop(p, ModItems.ingot_steel::get), p -> p.requiresCorrectToolForDrops().strength(5.0F, 6.0F))
             .transform(Presets.cubeAll()).loot(Loot.self()).tag(BlockTag.PICKAXE);
     public static final RegistryObject<Block> deco_rusty_steel = block("deco_rusty_steel", HbmTab.BLOCKS, p -> p.requiresCorrectToolForDrops().strength(5.0F, 6.0F))
             .transform(Presets.cubeAll()).loot(Loot.self()).tag(BlockTag.PICKAXE);
-    public static final RegistryObject<Block> deco_lead = block("deco_lead", HbmTab.BLOCKS, p -> p.requiresCorrectToolForDrops().strength(5.0F, 6.0F))
+    public static final RegistryObject<Block> deco_lead = block("deco_lead", HbmTab.BLOCKS, p -> new BlockDecoIngotDrop(p, ModItems.ingot_lead::get), p -> p.requiresCorrectToolForDrops().strength(5.0F, 6.0F))
             .transform(Presets.cubeAll()).loot(Loot.self()).tag(BlockTag.PICKAXE);
-    public static final RegistryObject<Block> deco_beryllium = block("deco_beryllium", HbmTab.BLOCKS, p -> p.requiresCorrectToolForDrops().strength(5.0F, 6.0F))
+    public static final RegistryObject<Block> deco_beryllium = block("deco_beryllium", HbmTab.BLOCKS, p -> new BlockDecoIngotDrop(p, ModItems.ingot_beryllium::get), p -> p.requiresCorrectToolForDrops().strength(5.0F, 6.0F))
             .transform(Presets.cubeAll()).loot(Loot.self()).tag(BlockTag.PICKAXE);
     public static final RegistryObject<Block> stone_cracked = block("stone_cracked", HbmTab.RESOURCES, p -> p.requiresCorrectToolForDrops().strength(5.0F))
             .transform(Presets.cubeAll()).loot(Loot.self()).tag(BlockTag.PICKAXE);

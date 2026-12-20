@@ -88,8 +88,7 @@ public final class LampLights {
     }
 
     private static boolean flashlightOn(Player player) {
-        var held = player.getMainHandItem();
-        return held.is(ModGunItems.gun_jshotgun.get()) && XFactory10ga.getFlashlightActive(held);
+        return false;
     }
 
     private static void collect(DynamicLights.Sink sink, float partialTick) {
@@ -105,8 +104,8 @@ public final class LampLights {
                     sink.spot(eye.x, eye.y, eye.z, look, up, 50F, 10F, 40F, HELMET_RGB, 1400F, null, true, 30F);
                     lights++;
                 }
-                boolean jade = player.getMainHandItem().is(ModGunItems.gun_jshotgun.get());
-                boolean fired = jade && player == mc.player && mc.level.getGameTime() == JadeShotgunClient.lastShotTime;
+                boolean jade = false;
+                boolean fired = false;
                 if (!flashlightOn(player) && !fired) continue;
                 Vec3 start = flashlightStart(mc, player, partialTick);
                 if (flashlightOn(player)) {

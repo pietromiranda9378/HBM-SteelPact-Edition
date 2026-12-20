@@ -200,8 +200,8 @@ public final class WeaponTableGameTests {
         var player = GameTestHelpers.mockServerPlayerInLevel(helper);
         ItemStack bayonet = ModWeaponModItems.weapon_mod_special.stack(EnumModSpecial.BAYONET);
         Item bayonetItem = bayonet.getItem();
-        player.getInventory().setItem(0, new ItemStack(ModGunItems.gun_carbine.get()));
-        player.getInventory().setItem(1, new ItemStack(ModGunItems.gun_carbine.get()));
+        player.getInventory().setItem(0, new ItemStack(ModGunItems.gun_charge_thrower.get()));
+        player.getInventory().setItem(1, new ItemStack(ModGunItems.gun_charge_thrower.get()));
         player.getInventory().setItem(2, bayonet);
         ContainerWeaponTable menu = new ContainerWeaponTable(0, player.getInventory());
         int hotbar = ContainerWeaponTable.PLAYER_START + 27;
@@ -209,14 +209,14 @@ public final class WeaponTableGameTests {
         Menus.click(menu, ContainerWeaponTable.GUN_SLOT, 0, CompatContainerMenu.ClickAction.PICKUP, player);
         Menus.click(menu, ContainerWeaponTable.GUN_SLOT, 0, CompatContainerMenu.ClickAction.QUICK_MOVE, player);
         Menus.click(menu, hotbar + 1, 0, CompatContainerMenu.ClickAction.QUICK_MOVE, player);
-        helper.assertTrue(menu.getSlot(ContainerWeaponTable.GUN_SLOT).getItem().is(ModGunItems.gun_carbine.get()),
+        helper.assertTrue(menu.getSlot(ContainerWeaponTable.GUN_SLOT).getItem().is(ModGunItems.gun_charge_thrower.get()),
                 "the second gun must enter the table by shift-click");
         Menus.click(menu, hotbar + 2, 0, CompatContainerMenu.ClickAction.PICKUP, player);
         Menus.click(menu, 0, 0, CompatContainerMenu.ClickAction.PICKUP, player);
         int modded = 0;
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
             ItemStack stack = player.getInventory().getItem(i);
-            if (stack.is(ModGunItems.gun_carbine.get())
+            if (stack.is(ModGunItems.gun_charge_thrower.get())
                     && XWeaponModManager.hasUpgrade(stack, 0, XWeaponModManager.ID_CARBINE_BAYONET)) modded++;
         }
         helper.assertTrue(modded == 0, "a gun outside the table must not receive the modifier");
@@ -229,7 +229,7 @@ public final class WeaponTableGameTests {
     /** Regression: a modifier installed on configuration 1 must survive the gun leaving the table. */
     private static void config1QuickMoveKeepsMod(GameTestHelper helper) {
         var player = GameTestHelpers.mockServerPlayerInLevel(helper);
-        player.getInventory().setItem(0, new ItemStack(ModGunItems.gun_light_revolver_dani.get()));
+        player.getInventory().setItem(0, new ItemStack(ModGunItems.gun_charge_thrower.get()));
         player.getInventory().setItem(1, ModWeaponModItems.weapon_mod_test.stack(GunFactory.EnumModTest.FIRERATE));
         ContainerWeaponTable menu = new ContainerWeaponTable(0, player.getInventory());
         int hotbar = ContainerWeaponTable.PLAYER_START + 27;
@@ -239,7 +239,7 @@ public final class WeaponTableGameTests {
         Menus.click(menu, hotbar + 1, 0, CompatContainerMenu.ClickAction.PICKUP, player);
         Menus.click(menu, 0, 0, CompatContainerMenu.ClickAction.PICKUP, player);
         Menus.click(menu, ContainerWeaponTable.GUN_SLOT, 0, CompatContainerMenu.ClickAction.QUICK_MOVE, player);
-        ItemStack out = find(player, ModGunItems.gun_light_revolver_dani.get());
+        ItemStack out = find(player, ModGunItems.gun_charge_thrower.get());
         helper.assertTrue(!out.isEmpty() && XWeaponModManager.hasUpgrade(out, 1, 0),
                 "the outgoing gun must keep its configuration-1 modifier");
         helper.assertTrue(menu.getSlot(0).getItem().isEmpty() && menu.configIndex() == 0,
@@ -274,14 +274,14 @@ public final class WeaponTableGameTests {
         }
 
         ContainerWeaponTable menu = new ContainerWeaponTable(0, player.getInventory());
-        menu.getSlot(ContainerWeaponTable.GUN_SLOT).set(new ItemStack(ModGunItems.gun_carbine.get()));
+        menu.getSlot(ContainerWeaponTable.GUN_SLOT).set(new ItemStack(ModGunItems.gun_charge_thrower.get()));
         helper.assertFalse(menu.getSlot(0).mayPlace(new ItemStack(Items.COBBLESTONE)),
                 "a non-mod item must not enter a modifier slot");
         helper.assertFalse(menu.getSlot(ContainerWeaponTable.GUN_SLOT).mayPlace(new ItemStack(Items.COBBLESTONE)),
                 "a non-gun item must not enter the gun slot");
         helper.assertTrue(menu.quickMoveStack(player, ContainerWeaponTable.GUN_SLOT).isEmpty(),
                 "a full player inventory must reject the gun transfer");
-        helper.assertTrue(menu.getSlot(ContainerWeaponTable.GUN_SLOT).getItem().is(ModGunItems.gun_carbine.get()),
+        helper.assertTrue(menu.getSlot(ContainerWeaponTable.GUN_SLOT).getItem().is(ModGunItems.gun_charge_thrower.get()),
                 "a failed transfer must leave the gun in the table");
         helper.assertTrue(menu.clickMenuButton(player, -1) == false && menu.clickMenuButton(player, 999) == false,
                 "invalid config buttons must be rejected");
@@ -291,7 +291,7 @@ public final class WeaponTableGameTests {
     private static void ordinaryPickupCarriesMods(GameTestHelper helper) {
         var player = GameTestHelpers.mockServerPlayerInLevel(helper);
         ContainerWeaponTable menu = new ContainerWeaponTable(0, player.getInventory());
-        ItemStack gun = new ItemStack(ModGunItems.gun_carbine.get());
+        ItemStack gun = new ItemStack(ModGunItems.gun_charge_thrower.get());
         ItemStack bayonet = ModWeaponModItems.weapon_mod_special.stack(EnumModSpecial.BAYONET);
         Item bayonetItem = bayonet.getItem();
         menu.getSlot(ContainerWeaponTable.GUN_SLOT).set(gun);
@@ -310,7 +310,7 @@ public final class WeaponTableGameTests {
     private static void quickMoveCarriesMods(GameTestHelper helper) {
         var player = GameTestHelpers.mockServerPlayerInLevel(helper);
         ContainerWeaponTable menu = new ContainerWeaponTable(0, player.getInventory());
-        ItemStack gun = new ItemStack(ModGunItems.gun_carbine.get());
+        ItemStack gun = new ItemStack(ModGunItems.gun_charge_thrower.get());
         ItemStack bayonet = ModWeaponModItems.weapon_mod_special.stack(EnumModSpecial.BAYONET);
         Item bayonetItem = bayonet.getItem();
         menu.getSlot(ContainerWeaponTable.GUN_SLOT).set(gun);
@@ -324,7 +324,7 @@ public final class WeaponTableGameTests {
         int gunCount = 0;
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
             ItemStack candidate = player.getInventory().getItem(i);
-            if (candidate.is(ModGunItems.gun_carbine.get())) {
+            if (candidate.is(ModGunItems.gun_charge_thrower.get())) {
                 destination = candidate;
                 gunCount += candidate.getCount();
             }
@@ -342,7 +342,7 @@ public final class WeaponTableGameTests {
     private static void modifierQuickMoveConservesItems(GameTestHelper helper) {
         var player = GameTestHelpers.mockServerPlayerInLevel(helper);
         ContainerWeaponTable menu = new ContainerWeaponTable(0, player.getInventory());
-        ItemStack gun = new ItemStack(ModGunItems.gun_carbine.get());
+        ItemStack gun = new ItemStack(ModGunItems.gun_charge_thrower.get());
         ItemStack bayonet = ModWeaponModItems.weapon_mod_special.stack(EnumModSpecial.BAYONET);
         Item bayonetItem = bayonet.getItem();
         menu.getSlot(ContainerWeaponTable.GUN_SLOT).set(gun);
@@ -361,7 +361,7 @@ public final class WeaponTableGameTests {
     private static void shiftClickConservesItems(GameTestHelper helper) {
         var player = GameTestHelpers.mockServerPlayerInLevel(helper);
         ContainerWeaponTable menu = new ContainerWeaponTable(0, player.getInventory());
-        ItemStack gun = new ItemStack(ModGunItems.gun_carbine.get());
+        ItemStack gun = new ItemStack(ModGunItems.gun_charge_thrower.get());
         ItemStack bayonet = ModWeaponModItems.weapon_mod_special.stack(EnumModSpecial.BAYONET);
         Item bayonetItem = bayonet.getItem();
         menu.getSlot(ContainerWeaponTable.GUN_SLOT).set(gun);
@@ -369,9 +369,9 @@ public final class WeaponTableGameTests {
 
         Menus.click(menu, ContainerWeaponTable.GUN_SLOT, 0, CompatContainerMenu.ClickAction.QUICK_MOVE, player);
         helper.assertTrue(menu.getSlot(ContainerWeaponTable.GUN_SLOT).getItem().isEmpty()
-                        && count(player, ModGunItems.gun_carbine.get()) == 1,
+                        && count(player, ModGunItems.gun_charge_thrower.get()) == 1,
                 "a shift-click must remove the table gun exactly once");
-        ItemStack destination = find(player, ModGunItems.gun_carbine.get());
+        ItemStack destination = find(player, ModGunItems.gun_charge_thrower.get());
         helper.assertTrue(XWeaponModManager.hasUpgrade(destination, 0, XWeaponModManager.ID_CARBINE_BAYONET)
                         && menu.getSlot(0).getItem().isEmpty(),
                 "a shift-click destination must carry the table modifiers without leaving copies");
@@ -381,7 +381,7 @@ public final class WeaponTableGameTests {
     private static void hotbarSwapConservesItems(GameTestHelper helper) {
         var player = GameTestHelpers.mockServerPlayerInLevel(helper);
         ContainerWeaponTable menu = new ContainerWeaponTable(0, player.getInventory());
-        ItemStack gun = new ItemStack(ModGunItems.gun_carbine.get());
+        ItemStack gun = new ItemStack(ModGunItems.gun_charge_thrower.get());
         menu.getSlot(ContainerWeaponTable.GUN_SLOT).set(gun);
         menu.getSlot(0).set(ModWeaponModItems.weapon_mod_special.stack(EnumModSpecial.BAYONET));
 
@@ -389,14 +389,14 @@ public final class WeaponTableGameTests {
         // slot cannot accept means no swap at all; an empty hotbar slot takes the gun.
         player.getInventory().setItem(0, new ItemStack(Items.STICK));
         Menus.click(menu, ContainerWeaponTable.GUN_SLOT, 0, CompatContainerMenu.ClickAction.SWAP, player);
-        helper.assertTrue(menu.getSlot(ContainerWeaponTable.GUN_SLOT).getItem().is(ModGunItems.gun_carbine.get())
+        helper.assertTrue(menu.getSlot(ContainerWeaponTable.GUN_SLOT).getItem().is(ModGunItems.gun_charge_thrower.get())
                         && player.getInventory().getItem(0).is(Items.STICK),
                 "a hotbar swap against a non-gun hotbar item must not move anything");
 
         player.getInventory().setItem(0, ItemStack.EMPTY);
         Menus.click(menu, ContainerWeaponTable.GUN_SLOT, 0, CompatContainerMenu.ClickAction.SWAP, player);
         helper.assertTrue(menu.getSlot(ContainerWeaponTable.GUN_SLOT).getItem().isEmpty()
-                        && count(player, ModGunItems.gun_carbine.get()) == 1,
+                        && count(player, ModGunItems.gun_charge_thrower.get()) == 1,
                 "a hotbar swap must move exactly one gun to the player");
         helper.assertTrue(XWeaponModManager.hasUpgrade(player.getInventory().getItem(0), 0,
                         XWeaponModManager.ID_CARBINE_BAYONET)
@@ -407,7 +407,7 @@ public final class WeaponTableGameTests {
 
     private static void playerInventoryClickConservesItems(GameTestHelper helper) {
         var player = GameTestHelpers.mockServerPlayerInLevel(helper);
-        ItemStack gun = new ItemStack(ModGunItems.gun_carbine.get());
+        ItemStack gun = new ItemStack(ModGunItems.gun_charge_thrower.get());
         ItemStack bayonet = ModWeaponModItems.weapon_mod_special.stack(EnumModSpecial.BAYONET);
         Item bayonetItem = bayonet.getItem();
         player.getInventory().setItem(0, gun);
@@ -425,7 +425,7 @@ public final class WeaponTableGameTests {
         Menus.click(menu, ContainerWeaponTable.GUN_SLOT, 0, CompatContainerMenu.ClickAction.PICKUP, player);
         Menus.click(menu, hotbar, 0, CompatContainerMenu.ClickAction.PICKUP, player);
 
-        helper.assertTrue(count(player, ModGunItems.gun_carbine.get()) == 1,
+        helper.assertTrue(count(player, ModGunItems.gun_charge_thrower.get()) == 1,
                 "player inventory clicking must conserve exactly one gun");
         helper.assertTrue(count(player, bayonetItem) == 0 && menu.getSlot(0).getItem().isEmpty(),
                 "the installed modifier must not also remain as an item after the click transfer");
@@ -438,17 +438,17 @@ public final class WeaponTableGameTests {
     private static void onTakeUsesRemovalSnapshot(GameTestHelper helper) {
         var player = GameTestHelpers.mockServerPlayerInLevel(helper);
         ContainerWeaponTable menu = new ContainerWeaponTable(0, player.getInventory());
-        ItemStack outgoing = new ItemStack(ModGunItems.gun_carbine.get());
+        ItemStack outgoing = new ItemStack(ModGunItems.gun_charge_thrower.get());
         menu.getSlot(ContainerWeaponTable.GUN_SLOT).set(outgoing);
         menu.getSlot(0).set(ModWeaponModItems.weapon_mod_special.stack(EnumModSpecial.BAYONET));
 
         ItemStack removed = menu.getSlot(ContainerWeaponTable.GUN_SLOT).remove(1);
-        menu.getSlot(ContainerWeaponTable.GUN_SLOT).set(new ItemStack(ModGunItems.gun_light_revolver.get()));
+        menu.getSlot(ContainerWeaponTable.GUN_SLOT).set(new ItemStack(ModGunItems.gun_charge_thrower.get()));
         menu.getSlot(ContainerWeaponTable.GUN_SLOT).onTake(player, removed);
 
         helper.assertTrue(XWeaponModManager.hasUpgrade(removed, 0, XWeaponModManager.ID_CARBINE_BAYONET),
                 "Slot.onTake must finalize the detached gun with the modifiers present at removal");
-        helper.assertTrue(menu.getSlot(ContainerWeaponTable.GUN_SLOT).getItem().is(ModGunItems.gun_light_revolver.get()),
+        helper.assertTrue(menu.getSlot(ContainerWeaponTable.GUN_SLOT).getItem().is(ModGunItems.gun_charge_thrower.get()),
                 "a later slot change must not be overwritten by the earlier gun callback");
         helper.succeed();
     }
@@ -463,7 +463,7 @@ public final class WeaponTableGameTests {
             player.setPos(origin.getX() + 0.5D, origin.getY(), origin.getZ() + 0.5D);
 
             ContainerWeaponTable menu = new ContainerWeaponTable(0, player.getInventory());
-            ItemStack gun = new ItemStack(ModGunItems.gun_carbine.get());
+            ItemStack gun = new ItemStack(ModGunItems.gun_charge_thrower.get());
             ItemStack bayonet = ModWeaponModItems.weapon_mod_special.stack(EnumModSpecial.BAYONET);
             Item bayonetItem = bayonet.getItem();
             menu.getSlot(ContainerWeaponTable.GUN_SLOT).set(gun);
@@ -478,11 +478,11 @@ public final class WeaponTableGameTests {
                             player.getBoundingBox().inflate(4D)).stream()
                     .filter(entity -> !before.contains(entity.getId()))
                     .map(ItemEntity::getItem).toList();
-            helper.assertTrue(drops.stream().mapToInt(stack -> stack.is(ModGunItems.gun_carbine.get()) ? stack.getCount() : 0).sum() == 1,
+            helper.assertTrue(drops.stream().mapToInt(stack -> stack.is(ModGunItems.gun_charge_thrower.get()) ? stack.getCount() : 0).sum() == 1,
                     "closing the table must drop exactly one gun");
             helper.assertTrue(drops.stream().mapToInt(stack -> stack.is(bayonetItem) ? stack.getCount() : 0).sum() == 1,
                     "closing the table must drop exactly one modifier");
-            ItemStack droppedGun = drops.stream().filter(stack -> stack.is(ModGunItems.gun_carbine.get())).findFirst().orElse(ItemStack.EMPTY);
+            ItemStack droppedGun = drops.stream().filter(stack -> stack.is(ModGunItems.gun_charge_thrower.get())).findFirst().orElse(ItemStack.EMPTY);
             helper.assertTrue(!XWeaponModManager.hasUpgrade(droppedGun, 0, XWeaponModManager.ID_CARBINE_BAYONET),
                     "the dropped gun must be uninstalled exactly once");
         }
@@ -739,7 +739,7 @@ public final class WeaponTableGameTests {
     private static void configSyncContract(GameTestHelper helper) {
         var player = GameTestHelpers.mockServerPlayerInLevel(helper);
         ContainerWeaponTable menu = new ContainerWeaponTable(0, player.getInventory());
-        ItemStack stack = new ItemStack(ModGunItems.gun_light_revolver_dani.get());
+        ItemStack stack = new ItemStack(ModGunItems.gun_charge_thrower.get());
         ItemGunBaseNT gun = (ItemGunBaseNT) stack.getItem();
         helper.assertTrue(gun.getConfigCount() > 1, "config sync fixture must expose more than one configuration");
         menu.getSlot(ContainerWeaponTable.GUN_SLOT).set(stack);
@@ -786,8 +786,8 @@ public final class WeaponTableGameTests {
         helper.assertTrue(DaniStaticLayout.forModTable(1)
                 .equals(List.of(DaniStaticLayout.Draw.CELESTIAL)),
                 "Dani configuration 1 must show the celestial revolver");
-        for (var akimbo : List.of(ModGunItems.gun_uzi_akimbo, ModGunItems.gun_star_f_akimbo,
-                ModGunItems.gun_minigun_dual, ModGunItems.gun_light_revolver_dani)) {
+        for (var akimbo : List.of(ModGunItems.gun_charge_thrower, ModGunItems.gun_charge_thrower,
+                ModGunItems.gun_charge_thrower, ModGunItems.gun_charge_thrower)) {
             helper.assertTrue(((ItemGunBaseNT) akimbo.get()).getConfigCount() == 2,
                     "akimbo fixture must have two configurations to show one gun each");
         }

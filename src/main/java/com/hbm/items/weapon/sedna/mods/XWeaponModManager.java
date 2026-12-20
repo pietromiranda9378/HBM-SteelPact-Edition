@@ -217,24 +217,24 @@ public final class XWeaponModManager {
         def(ModWeaponModItems.weapon_mod_test, EnumModTest.OVERRIDE_15).addDefault(new WeaponModOverride(8, 15F, "OVERRIDE"));
         def(ModWeaponModItems.weapon_mod_test, EnumModTest.OVERRIDE_20).addDefault(new WeaponModOverride(9, 20F, "OVERRIDE"));
 
-        def(ModWeaponModItems.weapon_mod_generic, EnumModGeneric.IRON_DAMAGE).addMod(ModGunItems.gun_pepperbox, new WeaponModGenericDamage(100));
-        def(ModWeaponModItems.weapon_mod_generic, EnumModGeneric.IRON_DURA).addMod(ModGunItems.gun_pepperbox, new WeaponModGenericDurability(101));
-        Supplier<Item>[] steel = items(ModGunItems.gun_light_revolver, ModGunItems.gun_light_revolver_atlas, ModGunItems.gun_henry,
-                ModGunItems.gun_henry_lincoln, ModGunItems.gun_greasegun, ModGunItems.gun_maresleg, ModGunItems.gun_maresleg_akimbo,
-                ModGunItems.gun_flaregun);
-        Supplier<Item>[] dura = items(ModGunItems.gun_am180, ModGunItems.gun_liberator, ModGunItems.gun_congolake, item("gun_flamer"),
+        def(ModWeaponModItems.weapon_mod_generic, EnumModGeneric.IRON_DAMAGE).addMod(item("gun_pepperbox"), new WeaponModGenericDamage(100));
+        def(ModWeaponModItems.weapon_mod_generic, EnumModGeneric.IRON_DURA).addMod(item("gun_pepperbox"), new WeaponModGenericDurability(101));
+        Supplier<Item>[] steel = items(item("gun_light_revolver"), item("gun_light_revolver_atlas"), item("gun_henry"),
+                item("gun_henry_lincoln"), item("gun_greasegun"), item("gun_maresleg"), item("gun_maresleg_akimbo"),
+                item("gun_flaregun"));
+        Supplier<Item>[] dura = items(item("gun_am180"), item("gun_liberator"), item("gun_congolake"), item("gun_flamer"),
                 item("gun_flamer_topaz"));
-        Supplier<Item>[] desh = items(ModGunItems.gun_heavy_revolver, ModGunItems.gun_carbine, ModGunItems.gun_uzi,
-                ModGunItems.gun_uzi_akimbo, ModGunItems.gun_spas12, item("gun_panzerschreck"));
-        Supplier<Item>[] wsteel = items(ModGunItems.gun_star_f, ModGunItems.gun_star_f_akimbo, ModGunItems.gun_g3, ModGunItems.gun_g3_zebra,
-                ModGunItems.gun_mk108, ModGunItems.gun_chemthrower);
-        Supplier<Item>[] ferro = items(ModGunItems.gun_amat, ModGunItems.gun_m2, ModGunItems.gun_autoshotgun, ModGunItems.gun_autoshotgun_shredder,
+        Supplier<Item>[] desh = items(item("gun_heavy_revolver"), item("gun_carbine"), item("gun_uzi"),
+                item("gun_uzi_akimbo"), item("gun_spas12"), item("gun_panzerschreck"));
+        Supplier<Item>[] wsteel = items(item("gun_star_f"), item("gun_star_f_akimbo"), item("gun_g3"), item("gun_g3_zebra"),
+                item("gun_mk108"), item("gun_chemthrower"));
+        Supplier<Item>[] ferro = items(item("gun_amat"), item("gun_m2"), item("gun_autoshotgun"), item("gun_autoshotgun_shredder"),
                 item("gun_quadro"));
-        Supplier<Item>[] tcalloy = items(ModGunItems.gun_lag, ModGunItems.gun_minigun, item("gun_missile_launcher"),
-                ModGunItems.gun_tesla_cannon);
-        Supplier<Item>[] bigmt = items(ModGunItems.gun_laser_pistol, ModGunItems.gun_laser_pistol_pew_pew, ModGunItems.gun_stg77,
-                item("gun_fatman"), ModGunItems.gun_tau);
-        Supplier<Item>[] bronze = items(ModGunItems.gun_lasrifle);
+        Supplier<Item>[] tcalloy = items(item("gun_lag"), item("gun_minigun"), item("gun_missile_launcher"),
+                item("gun_tesla_cannon"));
+        Supplier<Item>[] bigmt = items(item("gun_laser_pistol"), item("gun_laser_pistol_pew_pew"), item("gun_stg77"),
+                item("gun_fatman"), item("gun_tau"));
+        Supplier<Item>[] bronze = items(item("gun_lasrifle"));
         def(ModWeaponModItems.weapon_mod_generic, EnumModGeneric.STEEL_DAMAGE).addMod(steel, new WeaponModGenericDamage(102));
         def(ModWeaponModItems.weapon_mod_generic, EnumModGeneric.STEEL_DURA).addMod(steel, new WeaponModGenericDurability(103));
         def(ModWeaponModItems.weapon_mod_generic, EnumModGeneric.DURA_DAMAGE).addMod(dura, new WeaponModGenericDamage(104));
@@ -252,33 +252,33 @@ public final class XWeaponModManager {
         def(ModWeaponModItems.weapon_mod_generic, EnumModGeneric.BRONZE_DAMAGE).addMod(bronze, new WeaponModGenericDamage(116));
         def(ModWeaponModItems.weapon_mod_generic, EnumModGeneric.BRONZE_DURA).addMod(bronze, new WeaponModGenericDurability(117));
 
-        def(ModWeaponModItems.weapon_mod_special, EnumModSpecial.SPEEDLOADER).addMod(ModGunItems.gun_liberator, new WeaponModLiberatorSpeedloader(200));
-        def(ModWeaponModItems.weapon_mod_special, EnumModSpecial.SILENCER).addMod(items(ModGunItems.gun_am180, ModGunItems.gun_uzi, ModGunItems.gun_uzi_akimbo,
-                ModGunItems.gun_star_f, ModGunItems.gun_star_f_akimbo, ModGunItems.gun_g3, ModGunItems.gun_amat), new WeaponModSilencer(ID_SILENCER));
-        def(ModWeaponModItems.weapon_mod_special, EnumModSpecial.SCOPE).addMod(items(ModGunItems.gun_heavy_revolver, ModGunItems.gun_carbine,
-                ModGunItems.gun_g3, ModGunItems.gun_mas36, ModGunItems.gun_charge_thrower), new WeaponModScope(ID_SCOPE));
-        def(ModWeaponModItems.weapon_mod_special, EnumModSpecial.SAW).addMod(items(ModGunItems.gun_maresleg, ModGunItems.gun_double_barrel), new WeaponModSawedOff(ID_SAWED_OFF))
+        def(ModWeaponModItems.weapon_mod_special, EnumModSpecial.SPEEDLOADER).addMod(item("gun_liberator"), new WeaponModLiberatorSpeedloader(200));
+        def(ModWeaponModItems.weapon_mod_special, EnumModSpecial.SILENCER).addMod(items(item("gun_am180"), item("gun_uzi"), item("gun_uzi_akimbo"),
+                item("gun_star_f"), item("gun_star_f_akimbo"), item("gun_g3"), item("gun_amat")), new WeaponModSilencer(ID_SILENCER));
+        def(ModWeaponModItems.weapon_mod_special, EnumModSpecial.SCOPE).addMod(items(item("gun_heavy_revolver"), item("gun_carbine"),
+                item("gun_g3"), item("gun_mas36"), ModGunItems.gun_charge_thrower), new WeaponModScope(ID_SCOPE));
+        def(ModWeaponModItems.weapon_mod_special, EnumModSpecial.SAW).addMod(items(item("gun_maresleg"), item("gun_double_barrel")), new WeaponModSawedOff(ID_SAWED_OFF))
                 .addMod(item("gun_panzerschreck"), new WeaponModPanzerschreckSawedOff(ID_NO_SHIELD))
-                .addMod(items(ModGunItems.gun_g3, ModGunItems.gun_g3_zebra), new WeapnModG3SawedOff(ID_NO_STOCK));
-        def(ModWeaponModItems.weapon_mod_special, EnumModSpecial.GREASEGUN).addMod(ModGunItems.gun_greasegun, new WeaponModGreasegun(ID_GREASEGUN_CLEAN));
-        def(ModWeaponModItems.weapon_mod_special, EnumModSpecial.SLOWDOWN).addMod(items(ModGunItems.gun_minigun, ModGunItems.gun_minigun_dual), new WeaponModSlowdown(207));
-        def(ModWeaponModItems.weapon_mod_special, EnumModSpecial.SPEEDUP).addMod(items(ModGunItems.gun_minigun, ModGunItems.gun_minigun_dual), new WeaponModMinigunSpeedup(ID_MINIGUN_SPEED))
-                .addMod(items(ModGunItems.gun_autoshotgun, ModGunItems.gun_autoshotgun_shredder, ModGunItems.gun_mk108), new WeaponModShredderSpeedup(209));
-        def(ModWeaponModItems.weapon_mod_special, EnumModSpecial.CHOKE).addMod(items(ModGunItems.gun_pepperbox, ModGunItems.gun_maresleg,
-                ModGunItems.gun_double_barrel, ModGunItems.gun_liberator, ModGunItems.gun_spas12, ModGunItems.gun_autoshotgun_sexy,
-                ModGunItems.gun_autoshotgun_heretic), new WeaponModChoke(210));
-        def(ModWeaponModItems.weapon_mod_special, EnumModSpecial.FURNITURE_GREEN).addMod(ModGunItems.gun_g3, new WeaponModPolymerFurniture(ID_FURNITURE_GREEN));
-        def(ModWeaponModItems.weapon_mod_special, EnumModSpecial.FURNITURE_BLACK).addMod(ModGunItems.gun_g3, new WeaponModPolymerFurniture(ID_FURNITURE_BLACK));
-        def(ModWeaponModItems.weapon_mod_special, EnumModSpecial.BAYONET).addMod(ModGunItems.gun_mas36, new WeaponModMASBayonet(ID_MAS_BAYONET))
-                .addMod(ModGunItems.gun_carbine, new WeaponModCarbineBayonet(ID_CARBINE_BAYONET));
-        def(ModWeaponModItems.weapon_mod_special, EnumModSpecial.STACK_MAG).addMod(items(ModGunItems.gun_greasegun, ModGunItems.gun_uzi,
-                ModGunItems.gun_uzi_akimbo, ModGunItems.gun_aberrator, ModGunItems.gun_aberrator_eott), new WeaponModStackMag(214));
-        def(ModWeaponModItems.weapon_mod_special, EnumModSpecial.SKIN_SATURNITE).addMod(items(ModGunItems.gun_uzi, ModGunItems.gun_uzi_akimbo), new WeaponModUziSaturnite(ID_UZI_SATURN));
-        def(ModWeaponModItems.weapon_mod_special, EnumModSpecial.LAS_SHOTGUN).addMod(ModGunItems.gun_lasrifle, new WeaponModLasShotgun(ID_LAS_SHOTGUN));
-        def(ModWeaponModItems.weapon_mod_special, EnumModSpecial.LAS_CAPACITOR).addMod(ModGunItems.gun_lasrifle, new WeaponModLasCapacitor(ID_LAS_CAPACITOR));
-        def(ModWeaponModItems.weapon_mod_special, EnumModSpecial.LAS_AUTO).addMod(ModGunItems.gun_lasrifle, new WeaponModLasAuto(ID_LAS_AUTO));
-        def(ModWeaponModItems.weapon_mod_special, EnumModSpecial.NICKEL).addMod(ModGunItems.gun_n_i_4_n_i, new WeaponModNickel(ID_NI4NI_NICKEL, "COIN1"));
-        def(ModWeaponModItems.weapon_mod_special, EnumModSpecial.DOUBLOONS).addMod(ModGunItems.gun_n_i_4_n_i, new WeaponModNickel(ID_NI4NI_DOUBLOONS, "COIN2"));
+                .addMod(items(item("gun_g3"), item("gun_g3_zebra")), new WeapnModG3SawedOff(ID_NO_STOCK));
+        def(ModWeaponModItems.weapon_mod_special, EnumModSpecial.GREASEGUN).addMod(item("gun_greasegun"), new WeaponModGreasegun(ID_GREASEGUN_CLEAN));
+        def(ModWeaponModItems.weapon_mod_special, EnumModSpecial.SLOWDOWN).addMod(items(item("gun_minigun"), item("gun_minigun_dual")), new WeaponModSlowdown(207));
+        def(ModWeaponModItems.weapon_mod_special, EnumModSpecial.SPEEDUP).addMod(items(item("gun_minigun"), item("gun_minigun_dual")), new WeaponModMinigunSpeedup(ID_MINIGUN_SPEED))
+                .addMod(items(item("gun_autoshotgun"), item("gun_autoshotgun_shredder"), item("gun_mk108")), new WeaponModShredderSpeedup(209));
+        def(ModWeaponModItems.weapon_mod_special, EnumModSpecial.CHOKE).addMod(items(item("gun_pepperbox"), item("gun_maresleg"),
+                item("gun_double_barrel"), item("gun_liberator"), item("gun_spas12"), item("gun_autoshotgun_sexy"),
+                item("gun_autoshotgun_heretic")), new WeaponModChoke(210));
+        def(ModWeaponModItems.weapon_mod_special, EnumModSpecial.FURNITURE_GREEN).addMod(item("gun_g3"), new WeaponModPolymerFurniture(ID_FURNITURE_GREEN));
+        def(ModWeaponModItems.weapon_mod_special, EnumModSpecial.FURNITURE_BLACK).addMod(item("gun_g3"), new WeaponModPolymerFurniture(ID_FURNITURE_BLACK));
+        def(ModWeaponModItems.weapon_mod_special, EnumModSpecial.BAYONET).addMod(item("gun_mas36"), new WeaponModMASBayonet(ID_MAS_BAYONET))
+                .addMod(item("gun_carbine"), new WeaponModCarbineBayonet(ID_CARBINE_BAYONET));
+        def(ModWeaponModItems.weapon_mod_special, EnumModSpecial.STACK_MAG).addMod(items(item("gun_greasegun"), item("gun_uzi"),
+                item("gun_uzi_akimbo"), item("gun_aberrator"), item("gun_aberrator_eott")), new WeaponModStackMag(214));
+        def(ModWeaponModItems.weapon_mod_special, EnumModSpecial.SKIN_SATURNITE).addMod(items(item("gun_uzi"), item("gun_uzi_akimbo")), new WeaponModUziSaturnite(ID_UZI_SATURN));
+        def(ModWeaponModItems.weapon_mod_special, EnumModSpecial.LAS_SHOTGUN).addMod(item("gun_lasrifle"), new WeaponModLasShotgun(ID_LAS_SHOTGUN));
+        def(ModWeaponModItems.weapon_mod_special, EnumModSpecial.LAS_CAPACITOR).addMod(item("gun_lasrifle"), new WeaponModLasCapacitor(ID_LAS_CAPACITOR));
+        def(ModWeaponModItems.weapon_mod_special, EnumModSpecial.LAS_AUTO).addMod(item("gun_lasrifle"), new WeaponModLasAuto(ID_LAS_AUTO));
+        def(ModWeaponModItems.weapon_mod_special, EnumModSpecial.NICKEL).addMod(item("gun_n_i_4_n_i"), new WeaponModNickel(ID_NI4NI_NICKEL, "COIN1"));
+        def(ModWeaponModItems.weapon_mod_special, EnumModSpecial.DOUBLOONS).addMod(item("gun_n_i_4_n_i"), new WeaponModNickel(ID_NI4NI_DOUBLOONS, "COIN2"));
         def(ModWeaponModItems.weapon_mod_special, EnumModSpecial.DRILL_HSS).addMod(ModGunItems.gun_drill, new WeaponModDrill(ID_DRILL_HSS).damage(1.25F).dt(3F).pierce(0.15F).harvest(3));
         def(ModWeaponModItems.weapon_mod_special, EnumModSpecial.DRILL_WEAPONSTEEL).addMod(ModGunItems.gun_drill, new WeaponModDrill(ID_DRILL_WSTEEL).damage(1.5F).dt(5F).pierce(0.2F).aoe(2).harvest(3));
         def(ModWeaponModItems.weapon_mod_special, EnumModSpecial.DRILL_TCALLOY).addMod(ModGunItems.gun_drill, new WeaponModDrill(ID_DRILL_TCALLOY).damage(2F).dt(7.5F).pierce(0.2F).reach(2).aoe(3).harvest(4));
@@ -299,14 +299,14 @@ public final class XWeaponModManager {
         var r556 = new BulletConfig[]{XFactory556mm.r556_sp, XFactory556mm.r556_fmj, XFactory556mm.r556_jhp, XFactory556mm.r556_ap};
         var r762 = new BulletConfig[]{XFactory762mm.r762_sp, XFactory762mm.r762_fmj, XFactory762mm.r762_jhp, XFactory762mm.r762_ap, XFactory762mm.r762_du, XFactory762mm.r762_he};
         var bmg50 = new BulletConfig[]{XFactory50.bmg50_sp, XFactory50.bmg50_fmj, XFactory50.bmg50_jhp, XFactory50.bmg50_ap, XFactory50.bmg50_du, XFactory50.bmg50_he};
-        def(ModWeaponModItems.weapon_mod_caliber, EnumModCaliber.P9).addMod(ModGunItems.gun_henry, new WeaponModCaliber(300, 28, 10F, p9)).addMod(ModGunItems.gun_star_f, new WeaponModCaliber(301, 12, 15F, p9)).addMod(ModGunItems.gun_star_f_akimbo, new WeaponModCaliber(302, 12, 15F, p9));
-        def(ModWeaponModItems.weapon_mod_caliber, EnumModCaliber.P45).addMod(ModGunItems.gun_henry, new WeaponModCaliber(310, 28, 10F, p45)).addMod(ModGunItems.gun_greasegun, new WeaponModCaliber(311, 24, 3F, p45)).addMod(ModGunItems.gun_uzi, new WeaponModCaliber(312, 24, 3F, p45)).addMod(ModGunItems.gun_uzi_akimbo, new WeaponModCaliber(313, 24, 3F, p45)).addMod(ModGunItems.gun_lag, new WeaponModCaliber(314, 15, 25F, p45));
-        def(ModWeaponModItems.weapon_mod_caliber, EnumModCaliber.P22).addMod(ModGunItems.gun_henry, new WeaponModCaliber(320, 28, 10F, p22)).addMod(ModGunItems.gun_uzi, new WeaponModCaliber(321, 40, 3F, p22)).addMod(ModGunItems.gun_uzi_akimbo, new WeaponModCaliber(322, 40, 3F, p22));
-        def(ModWeaponModItems.weapon_mod_caliber, EnumModCaliber.M357).addMod(ModGunItems.gun_henry, new WeaponModCaliber(330, 20, 10F, m357)).addMod(ModGunItems.gun_lag, new WeaponModCaliber(331, 15, 25F, m357));
-        def(ModWeaponModItems.weapon_mod_caliber, EnumModCaliber.M44).addMod(ModGunItems.gun_lag, new WeaponModCaliber(340, 13, 25F, m44));
-        def(ModWeaponModItems.weapon_mod_caliber, EnumModCaliber.R556).addMod(ModGunItems.gun_henry, new WeaponModCaliber(350, 10, 10F, r556)).addMod(ModGunItems.gun_carbine, new WeaponModCaliber(351, 20, 15F, r556)).addMod(items(ModGunItems.gun_minigun, ModGunItems.gun_minigun_dual), new WeaponModCaliber(352, 0, 6F, r556));
-        def(ModWeaponModItems.weapon_mod_caliber, EnumModCaliber.R762).addMod(ModGunItems.gun_henry, new WeaponModCaliber(360, 8, 10F, r762)).addMod(ModGunItems.gun_g3, new WeaponModCaliber(361, 24, 5F, r762));
-        def(ModWeaponModItems.weapon_mod_caliber, EnumModCaliber.BMG50).addMod(ModGunItems.gun_henry, new WeaponModCaliber(370, 5, 10F, bmg50)).addMod(items(ModGunItems.gun_minigun, ModGunItems.gun_minigun_dual), new WeaponModCaliber(371, 0, 6F, bmg50));
+        def(ModWeaponModItems.weapon_mod_caliber, EnumModCaliber.P9).addMod(item("gun_henry"), new WeaponModCaliber(300, 28, 10F, p9)).addMod(item("gun_star_f"), new WeaponModCaliber(301, 12, 15F, p9)).addMod(item("gun_star_f_akimbo"), new WeaponModCaliber(302, 12, 15F, p9));
+        def(ModWeaponModItems.weapon_mod_caliber, EnumModCaliber.P45).addMod(item("gun_henry"), new WeaponModCaliber(310, 28, 10F, p45)).addMod(item("gun_greasegun"), new WeaponModCaliber(311, 24, 3F, p45)).addMod(item("gun_uzi"), new WeaponModCaliber(312, 24, 3F, p45)).addMod(item("gun_uzi_akimbo"), new WeaponModCaliber(313, 24, 3F, p45)).addMod(item("gun_lag"), new WeaponModCaliber(314, 15, 25F, p45));
+        def(ModWeaponModItems.weapon_mod_caliber, EnumModCaliber.P22).addMod(item("gun_henry"), new WeaponModCaliber(320, 28, 10F, p22)).addMod(item("gun_uzi"), new WeaponModCaliber(321, 40, 3F, p22)).addMod(item("gun_uzi_akimbo"), new WeaponModCaliber(322, 40, 3F, p22));
+        def(ModWeaponModItems.weapon_mod_caliber, EnumModCaliber.M357).addMod(item("gun_henry"), new WeaponModCaliber(330, 20, 10F, m357)).addMod(item("gun_lag"), new WeaponModCaliber(331, 15, 25F, m357));
+        def(ModWeaponModItems.weapon_mod_caliber, EnumModCaliber.M44).addMod(item("gun_lag"), new WeaponModCaliber(340, 13, 25F, m44));
+        def(ModWeaponModItems.weapon_mod_caliber, EnumModCaliber.R556).addMod(item("gun_henry"), new WeaponModCaliber(350, 10, 10F, r556)).addMod(item("gun_carbine"), new WeaponModCaliber(351, 20, 15F, r556)).addMod(items(item("gun_minigun"), item("gun_minigun_dual")), new WeaponModCaliber(352, 0, 6F, r556));
+        def(ModWeaponModItems.weapon_mod_caliber, EnumModCaliber.R762).addMod(item("gun_henry"), new WeaponModCaliber(360, 8, 10F, r762)).addMod(item("gun_g3"), new WeaponModCaliber(361, 24, 5F, r762));
+        def(ModWeaponModItems.weapon_mod_caliber, EnumModCaliber.BMG50).addMod(item("gun_henry"), new WeaponModCaliber(370, 5, 10F, bmg50)).addMod(items(item("gun_minigun"), item("gun_minigun_dual")), new WeaponModCaliber(371, 0, 6F, bmg50));
         // HBM's own modifiers take their saved names from the 1.7 id table
         for (Map.Entry<Integer, String> entry : NAMES.entrySet()) {
             IWeaponMod mod = idToMod.get(entry.getKey());

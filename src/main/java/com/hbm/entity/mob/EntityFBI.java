@@ -112,10 +112,6 @@ public class EntityFBI extends CompatMonster implements RangedAttackMob {
     }
 
     public void equipRaidLoadout() {
-        setItemSlot(EquipmentSlot.MAINHAND, random.nextBoolean()
-                ? ModGunItems.gun_heavy_revolver.get().getDefaultInstance()
-                : ModGunItems.gun_spas12.get().getDefaultInstance());
-
         if (random.nextInt(5) == 0) {
             setItemSlot(EquipmentSlot.HEAD, ModArmorItems.security_helmet.get().getDefaultInstance());
             setItemSlot(EquipmentSlot.CHEST, ModArmorItems.security_plate.get().getDefaultInstance());

@@ -29,7 +29,7 @@ public class TileEntityTurretChekhov extends TileEntityTurretBaseNT {
     private boolean manual;
 
     public TileEntityTurretChekhov(BlockPos pos, BlockState state) {
-        this(ModBlockEntities.TURRET_CHEKHOV.get(), pos, state);
+        this(ModBlockEntities.TURRET_RICHARD.get(), pos, state);
     }
 
     protected TileEntityTurretChekhov(BlockEntityType<?> type, BlockPos pos, BlockState state) {

@@ -821,29 +821,8 @@ public final class AssemblyMachineTable extends GenericTableSource<GenericRecipe
                 .inputItems(ANY_HIGHEXPLOSIVE.ingot().count(3), new ComparableStack(ModItems.neutron_reflector.get(), 2), new ComparableStack(ModItems.plate_polymer.get(), 6), W.wire().count(6), new ComparableStack(ModFuelItems.biomass_compressed.get(), 4)));
 
         // turrets
-        this.register(new GenericRecipe("ass.turretchekhov").setup(200, 100).outputItems(new ItemStack(ModTurretBlocks.turret_chekhov.get().asItem(), 1))
-                .inputItems(new ComparableStack(ModBatteryItems.PACKS.get(EnumBatteryPack.BATTERY_LEAD).get(), 1), STEEL.ingot().count(16), new ComparableStack(ModItems.motor.get(), 3), new ComparableStack(ModIntermediateItems.circuit(EnumCircuitType.ADVANCED), 1), STEEL.pipe().count(3), mechanism(GUNMETAL).count(3), new ComparableStack(ModStorageBlocks.crate_iron.get().asItem(), 1), new ComparableStack(ModItems.crt_display.get(), 1))
-                .setPools528(GenericRecipes.POOL_PREFIX_528 + "bmg"));
-        this.register(new GenericRecipe("ass.turretfriendly").setup(200, 100).outputItems(new ItemStack(ModTurretBlocks.turret_friendly.get().asItem(), 1))
-                .inputItems(new ComparableStack(ModBatteryItems.PACKS.get(EnumBatteryPack.BATTERY_LEAD).get(), 1), STEEL.ingot().count(16), new ComparableStack(ModItems.motor.get(), 3), new ComparableStack(ModIntermediateItems.circuit(EnumCircuitType.BASIC), 1), STEEL.pipe().count(3), mechanism(GUNMETAL).count(1), new ComparableStack(ModStorageBlocks.crate_iron.get().asItem(), 1), new ComparableStack(ModItems.crt_display.get(), 1))
-                .setPools528(GenericRecipes.POOL_PREFIX_528 + "bmg"));
-        this.register(new GenericRecipe("ass.turretjeremy").setup(200, 100).outputItems(new ItemStack(ModTurretBlocks.turret_jeremy.get().asItem(), 1))
-                .inputItems(new ComparableStack(ModBatteryItems.PACKS.get(EnumBatteryPack.BATTERY_LEAD).get(), 1), STEEL.ingot().count(16), new ComparableStack(ModItems.motor.get(), 2), new ComparableStack(ModIntermediateItems.circuit(EnumCircuitType.ADVANCED), 1), new ComparableStack(ModItems.motor_desh.get(), 1), STEEL.shell().count(3), mechanism(WEAPONSTEEL).count(3), new ComparableStack(ModStorageBlocks.crate_steel.get().asItem(), 1), new ComparableStack(ModItems.crt_display.get(), 1))
-                .setPools528(GenericRecipes.POOL_PREFIX_528 + "bmg"));
-        this.register(new GenericRecipe("ass.turrettauon").setup(200, 100).outputItems(new ItemStack(ModTurretBlocks.turret_tauon.get().asItem(), 1))
-                .inputItems(new ComparableStack(ModBatteryItems.PACKS.get(EnumBatteryPack.CAPACITOR_NIOBIUM).get(), 1), STEEL.ingot().count(16), ANY_PLASTIC.ingot().count(4), new ComparableStack(ModItems.motor.get(), 2), new ComparableStack(ModIntermediateItems.circuit(EnumCircuitType.ADVANCED), 1), new ComparableStack(ModItems.motor_desh.get(), 1), CU.ingot().count(32), mechanism(BIGMT).count(3), new ComparableStack(ModItems.crt_display.get(), 1))
-                .setPools528(GenericRecipes.POOL_PREFIX_528 + "bmg"));
         this.register(new GenericRecipe("ass.turretrichard").setup(200, 100).outputItems(new ItemStack(ModTurretBlocks.turret_richard.get().asItem(), 1))
                 .inputItems(new ComparableStack(ModBatteryItems.PACKS.get(EnumBatteryPack.BATTERY_LEAD).get(), 1), STEEL.ingot().count(16), new ComparableStack(ModItems.motor.get(), 2), new ComparableStack(ModIntermediateItems.circuit(EnumCircuitType.ADVANCED), 1), ANY_PLASTIC.ingot().count(2), STEEL.shell().count(8), mechanism(WEAPONSTEEL).count(3), new ComparableStack(ModStorageBlocks.crate_steel.get().asItem(), 1), new ComparableStack(ModItems.crt_display.get(), 1))
-                .setPools528(GenericRecipes.POOL_PREFIX_528 + "bmg"));
-        this.register(new GenericRecipe("ass.turrethoward").setup(200, 100).outputItems(new ItemStack(ModTurretBlocks.turret_howard.get().asItem(), 1))
-                .inputItems(new ComparableStack(ModBatteryItems.PACKS.get(EnumBatteryPack.BATTERY_LEAD).get(), 1), STEEL.ingot().count(24), new ComparableStack(ModItems.motor.get(), 2), new ComparableStack(ModItems.motor_desh.get(), 2), new ComparableStack(ModIntermediateItems.circuit(EnumCircuitType.ADVANCED), 3), STEEL.pipe().count(10), mechanism(WEAPONSTEEL).count(3), new ComparableStack(ModStorageBlocks.crate_steel.get().asItem(), 1), new ComparableStack(ModItems.crt_display.get(), 1))
-                .setPools528(GenericRecipes.POOL_PREFIX_528 + "bmg"));
-        this.register(new GenericRecipe("ass.maxwell").setup(200, 100).outputItems(new ItemStack(ModTurretBlocks.turret_maxwell.get().asItem(), 1))
-                .inputItems(new ComparableStack(ModBatteryItems.PACKS.get(EnumBatteryPack.CAPACITOR_NIOBIUM).get(), 1), STEEL.ingot().count(24), new ComparableStack(ModItems.motor.get(), 2), new ComparableStack(ModIntermediateItems.circuit(EnumCircuitType.ADVANCED), 2), STEEL.pipe().count(4), mechanism(BIGMT).count(3), new ComparableStack(ModItems.magnetron.get(), 16), ANY_RESISTANTALLOY.ingot().count(8), new ComparableStack(ModItems.crt_display.get(), 1))
-                .setPools528(GenericRecipes.POOL_PREFIX_528 + "bmg"));
-        this.register(new GenericRecipe("ass.fritz").setup(200, 100).outputItems(new ItemStack(ModTurretBlocks.turret_fritz.get().asItem(), 1))
-                .inputItems(new ComparableStack(ModBatteryItems.PACKS.get(EnumBatteryPack.BATTERY_LEAD).get(), 1), STEEL.ingot().count(16), new ComparableStack(ModItems.motor.get(), 3), new ComparableStack(ModIntermediateItems.circuit(EnumCircuitType.ADVANCED), 1), STEEL.pipe().count(8), mechanism(GUNMETAL).count(3), new ComparableStack(ModFluidNetBlocks.barrel_steel.get().asItem()))
                 .setPools528(GenericRecipes.POOL_PREFIX_528 + "bmg"));
         this.register(new GenericRecipe("ass.arty").setup(1_200, 100).outputItems(new ItemStack(ModTurretBlocks.turret_arty.get().asItem(), 1))
                 .inputItems(new ComparableStack(ModBatteryItems.PACKS.get(EnumBatteryPack.BATTERY_LITHIUM).get(), 1), STEEL.ingot().count(64), STEEL.ingot().count(64), new ComparableStack(ModItems.motor_desh.get(), 5), new ComparableStack(ModIntermediateItems.circuit(EnumCircuitType.ADVANCED), 3), STEEL.pipe().count(12), mechanism(WEAPONSTEEL).count(16), new ComparableStack(ModRadarUtilityBlocks.machine_radar.get().asItem(), 1), new ComparableStack(ModItems.crt_display.get(), 1))
@@ -1203,17 +1182,6 @@ public final class AssemblyMachineTable extends GenericTableSource<GenericRecipe
         // "alloyUltimate" and HBM parts) is not a row: the port has no Mekanism integration and no enableMekanismChanges
         // key; Mekanism exists only on the NeoForge/Forge nodes, and the row would need a mod-loaded load condition so its
         // mekanism:digital_miner output decodes, plus Mekanism's ultimate-alloy tag as the ingredient
-
-        // port: 1.12.2 AssemblerRecipes' gluon gun (256 ticks), a gun 1.7 does not have. Its tier 6 targeting circuits,
-        // advanced ring coils, copper wire item, Li-ion blocks and high-tech mechanisms are 1.7's bismoid circuit, golden
-        // ring coil, copper wire, lithium battery pack and saturnite mechanism.
-        this.register(new GenericRecipe("ass.gunegon").setup(256, 100).outputItems(new ItemStack(ModGunItems.gun_egon.get(), 1))
-                .inputItems(mechanism(BIGMT).count(4), STEEL.plate().count(16), PB.plate().count(24),
-                        new ComparableStack(ModItems.coil_gold_torus.get(), 32),
-                        new ComparableStack(ModIntermediateItems.circuit(EnumCircuitType.BISMOID), 4),
-                        new ComparableStack(ModItems.plate_polymer.get(), 8),
-                        new ComparableStack(ModBatteryItems.PACKS.get(EnumBatteryPack.BATTERY_LITHIUM).get(), 2),
-                        new ComparableStack(ModMachineBlocks.machine_waste_drum.get().asItem(), 1), CU.wire().count(8)));
 
         // port: the port-only Clawd bobblehead, from Klaus and the slop its supercomputer run leaves behind.
         this.register(new GenericRecipe("ass.bobbleclawd").setup(200, 100).outputItems(ModDecoCrateBlocks.bobblehead_family.stack(BlockBobble.BobbleType.CLAWD))

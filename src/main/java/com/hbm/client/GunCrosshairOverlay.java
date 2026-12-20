@@ -2,8 +2,6 @@ package com.hbm.client;
 
 import com.hbm.Constants;
 import com.hbm.client.gun.GluonGunClient;
-import com.hbm.client.gun.JadeShotgunClient;
-import com.hbm.items.ModGunItems;
 import com.hbm.items.weapon.sedna.Crosshair;
 import com.hbm.items.weapon.sedna.GunConfig;
 import com.hbm.items.weapon.sedna.ItemGunBaseNT;
@@ -36,10 +34,6 @@ public final class GunCrosshairOverlay {
         GunConfig config = gun.getConfig(stack, 0);
         if (gun instanceof ItemGunEgon) {
             GluonGunClient.renderCrosshair(graphics);
-            return true;
-        }
-        if (gun == ModGunItems.gun_jshotgun.get()) {
-            JadeShotgunClient.renderCrosshair(graphics);
             return true;
         }
         if (gun instanceof ItemGunStinger) {

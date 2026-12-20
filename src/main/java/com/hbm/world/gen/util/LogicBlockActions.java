@@ -253,8 +253,6 @@ public class LogicBlockActions {
                 blitz.snapTo(pos.getX(), heightValue(world, pos.getX(), pos.getZ()) + 2, pos.getZ(), 0, 0);
                 world.addFreshEntity(blitz);
             }
-
-            if (world.getBlockEntity(pos) instanceof Container crate) crate.setItem(15, new ItemStack(ModGunItems.gun_bolter.get()));
         }
     };
 
@@ -395,11 +393,7 @@ public class LogicBlockActions {
             Player player = players.isEmpty() ? null : players.get(0);
 
             if (world.getBlockEntity(pos) instanceof BlockSkeletonHolder.TileEntitySkeletonHolder skeleton) {
-                if (player != null && hasItem(player, ModGunItems.gun_hangman.get())) {
-                    skeleton.setItem(clayTablet(0));
-                } else {
-                    skeleton.setItem(new ItemStack(ModGunItems.gun_hangman.get()));
-                }
+                skeleton.setItem(clayTablet(0));
             }
         }
     };

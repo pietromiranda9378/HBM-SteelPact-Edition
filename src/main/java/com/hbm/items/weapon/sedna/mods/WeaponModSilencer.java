@@ -12,7 +12,7 @@ public final class WeaponModSilencer extends WeaponModBase {
     @Override
     public <T> T eval(T base, ItemStack gun, String key, Object parent) {
         if (key == Receiver.S_FIRESOUND) {
-            return cast(gun.is(ModGunItems.gun_amat.get()) ? ModGunSounds.FIRE_AMAT_SILENCER.get() : ModGunSounds.FIRE_SILENCED.get(), base);
+            return cast(ModGunSounds.FIRE_SILENCED.get(), base);
         }
         return base;
     }

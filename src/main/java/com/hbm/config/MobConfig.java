@@ -11,7 +11,7 @@ public final class MobConfig {
     private MobConfig() {}
 
 
-    public static boolean enableMaskman = true;
+    public static boolean enableMaskman = false;
     public static int maskmanDelay = 20 * 60; // 20 minutes
     public static int maskmanMinRad = 50;
     public static boolean maskmanUnderground = true;
@@ -25,7 +25,7 @@ public final class MobConfig {
     public static int raidAttackReach = 2;
     public static int raidAttackDistance = 32;
 
-    public static boolean enableElementals = true;
+    public static boolean enableElementals = false;
     public static int elementalDelay = 30 * 60 * 60;
     public static int elementalChance = 2;
     public static int elementalAmount = 10;
@@ -36,7 +36,7 @@ public final class MobConfig {
     public static boolean enableMobWeapons = true;
     public static double mobWeaponSootReduction = 0;
     
-    public static boolean enableHives = true;
+    public static boolean enableHives = false;
     public static int hiveSpawn = 256;
     public static double scoutThreshold = 1;
     public static int scoutSwarmSpawnChance = 3;
@@ -83,7 +83,7 @@ public final class MobConfig {
 
         final String CATEGORY = CommonConfig.CATEGORY_MOBS;
 
-        enableMaskman = CommonConfig.createConfigBool(config, CATEGORY, "12.M00_enableMaskman", "Whether mask man should spawn", true);
+        enableMaskman = CommonConfig.createConfigBool(config, CATEGORY, "12.M00_enableMaskman", "Whether mask man should spawn", false);
         maskmanDelay = CommonConfig.createConfigInt(config, CATEGORY, "12.M01_maskmanTimer", "How many world seconds need to pass for mask man to spawn, if the requirements are met", 20 * 60);
         maskmanMinRad = CommonConfig.createConfigInt(config, CATEGORY, "12.M03_maskmanMinRad", "The amount of radiation needed for mask man to spawn", 50);
         maskmanUnderground = CommonConfig.createConfigBool(config, CATEGORY, "12.M04_maskmanUnderound", "Whether players need to be underground for mask man to spawn", true);
@@ -97,7 +97,7 @@ public final class MobConfig {
         raidAttackDistance = CommonConfig.createConfigInt(config, CATEGORY, "12.F06_raidAttackDistance", "How far away agents will spawn from the targeted player", 32);
         raidDrones = CommonConfig.createConfigInt(config, CATEGORY, "12.F07_raidDrones", "How many quadcopter drones are spawned each raid", 5);
 
-        enableElementals = CommonConfig.createConfigBool(config, CATEGORY, "12.E00_enableMeltdownElementals", "Whether there should be radiation elementals", true);
+        enableElementals = CommonConfig.createConfigBool(config, CATEGORY, "12.E00_enableMeltdownElementals", "Whether there should be radiation elementals", false);
         elementalDelay = CommonConfig.createConfigInt(config, CATEGORY, "12.E01_elementalDelay", "How many world ticks need to pass for a check to be performed", 30 * 60 * 60);
         elementalChance = CommonConfig.createConfigInt(config, CATEGORY, "12.E02_elementalChance", "1:x chance to spawn elementals, must be at least 1", 2);
         elementalAmount = CommonConfig.createConfigInt(config, CATEGORY, "12.E03_elementalAmount", "How many elementals are spawned each raid", 10);
@@ -108,7 +108,7 @@ public final class MobConfig {
         enableMobWeapons = CommonConfig.createConfigBool(config, CATEGORY, "12.D02_enableMobWeapons", "Whether skeletons should have bows replaced with guns when spawning at higher soot levels", true);
         mobWeaponSootReduction = CommonConfig.createConfigDouble(config, CATEGORY, "12.D03_mobWeaponSootReduction", "Reduces the amount of soot needed for skeleton guns to appear", 0D);
 
-        enableHives = CommonConfig.createConfigBool(config, CATEGORY, "12.G00_enableHives", "Whether glyphid hives should spawn", true);
+        enableHives = CommonConfig.createConfigBool(config, CATEGORY, "12.G00_enableHives", "Whether glyphid hives should spawn", false);
         hiveSpawn = CommonConfig.createConfigInt(config, CATEGORY, "12.G01_hiveSpawn", "The average amount of chunks per hive", 256);
         scoutThreshold = CommonConfig.createConfigDouble(config, CATEGORY, "12.G02_scoutThreshold", "Minimum amount of soot for scouts to spawn", 1);
         spawnMax = CommonConfig.createConfigDouble(config, CATEGORY, "12.G07_spawnMax", "Maximum amount of glyphids being able to exist at once through natural spawning", 50);

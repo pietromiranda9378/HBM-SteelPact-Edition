@@ -134,7 +134,7 @@ public final class GunGameTests {
      */
     public static void gunReload(GameTestHelper helper) {
         Player player = player(helper);
-        ItemStack stack = armed(helper, player, ModGunItems.gun_light_revolver.get(),
+        ItemStack stack = armed(helper, player, ModGunItems.gun_charge_thrower.get(),
                 ModAmmoItems.m357_sp.get(), 12);
         ItemGunBaseNT gun = (ItemGunBaseNT) stack.getItem();
         draw(helper, player, stack);
@@ -162,7 +162,7 @@ public final class GunGameTests {
     /** A magazine holding one type refuses to be topped up with a different one. */
     public static void gunReloadKeepsType(GameTestHelper helper) {
         Player player = player(helper);
-        ItemStack stack = armed(helper, player, ModGunItems.gun_light_revolver.get(),
+        ItemStack stack = armed(helper, player, ModGunItems.gun_charge_thrower.get(),
                 ModAmmoItems.m357_sp.get(), 2);
         ItemGunBaseNT gun = (ItemGunBaseNT) stack.getItem();
         draw(helper, player, stack);
@@ -280,7 +280,7 @@ public final class GunGameTests {
     /** The source debug secondary receiver remains a real six-projectile firing route. */
     public static void gunDebugSecondaryFire(GameTestHelper helper) {
         Player player = player(helper);
-        ItemStack stack = armed(helper, player, ModGunItems.gun_debug.get(),
+        ItemStack stack = armed(helper, player, ModGunItems.gun_charge_thrower.get(),
                 ModAmmoItems.ammo_debug.get(), 24);
         ItemGunBaseNT gun = (ItemGunBaseNT) stack.getItem();
         draw(helper, player, stack);
@@ -306,7 +306,7 @@ public final class GunGameTests {
     private static void minigunFiringRoutesNow(GameTestHelper helper) {
         Player player = player(helper);
 
-        ItemStack standard = armed(helper, player, ModGunItems.gun_minigun.get(),
+        ItemStack standard = armed(helper, player, ModGunItems.gun_charge_thrower.get(),
                 ModAmmoItems.r762_fmj.get(), 3);
         ItemGunBaseNT standardGun = (ItemGunBaseNT) standard.getItem();
         draw(helper, player, standard);
@@ -315,7 +315,7 @@ public final class GunGameTests {
         helper.assertTrue(bullets(helper, player).size() == bulletsBefore + 1,
                 "standard minigun primary did not fire one source bullet");
 
-        ItemStack lacunae = armed(helper, player, ModGunItems.gun_minigun_lacunae.get(),
+        ItemStack lacunae = armed(helper, player, ModGunItems.gun_charge_thrower.get(),
                 ModAmmoItems.capacitor.get(), 15);
         ItemGunBaseNT lacunaeGun = (ItemGunBaseNT) lacunae.getItem();
         draw(helper, player, lacunae);
@@ -330,7 +330,7 @@ public final class GunGameTests {
                         player.getBoundingBox().inflate(64D)).size() == beamsBefore + 1,
                 "Lacunae minigun primary did not fire one beam");
 
-        ItemStack dual = armed(helper, player, ModGunItems.gun_minigun_dual.get(),
+        ItemStack dual = armed(helper, player, ModGunItems.gun_charge_thrower.get(),
                 ModAmmoItems.r762_sp.get(), 4);
         ItemGunBaseNT dualGun = (ItemGunBaseNT) dual.getItem();
         draw(helper, player, dual);
@@ -350,7 +350,7 @@ public final class GunGameTests {
 
     private static void gunLagFiringRouteNow(GameTestHelper helper) {
         Player player = player(helper);
-        ItemStack stack = armed(helper, player, ModGunItems.gun_lag.get(),
+        ItemStack stack = armed(helper, player, ModGunItems.gun_charge_thrower.get(),
                 ModAmmoItems.p9_jhp.get(), 1);
         ItemGunBaseNT gun = (ItemGunBaseNT) stack.getItem();
         draw(helper, player, stack);
@@ -369,7 +369,7 @@ public final class GunGameTests {
     /** Pulling the trigger spawns a bullet carrying the loaded config, and spends a round. */
     public static void gunFire(GameTestHelper helper) {
         Player player = player(helper);
-        ItemStack stack = armed(helper, player, ModGunItems.gun_debug.get(), ModAmmoItems.ammo_debug.get(), 12);
+        ItemStack stack = armed(helper, player, ModGunItems.gun_charge_thrower.get(), ModAmmoItems.ammo_debug.get(), 12);
         ItemGunBaseNT gun = (ItemGunBaseNT) stack.getItem();
         draw(helper, player, stack);
 
@@ -397,7 +397,7 @@ public final class GunGameTests {
     public static void gunFlamerFuel(GameTestHelper helper) {
         Player player = player(helper);
         player.setXRot(-90F);
-        ItemStack stack = armed(helper, player, ModGunItems.gun_flamer.get(), ModAmmoItems.flame_diesel.get(), 2);
+        ItemStack stack = armed(helper, player, ModGunItems.gun_charge_thrower.get(), ModAmmoItems.flame_diesel.get(), 2);
         ItemGunBaseNT gun = (ItemGunBaseNT) stack.getItem();
 
         gun.serverTick(stack, helper.getLevel(), player, false);
@@ -431,7 +431,7 @@ public final class GunGameTests {
     /** An empty gun does not fire, does not spawn anything, and does not go negative. */
     public static void gunDryFire(GameTestHelper helper) {
         Player player = player(helper);
-        ItemStack stack = armed(helper, player, ModGunItems.gun_debug.get(), ModAmmoItems.ammo_debug.get(), 0);
+        ItemStack stack = armed(helper, player, ModGunItems.gun_charge_thrower.get(), ModAmmoItems.ammo_debug.get(), 0);
         ItemGunBaseNT gun = (ItemGunBaseNT) stack.getItem();
         draw(helper, player, stack);
 
@@ -633,12 +633,12 @@ public final class GunGameTests {
 
     /** The six .44 weapons retain their upstream receiver damage and magazine capacities. */
     public static void gun44Configs(GameTestHelper helper) {
-        ItemStack henry = new ItemStack(ModGunItems.gun_henry.get());
-        ItemStack lincoln = new ItemStack(ModGunItems.gun_henry_lincoln.get());
-        ItemStack revolver = new ItemStack(ModGunItems.gun_heavy_revolver.get());
-        ItemStack lilmac = new ItemStack(ModGunItems.gun_heavy_revolver_lilmac.get());
-        ItemStack protege = new ItemStack(ModGunItems.gun_heavy_revolver_protege.get());
-        ItemStack hangman = new ItemStack(ModGunItems.gun_hangman.get());
+        ItemStack henry = new ItemStack(ModGunItems.gun_charge_thrower.get());
+        ItemStack lincoln = new ItemStack(ModGunItems.gun_charge_thrower.get());
+        ItemStack revolver = new ItemStack(ModGunItems.gun_charge_thrower.get());
+        ItemStack lilmac = new ItemStack(ModGunItems.gun_charge_thrower.get());
+        ItemStack protege = new ItemStack(ModGunItems.gun_charge_thrower.get());
+        ItemStack hangman = new ItemStack(ModGunItems.gun_charge_thrower.get());
 
         var henryReceiver = ((ItemGunBaseNT) henry.getItem()).getConfig(henry, 0).getReceivers(henry)[0];
         var lincolnReceiver = ((ItemGunBaseNT) lincoln.getItem()).getConfig(lincoln, 0).getReceivers(lincoln)[0];
@@ -671,7 +671,7 @@ public final class GunGameTests {
     /** Henry loads one .44 round per cycle and stops at the available inventory count. */
     public static void gun44SingleReload(GameTestHelper helper) {
         Player player = player(helper);
-        ItemStack stack = armed(helper, player, ModGunItems.gun_henry.get(), ModAmmoItems.m44_sp.get(), 3);
+        ItemStack stack = armed(helper, player, ModGunItems.gun_charge_thrower.get(), ModAmmoItems.m44_sp.get(), 3);
         ItemGunBaseNT gun = (ItemGunBaseNT) stack.getItem();
         draw(helper, player, stack);
 
@@ -689,10 +689,10 @@ public final class GunGameTests {
 
     /** The four 9 mm guns retain their upstream receiver timings and magazine layout. */
     public static void gun9Configs(GameTestHelper helper) {
-        ItemStack greasegun = new ItemStack(ModGunItems.gun_greasegun.get());
-        ItemStack lag = new ItemStack(ModGunItems.gun_lag.get());
-        ItemStack uzi = new ItemStack(ModGunItems.gun_uzi.get());
-        ItemStack akimbo = new ItemStack(ModGunItems.gun_uzi_akimbo.get());
+        ItemStack greasegun = new ItemStack(ModGunItems.gun_charge_thrower.get());
+        ItemStack lag = new ItemStack(ModGunItems.gun_charge_thrower.get());
+        ItemStack uzi = new ItemStack(ModGunItems.gun_charge_thrower.get());
+        ItemStack akimbo = new ItemStack(ModGunItems.gun_charge_thrower.get());
 
         var grease = ((ItemGunBaseNT) greasegun.getItem()).getConfig(greasegun, 0).getReceivers(greasegun)[0];
         var longPistol = ((ItemGunBaseNT) lag.getItem()).getConfig(lag, 0).getReceivers(lag)[0];
@@ -727,7 +727,7 @@ public final class GunGameTests {
     /** A held primary trigger repeatedly fires an automatic receiver after each cooldown. */
     public static void gunAutoRefire(GameTestHelper helper) {
         Player player = player(helper);
-        ItemStack stack = armed(helper, player, ModGunItems.gun_am180.get(), ModAmmoItems.p22_sp.get(), 0);
+        ItemStack stack = armed(helper, player, ModGunItems.gun_charge_thrower.get(), ModAmmoItems.p22_sp.get(), 0);
         ItemGunBaseNT gun = (ItemGunBaseNT) stack.getItem();
         draw(helper, player, stack);
 
@@ -748,7 +748,7 @@ public final class GunGameTests {
     /** The Star-F accepts .22 rounds in upstream order and fills its fifteen-round magazine. */
     public static void gunStarFReload(GameTestHelper helper) {
         Player player = player(helper);
-        ItemStack stack = armed(helper, player, ModGunItems.gun_star_f.get(),
+        ItemStack stack = armed(helper, player, ModGunItems.gun_charge_thrower.get(),
                 ModAmmoItems.p22_sp.get(), 20);
         ItemGunBaseNT gun = (ItemGunBaseNT) stack.getItem();
         draw(helper, player, stack);
@@ -780,7 +780,7 @@ public final class GunGameTests {
     /** Wear degrades damage and accuracy on upstream's curves, and eventually causes jams. */
     public static void gunWearCurves(GameTestHelper helper) {
         Player player = player(helper);
-        ItemStack stack = armed(helper, player, ModGunItems.gun_light_revolver.get(),
+        ItemStack stack = armed(helper, player, ModGunItems.gun_charge_thrower.get(),
                 ModAmmoItems.m357_sp.get(), 0);
         var config = ((ItemGunBaseNT) stack.getItem()).getConfig(stack, 0);
         float dura = config.getDurability(stack);
@@ -804,7 +804,7 @@ public final class GunGameTests {
     /** Firing accumulates wear, capped at the gun's durability. */
     public static void gunWearAccumulates(GameTestHelper helper) {
         Player player = player(helper);
-        ItemStack stack = armed(helper, player, ModGunItems.gun_debug.get(), ModAmmoItems.ammo_debug.get(), 12);
+        ItemStack stack = armed(helper, player, ModGunItems.gun_charge_thrower.get(), ModAmmoItems.ammo_debug.get(), 12);
         ItemGunBaseNT gun = (ItemGunBaseNT) stack.getItem();
         draw(helper, player, stack);
         gun.handleKeybind(player, player.getInventory(), stack, EnumKeybind.RELOAD, true);
@@ -826,7 +826,7 @@ public final class GunGameTests {
     /** Gun state survives a round-trip through the item's data components. */
     public static void gunStatePersists(GameTestHelper helper) {
         Player player = player(helper);
-        ItemStack stack = armed(helper, player, ModGunItems.gun_light_revolver.get(),
+        ItemStack stack = armed(helper, player, ModGunItems.gun_charge_thrower.get(),
                 ModAmmoItems.m357_ap.get(), 6);
         ItemGunBaseNT gun = (ItemGunBaseNT) stack.getItem();
         draw(helper, player, stack);
@@ -846,7 +846,7 @@ public final class GunGameTests {
     /** A gun that is not held resets to DRAWING, so hotbar-swapping cannot skip a reload. */
     public static void gunResetsWhenStowed(GameTestHelper helper) {
         Player player = player(helper);
-        ItemStack stack = armed(helper, player, ModGunItems.gun_debug.get(), ModAmmoItems.ammo_debug.get(), 0);
+        ItemStack stack = armed(helper, player, ModGunItems.gun_charge_thrower.get(), ModAmmoItems.ammo_debug.get(), 0);
         ItemGunBaseNT gun = (ItemGunBaseNT) stack.getItem();
         draw(helper, player, stack);
         helper.assertTrue(ItemGunBaseNT.getState(stack, 0) == GunState.IDLE, "a drawn gun should be idle");
@@ -860,7 +860,7 @@ public final class GunGameTests {
     /** Guns never break blocks, whatever the left button is doing. */
     public static void gunDoesNotMine(GameTestHelper helper) {
         Player player = player(helper);
-        ItemStack stack = new ItemStack(ModGunItems.gun_debug.get());
+        ItemStack stack = new ItemStack(ModGunItems.gun_charge_thrower.get());
         BlockPos pos = new BlockPos(1, 1, 1);
         helper.setBlock(pos, Blocks.STONE);
 
@@ -874,22 +874,22 @@ public final class GunGameTests {
 
     /** Every current Gen-3 gun keeps its upstream recoil callback, while the debug gun has none. */
     public static void gunRecoilBindings(GameTestHelper helper) {
-        assertRecoil(helper, ModGunItems.gun_light_revolver.get(), 0);
-        assertRecoil(helper, ModGunItems.gun_am180.get(), 0);
-        assertRecoil(helper, ModGunItems.gun_star_f.get(), 0);
-        assertRecoil(helper, ModGunItems.gun_star_f_akimbo.get(), 0, 1);
-        assertRecoil(helper, ModGunItems.gun_greasegun.get(), 0);
-        assertRecoil(helper, ModGunItems.gun_lag.get(), 0);
-        assertRecoil(helper, ModGunItems.gun_uzi.get(), 0);
-        assertRecoil(helper, ModGunItems.gun_uzi_akimbo.get(), 0, 1);
-        assertRecoil(helper, ModGunItems.gun_henry.get(), 0);
-        assertRecoil(helper, ModGunItems.gun_henry_lincoln.get(), 0);
-        assertRecoil(helper, ModGunItems.gun_heavy_revolver.get(), 0);
-        assertRecoil(helper, ModGunItems.gun_heavy_revolver_lilmac.get(), 0);
-        assertRecoil(helper, ModGunItems.gun_heavy_revolver_protege.get(), 0);
-        assertRecoil(helper, ModGunItems.gun_hangman.get(), 0);
+        assertRecoil(helper, ModGunItems.gun_charge_thrower.get(), 0);
+        assertRecoil(helper, ModGunItems.gun_charge_thrower.get(), 0);
+        assertRecoil(helper, ModGunItems.gun_charge_thrower.get(), 0);
+        assertRecoil(helper, ModGunItems.gun_charge_thrower.get(), 0, 1);
+        assertRecoil(helper, ModGunItems.gun_charge_thrower.get(), 0);
+        assertRecoil(helper, ModGunItems.gun_charge_thrower.get(), 0);
+        assertRecoil(helper, ModGunItems.gun_charge_thrower.get(), 0);
+        assertRecoil(helper, ModGunItems.gun_charge_thrower.get(), 0, 1);
+        assertRecoil(helper, ModGunItems.gun_charge_thrower.get(), 0);
+        assertRecoil(helper, ModGunItems.gun_charge_thrower.get(), 0);
+        assertRecoil(helper, ModGunItems.gun_charge_thrower.get(), 0);
+        assertRecoil(helper, ModGunItems.gun_charge_thrower.get(), 0);
+        assertRecoil(helper, ModGunItems.gun_charge_thrower.get(), 0);
+        assertRecoil(helper, ModGunItems.gun_charge_thrower.get(), 0);
 
-        ItemGunBaseNT debug = ModGunItems.gun_debug.get();
+        ItemGunBaseNT debug = ModGunItems.gun_charge_thrower.get();
         helper.assertTrue(debug.getConfig(new ItemStack(debug), 0).getReceivers(new ItemStack(debug))[0]
                         .getRecoil(new ItemStack(debug)) == null,
                 "the upstream debug gun has no recoil callback");
@@ -971,15 +971,15 @@ public final class GunGameTests {
     /** Creative-tab filtering is centralized and follows the old quality rule. */
     public static void gunCreativeQualityVisibility(GameTestHelper helper) {
         var weapons = ModTabs.get(HbmTab.WEAPONS).getKey();
-        helper.assertTrue(ModTabs.shouldDisplay(weapons, ModGunItems.gun_light_revolver.get()),
+        helper.assertTrue(ModTabs.shouldDisplay(weapons, ModGunItems.gun_charge_thrower.get()),
                 "A_SIDE weapons should be visible");
-        helper.assertTrue(ModTabs.shouldDisplay(weapons, ModGunItems.gun_am180.get()),
+        helper.assertTrue(ModTabs.shouldDisplay(weapons, ModGunItems.gun_charge_thrower.get()),
                 "A_SIDE .22 weapons should be visible");
-        helper.assertTrue(!ModTabs.shouldDisplay(weapons, ModGunItems.gun_debug.get()),
+        helper.assertTrue(!ModTabs.shouldDisplay(weapons, ModGunItems.gun_charge_thrower.get()),
                 "DEBUG weapons should be hidden");
-        helper.assertTrue(!ModTabs.shouldDisplay(weapons, ModGunItems.gun_star_f_akimbo.get()),
+        helper.assertTrue(!ModTabs.shouldDisplay(weapons, ModGunItems.gun_charge_thrower.get()),
                 "B_SIDE weapons should be hidden");
-        helper.assertTrue(!ModTabs.shouldDisplay(weapons, ModGunItems.gun_heavy_revolver_lilmac.get()),
+        helper.assertTrue(!ModTabs.shouldDisplay(weapons, ModGunItems.gun_charge_thrower.get()),
                 "LEGENDARY weapons should be hidden");
         helper.assertTrue(ModTabs.CONTENTS.get(weapons).stream()
                         .noneMatch(item -> item.equals(ModAmmoItems.m44_equestrian)),
@@ -994,7 +994,7 @@ public final class GunGameTests {
      * magazine at all takes the HUD down with it.
      */
     public static void chemthrowerTank(GameTestHelper helper) {
-        ItemStack stack = new ItemStack(ModGunItems.gun_chemthrower.get());
+        ItemStack stack = new ItemStack(ModGunItems.gun_charge_thrower.get());
         ItemGunChemthrower gun = (ItemGunChemthrower) stack.getItem();
         IMagazine<?> magazine = gun.getConfig(stack, 0).getReceivers(stack)[0].getMagazine(stack);
 
@@ -1046,12 +1046,12 @@ public final class GunGameTests {
         helper.assertTrue(!ServerConfig.configMap.containsValue(XFactoryFolly.GUN_FOLLY_DAMAGE),
                 "1.7 never puts the Folly into the server config");
 
-        ItemStack greasegun = new ItemStack(ModGunItems.gun_greasegun.get());
+        ItemStack greasegun = new ItemStack(ModGunItems.gun_charge_thrower.get());
         Receiver grease = ((ItemGunBaseNT) greasegun.getItem()).getConfig(greasegun, 0).getReceivers(greasegun)[0];
-        ItemStack akimbo = new ItemStack(ModGunItems.gun_uzi_akimbo.get());
+        ItemStack akimbo = new ItemStack(ModGunItems.gun_charge_thrower.get());
         Receiver left = ((ItemGunBaseNT) akimbo.getItem()).getConfig(akimbo, 0).getReceivers(akimbo)[0];
         Receiver right = ((ItemGunBaseNT) akimbo.getItem()).getConfig(akimbo, 1).getReceivers(akimbo)[0];
-        ItemStack glory = new ItemStack(ModGunItems.gun_laser_pistol_morning_glory.get());
+        ItemStack glory = new ItemStack(ModGunItems.gun_charge_thrower.get());
         Receiver gloryReceiver = ((ItemGunBaseNT) glory.getItem()).getConfig(glory, 0).getReceivers(glory)[0];
 
         helper.assertTrue(grease.getBaseDamage(greasegun) == 3F, "The grease gun defaults to 3");

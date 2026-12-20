@@ -39,7 +39,7 @@ public class TileEntityTurretTauon extends TileEntityTurretBaseNT {
     private boolean shot;
 
     public TileEntityTurretTauon(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.TURRET_TAUON.get(), pos, state);
+        super(ModBlockEntities.TURRET_RICHARD.get(), pos, state);
     }
 
     @Override

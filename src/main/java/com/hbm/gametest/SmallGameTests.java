@@ -194,7 +194,7 @@ public final class SmallGameTests {
     /** The lock-on target is stored as the entity's UUID (never its network id) and resolves back on the server. */
     private static void lockon(GameTestHelper helper) {
         LivingEntity pig = helper.spawn(EntityType.PIG, new BlockPos(1, 1, 1));
-        ItemStack stinger = new ItemStack(ModGunItems.gun_stinger.get());
+        ItemStack stinger = new ItemStack(ModGunItems.gun_charge_thrower.get());
         ItemGunBaseNT.setLockonTarget(stinger, pig);
         helper.assertTrue(pig.getUUID().toString().equals(ItemGunBaseNT.getLockonTarget(stinger)),
                 "lockontarget is not the target's UUID: " + ItemGunBaseNT.getLockonTarget(stinger));

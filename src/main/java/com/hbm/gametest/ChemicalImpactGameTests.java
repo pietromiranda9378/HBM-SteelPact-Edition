@@ -344,7 +344,7 @@ public final class ChemicalImpactGameTests {
         check(helper, Fluids.GAS, false, false);
         check(helper, Fluids.HOTOIL, false, false);
         double range = new TileEntityTurretFritz(BlockPos.ZERO,
-                ModTurretBlocks.turret_fritz.get().defaultBlockState()).getDetectorRange();
+                ModTurretBlocks.turret_richard.get().defaultBlockState()).getDetectorRange();
         helper.assertTrue(range == 48D, "the Fritz detects at 1.7's 48 blocks, has " + range);
         helper.succeed();
     }

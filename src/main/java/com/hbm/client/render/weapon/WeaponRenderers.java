@@ -69,41 +69,6 @@ public final class WeaponRenderers {
      * either loader without touching an unflushed registry.
      */
     public static void init() {
-        register("debug", ModGunItems.gun_debug::get, new DebugWeaponRenderer());
-        register("atlas", ModGunItems.gun_light_revolver::get, new AtlasWeaponRenderer());
-        register("am180", ModGunItems.gun_am180::get,
-                new Sedna22lrWeaponRenderer(Sedna22lrWeaponRenderer.Variant.AM180));
-        register("star_f", ModGunItems.gun_star_f::get,
-                new Sedna22lrWeaponRenderer(Sedna22lrWeaponRenderer.Variant.STAR_F));
-        register("star_f_akimbo", ModGunItems.gun_star_f_akimbo::get,
-                new Sedna22lrWeaponRenderer(Sedna22lrWeaponRenderer.Variant.STAR_F_AKIMBO));
-        register("greasegun", ModGunItems.gun_greasegun::get,
-                new Sedna9mmWeaponRenderer(Sedna9mmWeaponRenderer.Variant.GREASEGUN));
-        register("lag", ModGunItems.gun_lag::get,
-                new Sedna9mmWeaponRenderer(Sedna9mmWeaponRenderer.Variant.LAG));
-        register("uzi", ModGunItems.gun_uzi::get,
-                new Sedna9mmWeaponRenderer(Sedna9mmWeaponRenderer.Variant.UZI));
-        register("uzi_akimbo", ModGunItems.gun_uzi_akimbo::get,
-                new Sedna9mmWeaponRenderer(Sedna9mmWeaponRenderer.Variant.UZI_AKIMBO));
-        register("henry", ModGunItems.gun_henry::get,
-                new Sedna44WeaponRenderer(Sedna44WeaponRenderer.Variant.HENRY));
-        register("henry_lincoln", ModGunItems.gun_henry_lincoln::get,
-                new Sedna44WeaponRenderer(Sedna44WeaponRenderer.Variant.HENRY_LINCOLN));
-        register("heavy_revolver", ModGunItems.gun_heavy_revolver::get,
-                new Sedna44WeaponRenderer(Sedna44WeaponRenderer.Variant.HEAVY_REVOLVER));
-        register("heavy_revolver_lilmac", ModGunItems.gun_heavy_revolver_lilmac::get,
-                new Sedna44WeaponRenderer(Sedna44WeaponRenderer.Variant.LILMAC));
-        register("heavy_revolver_protege", ModGunItems.gun_heavy_revolver_protege::get,
-                new Sedna44WeaponRenderer(Sedna44WeaponRenderer.Variant.PROTEGE));
-        register("hangman", ModGunItems.gun_hangman::get,
-                new Sedna44WeaponRenderer(Sedna44WeaponRenderer.Variant.HANGMAN));
-        register("atlas_variant", ModGunItems.gun_light_revolver_atlas::get,
-                new AtlasWeaponRenderer("bio_revolver_atlas"));
-        register("dani", ModGunItems.gun_light_revolver_dani::get, new DaniWeaponRenderer());
-        register("pepperbox", ModGunItems.gun_pepperbox::get, new PepperboxWeaponRenderer());
-        register("g3", ModGunItems.gun_g3::get, new G3WeaponRenderer());
-        register("b92", ModGunItems.gun_b92::get, new B92WeaponRenderer());
-
         // The catalogue helpers own their renderer families. Keep item resolution lazy because client
         // initialization precedes deferred registry flush on NeoForge and Fabric.
         BallisticWeaponRenderers.register(WeaponRenderers::registerCatalogueEntry);

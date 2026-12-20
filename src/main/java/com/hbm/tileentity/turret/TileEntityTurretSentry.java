@@ -45,7 +45,7 @@ public class TileEntityTurretSentry extends TileEntityTurretBaseNT {
     protected int timer;
 
     public TileEntityTurretSentry(BlockPos pos, BlockState state) {
-        this(ModBlockEntities.TURRET_SENTRY.get(), pos, state);
+        this(ModBlockEntities.TURRET_RICHARD.get(), pos, state);
     }
 
     protected TileEntityTurretSentry(BlockEntityType<?> type, BlockPos pos, BlockState state) {

@@ -124,7 +124,7 @@ public final class Fix5GameTests {
 
     private static void liberatorFourBarrelsNow(GameTestHelper helper) {
         Player player = player(helper);
-        ItemStack stack = armed(player, ModGunItems.gun_liberator.get(), ModAmmoItems.g12.get(), 8);
+        ItemStack stack = armed(player, ModGunItems.gun_charge_thrower.get(), ModAmmoItems.g12.get(), 8);
         tick(helper, player, stack, 40);
         press(player, stack, EnumKeybind.RELOAD);
         tick(helper, player, stack, 200);
@@ -142,7 +142,7 @@ public final class Fix5GameTests {
     /** 1.7 {@code XFactory357}: the Atlas waits 11 ticks after a shot (the port had 16). */
     private static void atlasDelay(GameTestHelper helper) {
         Player player = player(helper);
-        ItemStack stack = armed(player, ModGunItems.gun_light_revolver_atlas.get(), ModAmmoItems.m357_sp.get(), 6);
+        ItemStack stack = armed(player, ModGunItems.gun_charge_thrower.get(), ModAmmoItems.m357_sp.get(), 6);
         tick(helper, player, stack, 40);
         press(player, stack, EnumKeybind.RELOAD);
         tick(helper, player, stack, 140);
@@ -162,18 +162,18 @@ public final class Fix5GameTests {
         var generic = ModWeaponModItems.weapon_mod_generic;
         var special = ModWeaponModItems.weapon_mod_special;
 
-        ItemStack pepperbox = new ItemStack(ModGunItems.gun_pepperbox.get());
+        ItemStack pepperbox = new ItemStack(ModGunItems.gun_charge_thrower.get());
         XWeaponModManager.install(level, pepperbox, 0, generic.stack(GunFactory.EnumModGeneric.IRON_DAMAGE));
         float dmg = ((ItemGunBaseNT) pepperbox.getItem()).getConfig(pepperbox, 0).getReceivers(pepperbox)[0]
                 .getBaseDamage(pepperbox);
         helper.assertTrue(Math.abs(dmg - 5F * 1.15F) < 1e-4F, "iron damage mod: 5 x 1.15 = 5.75, got " + dmg);
 
         Object[][] names = {
-                {ModGunItems.gun_am180.get(), GunFactory.EnumModSpecial.SILENCER, "_silenced"},
-                {ModGunItems.gun_maresleg.get(), GunFactory.EnumModSpecial.SAW, "_short"},
-                {ModGunItems.gun_heavy_revolver.get(), GunFactory.EnumModSpecial.SCOPE, "_scoped"},
-                {ModGunItems.gun_greasegun.get(), GunFactory.EnumModSpecial.GREASEGUN, "_m3"},
-                {ModGunItems.gun_uzi.get(), GunFactory.EnumModSpecial.SILENCER, "_richter"}};
+                {ModGunItems.gun_charge_thrower.get(), GunFactory.EnumModSpecial.SILENCER, "_silenced"},
+                {ModGunItems.gun_charge_thrower.get(), GunFactory.EnumModSpecial.SAW, "_short"},
+                {ModGunItems.gun_charge_thrower.get(), GunFactory.EnumModSpecial.SCOPE, "_scoped"},
+                {ModGunItems.gun_charge_thrower.get(), GunFactory.EnumModSpecial.GREASEGUN, "_m3"},
+                {ModGunItems.gun_charge_thrower.get(), GunFactory.EnumModSpecial.SILENCER, "_richter"}};
         for (Object[] row : names) {
             ItemStack gun = new ItemStack((Item) row[0]);
             ItemGunBaseNT item = (ItemGunBaseNT) gun.getItem();

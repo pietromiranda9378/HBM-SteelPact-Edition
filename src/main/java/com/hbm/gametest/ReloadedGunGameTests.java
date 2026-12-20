@@ -49,7 +49,7 @@ public final class ReloadedGunGameTests {
         player.setPos(origin.getX() + 0.5D, origin.getY(), origin.getZ() + 0.5D);
         player.setYRot(0F);
         player.setXRot(0F);
-        ItemStack stack = new ItemStack(ModGunItems.gun_egon.get());
+        ItemStack stack = new ItemStack(ModGunItems.gun_charge_thrower.get());
         ItemGunEgon gun = (ItemGunEgon) stack.getItem();
         player.setItemSlot(EquipmentSlot.MAINHAND, stack);
         player.getInventory().add(new ItemStack(ModAmmoItems.tau_uranium.get(), 64));
@@ -91,7 +91,7 @@ public final class ReloadedGunGameTests {
         BlockPos origin = helper.absolutePos(new BlockPos(1, 1, 1));
         player.setPos(origin.getX() + 0.5D, origin.getY(), origin.getZ() + 0.5D);
         player.setXRot(-90F);
-        ItemStack stack = new ItemStack(ModGunItems.gun_egon.get());
+        ItemStack stack = new ItemStack(ModGunItems.gun_charge_thrower.get());
         ItemGunEgon gun = (ItemGunEgon) stack.getItem();
         player.setItemSlot(EquipmentSlot.MAINHAND, stack);
         player.getInventory().add(new ItemStack(ModAmmoItems.tau_uranium.get(), 64));
@@ -127,7 +127,7 @@ public final class ReloadedGunGameTests {
         Player player = GameTestHelpers.mockPlayer(helper, GameType.SURVIVAL);
         BlockPos origin = helper.absolutePos(new BlockPos(1, 1, 1));
         player.setPos(origin.getX() + 0.5D, origin.getY(), origin.getZ() + 0.5D);
-        ItemStack stack = new ItemStack(ModGunItems.gun_jshotgun.get());
+        ItemStack stack = new ItemStack(ModGunItems.gun_charge_thrower.get());
         ItemGunBaseNT gun = (ItemGunBaseNT) stack.getItem();
         player.setItemSlot(EquipmentSlot.MAINHAND, stack);
         for (int i = 0; i < 5; i++) gun.serverTick(stack, helper.getLevel(), player, true);
@@ -156,7 +156,7 @@ public final class ReloadedGunGameTests {
      */
     public static void jadeReload(GameTestHelper helper) {
         Player player = GameTestHelpers.mockPlayer(helper, GameType.SURVIVAL);
-        ItemStack stack = new ItemStack(ModGunItems.gun_jshotgun.get());
+        ItemStack stack = new ItemStack(ModGunItems.gun_charge_thrower.get());
         ItemGunBaseNT gun = (ItemGunBaseNT) stack.getItem();
         player.setItemSlot(EquipmentSlot.MAINHAND, stack);
         player.getInventory().add(new ItemStack(ModAmmoItems.g10_du.get(), 2));

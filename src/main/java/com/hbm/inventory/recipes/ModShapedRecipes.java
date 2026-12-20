@@ -793,49 +793,8 @@ public final class ModShapedRecipes {
                 "#", ItemIds.part_generic_glass_polarized);
         shaped(NS, "gneiss_brick", ItemIds.gneiss_brick, 4, rows("CC", "CC"), "C", ItemIds.gneiss_tile);
         shaped(NS, "gneiss_tile", ItemIds.gneiss_tile, 4, rows("CC", "CC"), "C", ItemIds.stone_gneiss);
-        shaped(NS, "gun_am180", ItemIds.gun_am180, rows("BRS", "GMG"),
-                "B", TagIds.barrels_light_dura_steel, "R", TagIds.receivers_light_dura_steel,
-                "M", TagIds.mechanisms_gunmetal, "G", TagIds.grips_wood, "S", TagIds.stocks_wood);
-        shaped(NS, "gun_b92", ItemIds.gun_b92, rows("DDD", "SSC", "  R"),
-                "D", ItemIds.plate_dineutronium, "S", TagIds.ingots_starmetal, "C", ItemIds.circuit_bismoid,
-                "R", ItemIds.gun_lasrifle);
         shaped(NS, "gun_b92_ammo", ItemIds.gun_b92_ammo, rows("PSP", "ESE", "PSP"),
                 "P", TagIds.plates_steel, "S", TagIds.ingots_starmetal, "E", ItemIds.powder_spark_mix);
-        shaped(NS, "gun_g3", ItemIds.gun_g3, rows("BRM", "WGS"),
-                "B", TagIds.barrels_light_weaponsteel, "R", TagIds.receivers_light_weaponsteel,
-                "M", TagIds.mechanisms_weaponsteel, "W", TagIds.grips_wood, "G", TagIds.grips_rubber,
-                "S", TagIds.stocks_wood);
-        shaped(NS, "gun_greasegun", ItemIds.gun_greasegun, rows("BRS", "SMG"),
-                "B", TagIds.barrels_light_steel, "R", TagIds.receivers_light_steel, "S", TagIds.bolts_steel,
-                "M", TagIds.mechanisms_gunmetal, "G", TagIds.grips_steel);
-        shaped(NS, "gun_heavy_revolver", ItemIds.gun_heavy_revolver, rows("BRM", "  G"),
-                "B", TagIds.barrels_light_desh, "R", TagIds.receivers_light_desh, "M", TagIds.mechanisms_gunmetal,
-                "G", TagIds.grips_wood);
-        shaped(NS, "gun_henry", ItemIds.gun_henry, rows("BRP", "BMS"),
-                "B", TagIds.barrels_light_steel, "R", TagIds.receivers_light_gunmetal, "M", TagIds.mechanisms_gunmetal,
-                "S", TagIds.stocks_wood, "P", TagIds.plates_gunmetal);
-        shaped(NS, "gun_henry_lincoln", ItemIds.gun_henry_lincoln, rows(" M ", "PGP", " M "),
-                "M", TagIds.mechanisms_weaponsteel, "P", TagIds.plates_cast_gold, "G", ItemIds.gun_henry);
-        shaped(NS, "gun_lag", ItemIds.gun_lag, rows("BRM", "  G"),
-                "B", TagIds.barrels_light_any_resistant_alloy, "R", TagIds.receivers_light_any_resistant_alloy,
-                "M", TagIds.mechanisms_weaponsteel, "G", TagIds.grips_any_plastic);
-        shaped(NS, "gun_light_revolver", ItemIds.gun_light_revolver, rows("BRM", "  G"),
-                "B", TagIds.barrels_light_steel, "R", TagIds.receivers_light_steel, "M", TagIds.mechanisms_gunmetal,
-                "G", TagIds.grips_wood);
-        shaped(NS, "gun_light_revolver_atlas", ItemIds.gun_light_revolver_atlas, rows(" M ", "MAM", " M "),
-                "M", TagIds.mechanisms_weaponsteel, "A", ItemIds.gun_light_revolver);
-        shaped(NS, "gun_pepperbox", ItemIds.gun_pepperbox, rows("IIW", "  C"),
-                "I", TagIds.ingots_iron, "W", TagIds.minecraft_planks, "C", TagIds.ingots_copper);
-        shaped(NS, "gun_star_f", ItemIds.gun_star_f, rows("BRM", "  G"),
-                "B", TagIds.barrels_light_weaponsteel, "R", TagIds.receivers_light_weaponsteel,
-                "M", TagIds.mechanisms_weaponsteel, "G", TagIds.grips_any_plastic);
-        shaped(NS, "gun_star_f_akimbo", ItemIds.gun_star_f_akimbo, rows("UMU"),
-                "U", ItemIds.gun_star_f, "M", TagIds.mechanisms_saturnite);
-        shaped(NS, "gun_uzi", ItemIds.gun_uzi, rows("BRS", " GM"),
-                "B", TagIds.barrels_light_desh, "R", TagIds.receivers_light_desh, "S", TagIds.stocks_any_plastic,
-                "G", TagIds.grips_any_plastic, "M", TagIds.mechanisms_gunmetal);
-        shaped(NS, "gun_uzi_akimbo", ItemIds.gun_uzi_akimbo, rows("UMU"),
-                "U", ItemIds.gun_uzi, "M", TagIds.mechanisms_weaponsteel);
         shaped(NS, "hand_drill", ItemIds.hand_drill, rows(" D", "S ", " S"),
                 "D", TagIds.ingots_dura_steel, "S", VanillaIds.stick);
         shaped(NS, "hazmat_boots", ItemIds.hazmat_boots, rows("E E", "E E"), "E", ItemIds.hazmat_cloth);
@@ -1604,9 +1563,6 @@ public final class ModShapedRecipes {
         shaped(NS, "turret_mob_filter", ItemIds.turret_mob_filter, rows("SCS", "TBT", "IRI"),
                 "S", ItemIds.plate_steel, "C", VanillaIds.comparator, "T", VanillaIds.redstone_block,
                 "B", ItemIds.turret_chip, "R", ItemIds.circuit_chip, "I", ItemIds.plate_iron);
-        shaped(NS, "turret_sentry", ItemIds.turret_sentry, rows("PPL", " MD", " SC"),
-                "P", TagIds.plates_steel, "M", ItemIds.motor, "L", TagIds.mechanisms_gunmetal,
-                "S", "#hbm:steel_scaffolds", "C", ItemIds.circuit_basic, "D", ItemIds.crt_display);
         shaped(NS, "upgrade_centrifuge", ItemIds.upgrade_centrifuge, rows("PHP", "PUP", "DTD"),
                 "P", ItemIds.centrifuge_element, "H", VanillaIds.hopper, "U", ItemIds.upgrade_shredder,
                 "D", TagIds.ingots_any_plastic, "T", ItemIds.machine_transformer);

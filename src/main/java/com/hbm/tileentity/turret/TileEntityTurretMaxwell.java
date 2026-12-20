@@ -53,7 +53,7 @@ public class TileEntityTurretMaxwell extends TileEntityTurretBaseNT implements I
     private boolean shot;
 
     public TileEntityTurretMaxwell(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.TURRET_MAXWELL.get(), pos, state);
+        super(ModBlockEntities.TURRET_RICHARD.get(), pos, state);
     }
 
     @Override
@@ -247,7 +247,7 @@ public class TileEntityTurretMaxwell extends TileEntityTurretBaseNT implements I
     @Override
     public void provideInfo(UpgradeType type, int level, List<Component> info, boolean extendedInfo) {
         info.add(IUpgradeInfoProvider.getStandardLabel(
-                ModTurretBlocks.turret_maxwell.get()));
+                ModTurretBlocks.turret_richard.get()));
         if (type == UpgradeType.SPEED) {
             info.add(Component.literal("Damage +0." + (level * 25) + "/t").withStyle(ChatFormatting.GREEN));
         }

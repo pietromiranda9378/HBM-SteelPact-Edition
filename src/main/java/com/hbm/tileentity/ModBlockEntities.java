@@ -484,47 +484,9 @@ public final class ModBlockEntities {
             REG.blockEntity("machine_drain",
                     () -> BlockEntities.serverTicking(TileEntityMachineDrain::new, TileEntityMachineDrain::serverTick, ModMachineBlocks.machine_drain.get()));
 
-    public static final RegistryObject<BlockEntityType<TileEntityTurretChekhov>> TURRET_CHEKHOV =
-            REG.blockEntity("turret_chekhov",
-                    () -> BlockEntities.ticking(TileEntityTurretChekhov::new, TileEntityTurretBaseNT::clientTick, TileEntityTurretBaseNT::serverTick, ModTurretBlocks.turret_chekhov.get()));
-    public static final RegistryObject<BlockEntityType<TileEntityTurretFriendly>> TURRET_FRIENDLY =
-            REG.blockEntity("turret_friendly",
-                    () -> BlockEntities.ticking(TileEntityTurretFriendly::new, TileEntityTurretBaseNT::clientTick, TileEntityTurretBaseNT::serverTick, ModTurretBlocks.turret_friendly.get()));
-
-    public static final RegistryObject<BlockEntityType<TileEntityTurretSentry>> TURRET_SENTRY =
-            REG.blockEntity("turret_sentry",
-                    () -> BlockEntities.ticking(TileEntityTurretSentry::new, TileEntityTurretBaseNT::clientTick, TileEntityTurretBaseNT::serverTick, ModTurretBlocks.turret_sentry.get()));
-    public static final RegistryObject<BlockEntityType<TileEntityTurretSentryDamaged>> TURRET_SENTRY_DAMAGED =
-            REG.blockEntity("turret_sentry_damaged",
-                    () -> BlockEntities.ticking(TileEntityTurretSentryDamaged::new, TileEntityTurretBaseNT::clientTick, TileEntityTurretBaseNT::serverTick, ModTurretBlocks.turret_sentry_damaged.get()));
-
-    public static final RegistryObject<BlockEntityType<TileEntityTurretHoward>> TURRET_HOWARD =
-            REG.blockEntity("turret_howard",
-                    () -> BlockEntities.ticking(TileEntityTurretHoward::new, TileEntityTurretBaseNT::clientTick, TileEntityTurretBaseNT::serverTick, ModTurretBlocks.turret_howard.get()));
-
-    public static final RegistryObject<BlockEntityType<TileEntityTurretHowardDamaged>> TURRET_HOWARD_DAMAGED =
-            REG.blockEntity("turret_howard_damaged",
-                    () -> BlockEntities.ticking(TileEntityTurretHowardDamaged::new, TileEntityTurretBaseNT::clientTick, TileEntityTurretBaseNT::serverTick, ModTurretBlocks.turret_howard_damaged.get()));
-
-    public static final RegistryObject<BlockEntityType<TileEntityTurretTauon>> TURRET_TAUON =
-            REG.blockEntity("turret_tauon",
-                    () -> BlockEntities.ticking(TileEntityTurretTauon::new, TileEntityTurretBaseNT::clientTick, TileEntityTurretBaseNT::serverTick, ModTurretBlocks.turret_tauon.get()));
-
-    public static final RegistryObject<BlockEntityType<TileEntityTurretMaxwell>> TURRET_MAXWELL =
-            REG.blockEntity("turret_maxwell",
-                    () -> BlockEntities.ticking(TileEntityTurretMaxwell::new, TileEntityTurretBaseNT::clientTick, TileEntityTurretBaseNT::serverTick, ModTurretBlocks.turret_maxwell.get()));
-
-    public static final RegistryObject<BlockEntityType<TileEntityTurretJeremy>> TURRET_JEREMY =
-            REG.blockEntity("turret_jeremy",
-                    () -> BlockEntities.ticking(TileEntityTurretJeremy::new, TileEntityTurretBaseNT::clientTick, TileEntityTurretBaseNT::serverTick, ModTurretBlocks.turret_jeremy.get()));
-
     public static final RegistryObject<BlockEntityType<TileEntityTurretRichard>> TURRET_RICHARD =
             REG.blockEntity("turret_richard",
                     () -> BlockEntities.ticking(TileEntityTurretRichard::new, TileEntityTurretBaseNT::clientTick, TileEntityTurretBaseNT::serverTick, ModTurretBlocks.turret_richard.get()));
-
-    public static final RegistryObject<BlockEntityType<TileEntityTurretFritz>> TURRET_FRITZ =
-            REG.blockEntity("turret_fritz",
-                    () -> BlockEntities.ticking(TileEntityTurretFritz::new, TileEntityTurretBaseNT::clientTick, TileEntityTurretBaseNT::serverTick, ModTurretBlocks.turret_fritz.get()));
 
     public static final RegistryObject<BlockEntityType<TileEntityTurretHIMARS>> TURRET_HIMARS =
             REG.blockEntity("turret_himars",

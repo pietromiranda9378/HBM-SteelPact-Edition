@@ -97,7 +97,6 @@ public class ItemGlitch extends CompatItem implements IBatteryItem {
                 }
             }
             case 13 -> {
-                inventory.add(new ItemStack(ModGunItems.gun_heavy_revolver_lilmac.get()));
                 inventory.add(new ItemStack(ModConsumableTailItems.bottle_sparkle.get()));
                 inventory.add(new ItemStack(ModGearItems.geiger_counter.get()));
                 say(player, "Have some free stuff. You'll need it for that one cryptic achievement.");
@@ -112,7 +111,6 @@ public class ItemGlitch extends CompatItem implements IBatteryItem {
             case 16 -> say(player, "v yvxr lbhe nggvghqr!");
             case 17 -> say(player, "89% of magic tricks are not magic. Technically, they are sorcery.");
             case 18 -> {
-                inventory.add(new ItemStack(ModGunItems.gun_maresleg.get()));
                 inventory.add(new ItemStack(ModAmmoItems.g12.get(), 12));
                 say(player, "Here ya go.");
             }

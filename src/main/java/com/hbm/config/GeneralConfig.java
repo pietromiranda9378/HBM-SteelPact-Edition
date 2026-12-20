@@ -65,6 +65,11 @@ public final class GeneralConfig {
     public static String[] sableBlockMasses = new String[0];
     /** Port-only {@code 1.93_deImportBackup}: the DE importer copies the world beside itself before converting it. */
     public static boolean deImportBackup = true;
+    /** Steelpact Edition: chance (0.0-1.0) for metal deco blocks (except rusty steel) to drop ingots when mined with proper tool. */
+    public static double decoBlockIngotDropChance = 0.40D;
+    /** Steelpact Edition: min/max ingots dropped when decoBlockIngotDropChance triggers. */
+    public static int decoBlockIngotMin = 2;
+    public static int decoBlockIngotMax = 5;
 
     /** Old {@code 1.99_enableExpensiveMode}; selects the alternate Exposure Chamber catalyst. */
     public static boolean enableExpensiveMode = false;
@@ -213,6 +218,12 @@ public final class GeneralConfig {
         sableBlockMasses = CommonConfig.createConfigStringList(config, CATEGORY_GENERAL, "1.92_sableBlockMasses",
                 "Sable masses for single blocks, as namespace:block=mass with the mass in iron blocks (e.g. hbm:machine_press=4). Wins over 1.91; Sable's own datapack masses win over both.", new String[0]);
         deImportBackup = config.get(CATEGORY_GENERAL, "1.93_deImportBackup", true, "The NTM: Decentralized Edition world importer copies the whole world next to itself before converting it. False skips the copy; make your own backup first.").getBoolean(true);
+        decoBlockIngotDropChance = CommonConfig.createConfigDouble(config, CATEGORY_GENERAL, "1.94_decoBlockIngotDropChance",
+                "Chance (0.0 to 1.0) for metal deco blocks (except rusty steel) mined with the proper tool to drop ingots instead of the block itself.", 0.40D);
+        decoBlockIngotMin = CommonConfig.createConfigInt(config, CATEGORY_GENERAL, "1.95_decoBlockIngotMin",
+                "Minimum number of ingots dropped when decoBlockIngotDropChance triggers.", 2);
+        decoBlockIngotMax = CommonConfig.createConfigInt(config, CATEGORY_GENERAL, "1.96_decoBlockIngotMax",
+                "Maximum number of ingots dropped when decoBlockIngotDropChance triggers.", 5);
         enableExpensiveMode = config.get(CATEGORY_GENERAL, "1.99_enableExpensiveMode", false, "It does what the name implies.").getBoolean(false);
 
         final String CATEGORY_528 = CommonConfig.CATEGORY_528;

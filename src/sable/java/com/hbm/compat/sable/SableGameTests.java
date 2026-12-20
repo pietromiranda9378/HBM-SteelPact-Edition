@@ -419,7 +419,7 @@ final class SableGameTests {
     private static void turretOnTurnedShip(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos clicked = fixture(helper, 4);
-        BlockMultiblockCore block = ModTurretBlocks.turret_chekhov.get();
+        BlockMultiblockCore block = ModTurretBlocks.turret_richard.get();
         Player placer = helper.makeMockPlayer(GameType.SURVIVAL);
         placer.setYRot(0F);
         placer.setPos(clicked.getX() - 6D, clicked.getY(), clicked.getZ() - 6D);

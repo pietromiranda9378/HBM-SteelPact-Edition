@@ -140,7 +140,7 @@ public final class HbmAdvancementDeclarations {
         crafted(entry("burner_press", "burnerPress", "hbm:machine_press", null, TASK), "hbm:machine_press");
         crafted(entry("blast_furnace", "blastFurnace", "hbm:machine_blast_furnace", "burner_press", TASK), "hbm:machine_blast_furnace");
         crafted(entry("assembly", "assembly", "hbm:machine_assembly_machine", "burner_press", TASK), "hbm:machine_assembly_machine");
-        crafted(entry("selenium", "selenium", "hbm:ingot_starmetal", "burner_press", CHALLENGE), "hbm:piston_selenium", "hbm:gun_b92");
+        crafted(entry("selenium", "selenium", "hbm:ingot_starmetal", "burner_press", CHALLENGE), "hbm:piston_selenium");
         crafted(entry("chemplant", "chemplant", "hbm:machine_chemical_plant", "assembly", TASK), "hbm:machine_chemical_plant");
         crafted(entry("concrete", "concrete", "hbm:concrete", "chemplant", TASK), "hbm:concrete_smooth", "hbm:concrete_asbestos");
         crafted(entry("polymer", "polymer", "hbm:ingot_polymer", "chemplant", TASK), "hbm:ingot_polymer");

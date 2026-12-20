@@ -164,8 +164,8 @@ public final class TurretGameTests {
      * reaches the next bullet, and the Tauon deals 30 x (1 + r/3) subatomic damage, so 30 to 40.
      */
     public static void configDamage(GameTestHelper helper) {
-        BlockPos chekhovCore = place(helper, new BlockPos(2, 1, 2), ModTurretBlocks.turret_chekhov.get());
-        BlockPos friendlyCore = place(helper, new BlockPos(2, 1, 8), ModTurretBlocks.turret_friendly.get());
+        BlockPos chekhovCore = place(helper, new BlockPos(2, 1, 2), ModTurretBlocks.turret_richard.get());
+        BlockPos friendlyCore = place(helper, new BlockPos(2, 1, 8), ModTurretBlocks.turret_richard.get());
         TileEntityTurretChekhov chekhov = (TileEntityTurretChekhov) helper.getLevel().getBlockEntity(chekhovCore);
         TileEntityTurretChekhov friendly = (TileEntityTurretChekhov) helper.getLevel().getBlockEntity(friendlyCore);
 
@@ -183,7 +183,7 @@ public final class TurretGameTests {
             XFactoryTurret.TURRET_FRIENDLY_DAMAGE.set(5F);
         }
 
-        BlockPos tauonCore = place(helper, new BlockPos(8, 1, 2), ModTurretBlocks.turret_tauon.get());
+        BlockPos tauonCore = place(helper, new BlockPos(8, 1, 2), ModTurretBlocks.turret_richard.get());
         TileEntityTurretTauon tauon = (TileEntityTurretTauon) helper.getLevel().getBlockEntity(tauonCore);
         tauon.setItem(TileEntityTurretBaseNT.SLOT_AMMO_FIRST, new ItemStack(ModAmmoItems.tau_uranium.get(), 8));
         var golem = helper.spawn(EntityType.IRON_GOLEM, new BlockPos(14, 2, 2));
@@ -198,7 +198,7 @@ public final class TurretGameTests {
 
     /** 1.7 IAnimals: the animal filter takes animals, ambient and water creatures, golems and villagers, not monsters. */
     public static void animalTargets(GameTestHelper helper) {
-        BlockPos core = place(helper, new BlockPos(2, 1, 2), ModTurretBlocks.turret_chekhov.get());
+        BlockPos core = place(helper, new BlockPos(2, 1, 2), ModTurretBlocks.turret_richard.get());
         TileEntityTurretChekhov turret = (TileEntityTurretChekhov) helper.getLevel().getBlockEntity(core);
         turret.targetMobs = false;
         turret.targetAnimals = true;
@@ -231,7 +231,7 @@ public final class TurretGameTests {
      * 16 x 1.1 = 17.6; a zombie 20 blocks out is out of its sight until the radar designates it (within 4 x 16).
      */
     public static void ciwsRadar(GameTestHelper helper) {
-        BlockPos core = place(helper, new BlockPos(2, 1, 2), ModTurretBlocks.turret_howard_damaged.get());
+        BlockPos core = place(helper, new BlockPos(2, 1, 2), ModTurretBlocks.turret_richard.get());
         TileEntityTurretHoward howard = (TileEntityTurretHoward) helper.getLevel().getBlockEntity(core);
         BlockState state = helper.getLevel().getBlockState(core);
         howard.setItem(TileEntityTurretBaseNT.SLOT_AMMO_FIRST, new ItemStack(ModItems.ammo_dgk.get(), 2));
@@ -306,7 +306,7 @@ public final class TurretGameTests {
         Compat.hurt(meteor, level, laser, 250F);
         helper.assertTrue(meteor.isRemoved(), "A laser hit of 250 must destroy a meteor");
 
-        BlockPos core = place(helper, new BlockPos(2, 1, 2), ModTurretBlocks.turret_howard.get());
+        BlockPos core = place(helper, new BlockPos(2, 1, 2), ModTurretBlocks.turret_richard.get());
         TileEntityTurretHoward howard = (TileEntityTurretHoward) level.getBlockEntity(core);
         helper.assertTrue(howard.entityAcceptableTarget(new EntityArtilleryShell(ModEntities.ARTILLERY_SHELL.get(), level))
                         && howard.entityAcceptableTarget(new EntityArtilleryRocket(ModEntities.HIMARS_ROCKET.get(), level)),
@@ -371,10 +371,10 @@ public final class TurretGameTests {
     }
 
     public static void structure(GameTestHelper helper) {
-        BlockPos core = place(helper, new BlockPos(2, 1, 2), ModTurretBlocks.turret_chekhov.get());
+        BlockPos core = place(helper, new BlockPos(2, 1, 2), ModTurretBlocks.turret_richard.get());
         BlockState coreState = helper.getLevel().getBlockState(core);
 
-        helper.assertTrue(coreState.getBlock() == ModTurretBlocks.turret_chekhov.get(),
+        helper.assertTrue(coreState.getBlock() == ModTurretBlocks.turret_richard.get(),
                 "The clicked cell must become the turret core");
         helper.assertTrue(coreState.getValue(BlockMultiblockCore.FACING) == Direction.NORTH,
                 "A turret placed at yaw 0 must face north");
@@ -404,7 +404,7 @@ public final class TurretGameTests {
     }
 
     public static void powerConnector(GameTestHelper helper) {
-        BlockPos core = place(helper, new BlockPos(2, 1, 2), ModTurretBlocks.turret_chekhov.get());
+        BlockPos core = place(helper, new BlockPos(2, 1, 2), ModTurretBlocks.turret_richard.get());
         TileEntityTurretBaseNT turret = (TileEntityTurretBaseNT) helper.getLevel().getBlockEntity(core);
         DirPos[] ports = turret.getConPos();
 
@@ -430,7 +430,7 @@ public final class TurretGameTests {
     }
 
     public static void menu(GameTestHelper helper) {
-        BlockPos core = place(helper, new BlockPos(2, 1, 2), ModTurretBlocks.turret_chekhov.get());
+        BlockPos core = place(helper, new BlockPos(2, 1, 2), ModTurretBlocks.turret_richard.get());
         TileEntityTurretChekhov turret =
                 (TileEntityTurretChekhov) helper.getLevel().getBlockEntity(core);
         var player = GameTestHelpers.mockPlayer(helper, GameType.SURVIVAL);
@@ -463,7 +463,7 @@ public final class TurretGameTests {
     }
 
     public static void ammo(GameTestHelper helper) {
-        BlockPos core = place(helper, new BlockPos(2, 1, 2), ModTurretBlocks.turret_chekhov.get());
+        BlockPos core = place(helper, new BlockPos(2, 1, 2), ModTurretBlocks.turret_richard.get());
         TileEntityTurretChekhov turret = (TileEntityTurretChekhov) helper.getLevel().getBlockEntity(core);
 
         helper.assertTrue(turret.getFirstConfigLoaded() == null, "An empty turret must report no loaded round");
@@ -489,12 +489,12 @@ public final class TurretGameTests {
      * creative players follow 1.7: base turrets accept them, the damaged Sentry/Howard do not.
      */
     public static void spectator(GameTestHelper helper) {
-        BlockPos core = place(helper, new BlockPos(2, 1, 2), ModTurretBlocks.turret_chekhov.get());
+        BlockPos core = place(helper, new BlockPos(2, 1, 2), ModTurretBlocks.turret_richard.get());
         TileEntityTurretChekhov turret = (TileEntityTurretChekhov) helper.getLevel().getBlockEntity(core);
         turret.targetPlayers = true;
 
         BlockPos wreck = helper.absolutePos(new BlockPos(10, 1, 2));
-        helper.getLevel().setBlock(wreck, ModTurretBlocks.turret_sentry_damaged.get().defaultBlockState(), 3);
+        helper.getLevel().setBlock(wreck, ModTurretBlocks.turret_richard.get().defaultBlockState(), 3);
         TileEntityTurretSentryDamaged damaged =
                 (TileEntityTurretSentryDamaged) helper.getLevel().getBlockEntity(wreck);
 
@@ -517,7 +517,7 @@ public final class TurretGameTests {
     }
 
     public static void targeting(GameTestHelper helper) {
-        BlockPos core = place(helper, new BlockPos(2, 1, 2), ModTurretBlocks.turret_chekhov.get());
+        BlockPos core = place(helper, new BlockPos(2, 1, 2), ModTurretBlocks.turret_richard.get());
         TileEntityTurretChekhov turret = (TileEntityTurretChekhov) helper.getLevel().getBlockEntity(core);
         turret.setItem(TileEntityTurretBaseNT.SLOT_AMMO_FIRST, new ItemStack(ModAmmoItems.bmg50_sp.get(), 64));
 
@@ -633,7 +633,7 @@ public final class TurretGameTests {
     }
 
     public static void persistence(GameTestHelper helper) {
-        BlockPos core = place(helper, new BlockPos(2, 1, 2), ModTurretBlocks.turret_chekhov.get());
+        BlockPos core = place(helper, new BlockPos(2, 1, 2), ModTurretBlocks.turret_richard.get());
         TileEntityTurretChekhov original = (TileEntityTurretChekhov) helper.getLevel().getBlockEntity(core);
         original.isOn = true;
         original.targetPlayers = true;
@@ -659,7 +659,7 @@ public final class TurretGameTests {
         var buffer = GolemBuffers.wrap(Unpooled.buffer(), helper.getLevel());
         original.serialize(buffer);
         TileEntityTurretChekhov synced = new TileEntityTurretChekhov(BlockPos.ZERO,
-                ModTurretBlocks.turret_chekhov.get().defaultBlockState());
+                ModTurretBlocks.turret_richard.get().defaultBlockState());
         synced.deserialize(buffer);
         buffer.release();
         helper.assertTrue(synced.isBlacklistMobFilter == original.isBlacklistMobFilter
@@ -677,11 +677,11 @@ public final class TurretGameTests {
 
     public static void sentry(GameTestHelper helper) {
         BlockPos pos = helper.absolutePos(new BlockPos(2, 1, 2));
-        helper.getLevel().setBlock(pos, ModTurretBlocks.turret_sentry.get().defaultBlockState(), 3);
+        helper.getLevel().setBlock(pos, ModTurretBlocks.turret_richard.get().defaultBlockState(), 3);
 
         helper.assertTrue(helper.getLevel().getBlockEntity(pos) instanceof TileEntityTurretSentry,
                 "The sentry must carry its block entity without any multiblock step");
-        helper.assertTrue(ModTurretBlocks.turret_sentry.get()
+        helper.assertTrue(ModTurretBlocks.turret_richard.get()
                         .getCollisionShape(helper.getLevel().getBlockState(pos), helper.getLevel(), pos,
                                 CollisionContext.empty())
                         .max(Direction.Axis.Y) == 1D,
@@ -705,7 +705,7 @@ public final class TurretGameTests {
                 "A freshly placed sentry is off and unpowered");
 
         BlockPos wreck = helper.absolutePos(new BlockPos(6, 1, 2));
-        helper.getLevel().setBlock(wreck, ModTurretBlocks.turret_sentry_damaged.get().defaultBlockState(), 3);
+        helper.getLevel().setBlock(wreck, ModTurretBlocks.turret_richard.get().defaultBlockState(), 3);
         TileEntityTurretSentryDamaged damaged =
                 (TileEntityTurretSentryDamaged) helper.getLevel().getBlockEntity(wreck);
         helper.assertTrue(damaged != null && damaged.isOn() && damaged.hasPower(),
@@ -727,7 +727,7 @@ public final class TurretGameTests {
     }
 
     public static void howard(GameTestHelper helper) {
-        BlockPos core = place(helper, new BlockPos(2, 1, 2), ModTurretBlocks.turret_howard.get());
+        BlockPos core = place(helper, new BlockPos(2, 1, 2), ModTurretBlocks.turret_richard.get());
         TileEntityTurretHoward howard = (TileEntityTurretHoward) helper.getLevel().getBlockEntity(core);
 
         helper.assertTrue(howard.getDetectorRange() == 250D, "The Howard sees 1.7's 250 blocks");
@@ -764,7 +764,7 @@ public final class TurretGameTests {
                 "The CIWS fires no projectile, so its flat hit roll is the only thing that can hurt a"
                         + " target; aligned=" + everAligned + " power=" + howard.getPower());
 
-        BlockPos wreck = place(helper, new BlockPos(2, 1, 10), ModTurretBlocks.turret_howard_damaged.get());
+        BlockPos wreck = place(helper, new BlockPos(2, 1, 10), ModTurretBlocks.turret_richard.get());
         TileEntityTurretHowardDamaged methusalem =
                 (TileEntityTurretHowardDamaged) helper.getLevel().getBlockEntity(wreck);
         helper.assertTrue(methusalem != null && methusalem.isOn() && methusalem.hasPower(),
@@ -778,7 +778,7 @@ public final class TurretGameTests {
     public static void howardConfig(GameTestHelper helper) {
         int previous = WeaponConfig.ciwsHitrate;
         try {
-            BlockPos core = place(helper, new BlockPos(2, 1, 2), ModTurretBlocks.turret_howard.get());
+            BlockPos core = place(helper, new BlockPos(2, 1, 2), ModTurretBlocks.turret_richard.get());
             TileEntityTurretHoward howard = (TileEntityTurretHoward) helper.getLevel().getBlockEntity(core);
             BlockState state = helper.getLevel().getBlockState(core);
             howard.setItem(TileEntityTurretBaseNT.SLOT_AMMO_FIRST,
@@ -792,7 +792,7 @@ public final class TurretGameTests {
             howard.tPos = howard.getEntityPos(zombie);
             float normalBefore = zombie.getHealth();
 
-            BlockPos wreck = place(helper, new BlockPos(2, 1, 10), ModTurretBlocks.turret_howard_damaged.get());
+            BlockPos wreck = place(helper, new BlockPos(2, 1, 10), ModTurretBlocks.turret_richard.get());
             TileEntityTurretHowardDamaged damaged =
                     (TileEntityTurretHowardDamaged) helper.getLevel().getBlockEntity(wreck);
             damaged.target = zombie;
@@ -814,7 +814,7 @@ public final class TurretGameTests {
     }
 
     public static void tauon(GameTestHelper helper) {
-        BlockPos core = place(helper, new BlockPos(2, 1, 2), ModTurretBlocks.turret_tauon.get());
+        BlockPos core = place(helper, new BlockPos(2, 1, 2), ModTurretBlocks.turret_richard.get());
         TileEntityTurretTauon tauon = (TileEntityTurretTauon) helper.getLevel().getBlockEntity(core);
         tauon.setItem(TileEntityTurretBaseNT.SLOT_AMMO_FIRST,
                 new ItemStack(ModAmmoItems.tau_uranium.get(), 64));
@@ -843,7 +843,7 @@ public final class TurretGameTests {
     }
 
     public static void maxwell(GameTestHelper helper) {
-        BlockPos core = place(helper, new BlockPos(2, 1, 2), ModTurretBlocks.turret_maxwell.get());
+        BlockPos core = place(helper, new BlockPos(2, 1, 2), ModTurretBlocks.turret_richard.get());
         TileEntityTurretMaxwell maxwell = (TileEntityTurretMaxwell) helper.getLevel().getBlockEntity(core);
         BlockState state = helper.getLevel().getBlockState(core);
 
@@ -886,7 +886,7 @@ public final class TurretGameTests {
         // The Jeremy refuses anything inside its 16-block grace, so the zombie has to be far out,
         // but not outside the 24-wide plot, which is where it would otherwise sit (x = 24) and where a
         // neighbouring test could clear it before this one ever looked.
-        BlockPos core = place(helper, new BlockPos(1, 1, 2), ModTurretBlocks.turret_jeremy.get());
+        BlockPos core = place(helper, new BlockPos(1, 1, 2), ModTurretBlocks.turret_richard.get());
         TileEntityTurretJeremy jeremy = (TileEntityTurretJeremy) helper.getLevel().getBlockEntity(core);
 
         jeremy.setItem(TileEntityTurretBaseNT.SLOT_AMMO_FIRST,
@@ -955,7 +955,7 @@ public final class TurretGameTests {
     }
 
     public static void fritz(GameTestHelper helper) {
-        BlockPos core = place(helper, new BlockPos(2, 1, 2), ModTurretBlocks.turret_fritz.get());
+        BlockPos core = place(helper, new BlockPos(2, 1, 2), ModTurretBlocks.turret_richard.get());
         TileEntityTurretFritz fritz = (TileEntityTurretFritz) helper.getLevel().getBlockEntity(core);
         BlockState state = helper.getLevel().getBlockState(core);
 

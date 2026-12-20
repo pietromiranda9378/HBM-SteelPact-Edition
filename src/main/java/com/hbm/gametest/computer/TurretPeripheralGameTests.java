@@ -50,7 +50,7 @@ public final class TurretPeripheralGameTests {
 
     @SuppressWarnings({"rawtypes", "unchecked"})
     private static void turret(GameTestHelper helper) {
-        BlockPos pos = AlbionPeripheralGameTests.assemble(helper, ModTurretBlocks.turret_chekhov.get());
+        BlockPos pos = AlbionPeripheralGameTests.assemble(helper, ModTurretBlocks.turret_richard.get());
         TileEntityTurretChekhov be = GameTestHelpers.blockEntity(helper, pos, TileEntityTurretChekhov.class);
         TurretPeripheral turret = PeripheralTestSupport.expect(helper, pos, Direction.DOWN,
                 TurretPeripheral.class, "ntm_turret");

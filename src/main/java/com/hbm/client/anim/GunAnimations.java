@@ -66,26 +66,6 @@ public final class GunAnimations {
     }
 
     public static void init() {
-        register(ModGunItems.gun_light_revolver::get, (stack, cue, rail) -> atlas(cue));
-        register(ModGunItems.gun_debug::get, (stack, cue, rail) -> debug(cue));
-        register(ModGunItems.gun_star_f::get, GunAnimations::star);
-        register(ModGunItems.gun_star_f_akimbo::get, GunAnimations::star);
-        register(ModGunItems.gun_am180::get, GunAnimations::am180);
-        register(ModGunItems.gun_greasegun::get, GunAnimations::greasegun);
-        register(ModGunItems.gun_lag::get, (stack, cue, rail) -> lag(cue));
-        register(ModGunItems.gun_uzi::get, GunAnimations::uzi);
-        register(ModGunItems.gun_uzi_akimbo::get, GunAnimations::uzi);
-        register(ModGunItems.gun_henry::get, GunAnimations::henry);
-        register(ModGunItems.gun_henry_lincoln::get, GunAnimations::henry);
-        register(ModGunItems.gun_heavy_revolver::get, GunAnimations::nopip);
-        register(ModGunItems.gun_heavy_revolver_lilmac::get, GunAnimations::lilmac);
-        register(ModGunItems.gun_heavy_revolver_protege::get, GunAnimations::lilmac);
-        register(ModGunItems.gun_hangman::get, GunAnimations::hangman);
-        register(ModGunItems.gun_light_revolver_atlas::get, (stack, cue, rail) -> atlas(cue));
-        register(ModGunItems.gun_light_revolver_dani::get, SednaGen3Animations::dani);
-        register(ModGunItems.gun_pepperbox::get, SednaGen3Animations::pepperbox);
-        register(ModGunItems.gun_g3::get, SednaGen3Animations::g3);
-
         registerById("gun_g3_zebra", SednaGen3Animations::g3);
         registerById("gun_minigun", GunAnimations::LAMBDA_MINIGUN_ANIMS);
         registerById("gun_minigun_lacunae", GunAnimations::LAMBDA_MINIGUN_ANIMS);

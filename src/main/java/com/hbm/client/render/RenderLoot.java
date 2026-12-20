@@ -80,7 +80,6 @@ public class RenderLoot implements CompatBER<TileEntityLoot, RenderLoot.State> {
     private static Kind kind(ItemStack stack) {
         String id = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
         if (id.startsWith("ammo_standard_nuke_")) return Kind.NUKE;
-        if (stack.is(ModGunItems.gun_maresleg.get())) return Kind.SHOTGUN;
         if (stack.getItem() instanceof ArmorTrenchmaster) return Kind.TRENCHMASTER;
         if (stack.getItem() instanceof ItemGunBaseNT) return Kind.GUN;
         if (stack.is(ModArmorItems.ncrpa_helmet.get()) || stack.is(ModArmorItems.ncrpa_plate.get())

@@ -437,7 +437,7 @@ public final class GunSmokeClient {
             case TABLE_POPULATE -> {
                 if (serverMutationPending) return true;
                 queueServerMutation("populate weapon table UI fixture", actual -> {
-                    actual.getInventory().setItem(0, new ItemStack(ModGunItems.gun_light_revolver_dani.get()));
+                    actual.getInventory().setItem(0, new ItemStack(ModGunItems.gun_charge_thrower.get()));
                     actual.getInventory().setItem(1, ModWeaponModItems.weapon_mod_test.stack(EnumModTest.FIRERATE));
                     syncInventory(actual);
                 }, actualPlayerId());
@@ -461,7 +461,7 @@ public final class GunSmokeClient {
             }
             case TABLE_GUN_WAIT -> {
                 if (mc.player.containerMenu instanceof ContainerWeaponTable menu
-                        && menu.getSlot(ContainerWeaponTable.GUN_SLOT).getItem().is(ModGunItems.gun_light_revolver_dani.get())) {
+                        && menu.getSlot(ContainerWeaponTable.GUN_SLOT).getItem().is(ModGunItems.gun_charge_thrower.get())) {
                     mc.gameMode.handleInventoryButtonClick(menu.containerId, 1);
                     stage = Stage.TABLE_CONFIG_WAIT;
                     stageTicks = 0;
@@ -560,8 +560,8 @@ public final class GunSmokeClient {
     private static @Nullable ItemStack findConfiguredGun(Player player) {
         for (int slot = 0; slot < player.getInventory().getContainerSize(); slot++) {
             ItemStack stack = player.getInventory().getItem(slot);
-            if (stack.is(ModGunItems.gun_light_revolver_dani.get())
-                    && XWeaponModManager.hasUpgrade(stack, 1, 0)) return stack;
+            if (stack.is(ModGunItems.gun_charge_thrower.get())
+                    && XWeaponModManager.hasUpgrade(stack, 0, 0)) return stack;
         }
         return null;
     }

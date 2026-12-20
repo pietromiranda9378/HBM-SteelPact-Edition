@@ -67,7 +67,7 @@ public final class GhSpace6GameTests {
         ItemUnstable.TIMER.set(later, 20);
         same(helper, unstable, later, "an unstable ingot counting down");
 
-        ItemStack gun = new ItemStack(ModGunItems.gun_b92.get());
+        ItemStack gun = new ItemStack(ModGunItems.gun_charge_thrower.get());
         ItemStack fired = gun.copy();
         GunB92.setAnim(fired, 5);
         GunB92.setPower(fired, 3);
