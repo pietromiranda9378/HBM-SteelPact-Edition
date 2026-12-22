@@ -1,3 +1,9 @@
+# HBM - SteelPact Edition (Forge 1.20.1)
+
+> **Dependência obrigatória (cliente):** [**Accelerated Rendering**](https://github.com/Argon4W/AcceleratedRendering) (`1.0.18-1.20.1-alpha`, requer **Forge `47.3.19+`**) — obrigatório em todos os mods do ecossistema **SteelPact** para descarregar malhas `poly_mesh` e transformações de vértices da CPU para a GPU.
+
+---
+
 # NTM - Continuum
 
 ## Setting up the project

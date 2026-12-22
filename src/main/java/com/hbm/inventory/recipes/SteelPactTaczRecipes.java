@@ -42,6 +42,11 @@ public final class SteelPactTaczRecipes {
     private static final String POOL_T3_AM = "secret.sp_anti_materiel";
     private static final String POOL_T3_GUIDED = "secret.sp_guided_missile";
 
+    /** Admin/debug weapons that must never be craftable in Survival Assembly Machines. */
+    private static final Set<String> NON_CRAFTABLE_GUN_IDS = Set.of(
+            "cib:error"
+    );
+
     private SteelPactTaczRecipes() {
     }
 
@@ -84,7 +89,7 @@ public final class SteelPactTaczRecipes {
                 Object idObj = entry.getKey();
                 if (idObj == null) continue;
                 String idStr = idObj.toString();
-                if (hiddenGuns.contains(idStr)) continue;
+                if (hiddenGuns.contains(idStr) || NON_CRAFTABLE_GUN_IDS.contains(idStr)) continue;
                 try {
                     Object b = gunCreate.invoke(null);
                     gunSetId.invoke(b, idObj);

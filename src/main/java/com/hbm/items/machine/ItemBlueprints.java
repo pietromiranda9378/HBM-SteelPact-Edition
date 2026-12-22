@@ -107,6 +107,8 @@ public class ItemBlueprints extends CompatItem implements ModelState {
         tooltip.addAll(getPoolTooltip(stack));
     }
 
+    private static final int MAX_TOOLTIP_ENTRIES = 3;
+
     /** Server-safe tooltip data shared by the item tooltip and focused GameTests. */
     public static List<Component> getPoolTooltip(ItemStack stack) {
         String poolName = grabPool(stack);
@@ -122,9 +124,21 @@ public class ItemBlueprints extends CompatItem implements ModelState {
             tooltip.add(Component.literal("Right-click to copy (requires paper)")
                     .withStyle(ChatFormatting.YELLOW));
         }
+        int shown = 0;
+        int total = 0;
         for (String name : pool) {
             GenericRecipe recipe = GenericRecipes.pooledBlueprints.get(name);
-            if (recipe != null) tooltip.add(Component.literal(recipe.getLocalizedName()));
+            if (recipe == null) continue;
+            total++;
+            if (shown < MAX_TOOLTIP_ENTRIES) {
+                tooltip.add(Component.literal(recipe.getLocalizedName()).withStyle(ChatFormatting.GRAY));
+                shown++;
+            }
+        }
+        int remaining = total - shown;
+        if (remaining > 0) {
+            tooltip.add(Component.literal("... e mais " + remaining + " receitas")
+                    .withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
         }
         return tooltip;
     }

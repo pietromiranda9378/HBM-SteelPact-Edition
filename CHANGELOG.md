@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.5 (SteelPact — Forge 1.20.1)
+
+### Fixed
+- Blocked admin/debug weapon `cib:error` from Survival `Assembly Machine` recipe registration (`SteelPactTaczRecipes.NON_CRAFTABLE_GUN_IDS`). Item remains spawnable by admins.
+- Truncated `ItemBlueprints.getPoolTooltip` to show at most **3 recipe names** plus a summary line (`... e mais N receitas`), preventing family blueprint cards from filling the entire screen.
+
+### Documentation
+- Marked [**Accelerated Rendering**](https://github.com/Argon4W/AcceleratedRendering) (`1.0.18-1.20.1-alpha`, Forge `47.3.19+`) as a **mandatory client dependency** in `README.md`.
+
+---
+
 Each release has a `## <version>` section; the release workflow uploads only the section matching
 `mod.version` in gradle.properties.
 
