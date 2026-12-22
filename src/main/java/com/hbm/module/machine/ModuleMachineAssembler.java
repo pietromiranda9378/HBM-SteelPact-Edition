@@ -7,12 +7,16 @@ import com.hbm.inventory.recipes.loader.GenericRecipe;
 import com.hbm.util.BobMathUtil;
 import com.hbm.inventory.recipes.AssemblyMachineRecipes;
 import com.hbm.inventory.recipes.loader.GenericRecipes;
+import net.minecraft.world.item.ItemStack;
 
 /**
  * Assembler processing module (1.7.10 {@code ModuleMachineAssembler}): 12 item input slots, 1 output slot,
  * one input and one output tank; each tank is resized to {@code max(fill, 2 × recipe amount, 4,000)}.
  */
 public class ModuleMachineAssembler extends ModuleMachineBase {
+
+    private int lastPresetHash = 0;
+    private GenericRecipe cachedPresetRecipe = null;
 
     public ModuleMachineAssembler(int index, IEnergyHandlerMK2 battery, NTMItemHandler inventory) {
         super(index, battery, inventory);
@@ -35,6 +39,34 @@ public class ModuleMachineAssembler extends ModuleMachineBase {
     @Override
     public GenericRecipes getRecipeSet() {
         return AssemblyMachineRecipes.INSTANCE;
+    }
+
+    @Override
+    public GenericRecipe getRecipe() {
+        ItemStack blueprint = inventory.getStackInSlot(1);
+        if (SteelPactPresetBridge.isPresetBlueprint(blueprint)) {
+            int hash = blueprint.hasTag() ? blueprint.getTag().hashCode() : 0;
+            if (cachedPresetRecipe == null || hash != lastPresetHash) {
+                cachedPresetRecipe = SteelPactPresetBridge.buildRecipe(blueprint);
+                lastPresetHash = hash;
+            }
+            if (cachedPresetRecipe != null) {
+                return cachedPresetRecipe;
+            }
+        }
+        return super.getRecipe();
+    }
+
+    @Override
+    public void update(double speed, double power, boolean extraCondition, ItemStack blueprint) {
+        if (SteelPactPresetBridge.isPresetBlueprint(blueprint)) {
+            this.recipe = SteelPactPresetBridge.PRESET_RECIPE_NAME;
+        } else if (SteelPactPresetBridge.PRESET_RECIPE_NAME.equals(this.recipe)) {
+            this.recipe = "null";
+            this.cachedPresetRecipe = null;
+            this.lastPresetHash = 0;
+        }
+        super.update(speed, power, extraCondition, blueprint);
     }
 
     public ModuleMachineAssembler itemInput(int from) {

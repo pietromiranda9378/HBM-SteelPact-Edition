@@ -30,11 +30,16 @@ stonecutter {
             version("$version-$it", version).buildscript = "build.$it.gradle.kts"
         }
 
-        match("26.1", "fabric", "neoforge")
-        match("1.21.1", "fabric", "neoforge")
-        match("1.20.1", "fabric", "forge")
-
-        vcsVersion = "26.1-neoforge"
+        if (providers.gradleProperty("sp1201").isPresent) {
+            match("26.1", "neoforge")
+            match("1.20.1", "forge")
+            vcsVersion = "26.1-neoforge"
+        } else {
+            match("26.1", "fabric", "neoforge")
+            match("1.21.1", "fabric", "neoforge")
+            match("1.20.1", "fabric", "forge")
+            vcsVersion = "26.1-neoforge"
+        }
     }
 }
 

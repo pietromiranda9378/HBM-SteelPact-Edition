@@ -158,7 +158,7 @@ public class GUIMachineAssemblyMachine extends CompatContainerScreen<ContainerMa
             GuiDraw.tooltip(graphics, this.font, GuiUtil.tankTooltip(te.outputTank), Optional.empty(), mouseX, mouseY);
         } else if (this.isHovering(BTN_X, BTN_Y, BTN_W, BTN_H, mouseX, mouseY)) {
             // Selector button: show the active recipe, or a hint to pick one.
-            GenericRecipe recipe = AssemblyMachineRecipes.INSTANCE.getRecipe(te.assemblerModule.recipe);
+            GenericRecipe recipe = te.assemblerModule.getRecipe();
             if (recipe != null) {
                 GuiDraw.tooltip(graphics, this.font, recipe.print(), Optional.empty(), mouseX, mouseY);
             } else {

@@ -105,7 +105,7 @@ public class TileEntityMachineAssemblyMachine extends TileEntityMachineBase impl
     @Override
     public boolean isItemValidForSlot(int slot, ItemStack stack) {
         if (slot == 0) return true;                                       // battery slot (1.7 accepts anything)
-        if (slot == 1) return stack.getItem() instanceof ItemBlueprints;  // template
+        if (slot == 1) return stack.getItem() instanceof ItemBlueprints || com.hbm.module.machine.SteelPactPresetBridge.isPresetBlueprint(stack);  // template
         if (slot >= 2 && slot <= 3) return Library.isMachineUpgrade(stack); // upgrades (any type, like SlotUpgrade)
         if (slot == SLOT_OUTPUT) return false;                                     // output
         // recipe inputs 4..15: accept the current recipe's inputs OR any recipe in the inserted

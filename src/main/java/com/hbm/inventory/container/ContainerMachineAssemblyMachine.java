@@ -92,7 +92,7 @@ public class ContainerMachineAssemblyMachine extends AbstractContainerMenu {
                 if (!this.moveItemStackTo(stack, invStart, invEnd, true)) return ItemStack.EMPTY;
             } else if (Library.isBattery(stack)) {
                 if (!this.moveItemStackTo(stack, 0, 1, false)) return ItemStack.EMPTY;
-            } else if (stack.is(ModMachineItems.blueprints.get())) {
+            } else if (stack.is(ModMachineItems.blueprints.get()) || com.hbm.module.machine.SteelPactPresetBridge.isPresetBlueprint(stack)) {
                 if (!this.moveItemStackTo(stack, 1, 2, false)) return ItemStack.EMPTY;
             } else if (stack.getItem() instanceof ItemMachineUpgrade) {
                 if (!this.moveItemStackTo(stack, 2, 4, false)) return ItemStack.EMPTY;
