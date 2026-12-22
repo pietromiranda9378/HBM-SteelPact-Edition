@@ -69,6 +69,7 @@ public class AssemblyMachineRecipes extends DataGenericRecipes<GenericRecipe> {
         }
         rows.addAll(at, fluidPacks());
         rows.addAll(SteelPactTaczRecipes.buildAll());
+        rows.addAll(SteelPactVehicleRecipes.buildAll());
     }
 
     /** 1.7's package/unpackage pair per fluid the pack allows; ids "ass.package" + 1.7's {@code hbmfluid.<name>}. */
