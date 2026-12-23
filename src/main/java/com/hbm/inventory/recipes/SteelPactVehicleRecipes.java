@@ -124,7 +124,7 @@ public final class SteelPactVehicleRecipes {
         out.add(r);
     }
 
-    private static GenericRecipe buildVehicleRecipe(String entityId, ItemStack output, int order) {
+    public static GenericRecipe buildVehicleRecipe(String entityId, ItemStack output, int order) {
         String p = entityId.toLowerCase(Locale.ROOT);
         String pool;
         int duration;
@@ -184,9 +184,9 @@ public final class SteelPactVehicleRecipes {
                 .inputItems(inputs.toArray(new AStack[0]))
                 .outputItems(output)
                 .setIcon(output.copy());
-        if (pool != null) {
-            r.blueprintPools = new String[]{pool};
-        }
+        // Free Blueprint Box model: no artificial family blueprintPools lock;
+        // industrial HBM resource & energy costs enforce tier progression, and
+        // every vehicle appears in REI/JEI/EMI when pressing R.
         r.order = order;
         return r;
     }

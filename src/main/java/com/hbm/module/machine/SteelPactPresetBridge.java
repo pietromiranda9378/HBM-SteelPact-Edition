@@ -35,6 +35,9 @@ public final class SteelPactPresetBridge {
     private static Method buildGunMethod;
     private static Method getGunIdMethod;
     private static Method getAttachmentsMethod;
+    private static Method isVehicleMethod;
+    private static Method getVehicleIdMethod;
+    private static Method buildVehicleMethod;
 
     private SteelPactPresetBridge() {
     }
@@ -48,6 +51,9 @@ public final class SteelPactPresetBridge {
                 buildGunMethod = cls.getMethod("buildGunFromBlueprint", ItemStack.class);
                 getGunIdMethod = cls.getMethod("getGunId", ItemStack.class);
                 getAttachmentsMethod = cls.getMethod("getAttachments", ItemStack.class);
+                isVehicleMethod = cls.getMethod("isVehicleBlueprint", ItemStack.class);
+                getVehicleIdMethod = cls.getMethod("getVehicleId", ItemStack.class);
+                buildVehicleMethod = cls.getMethod("buildVehicleContainerFromBlueprint", ItemStack.class);
                 available = true;
             } catch (Throwable t) {
                 available = false;
@@ -68,6 +74,18 @@ public final class SteelPactPresetBridge {
         if (!available) return null;
 
         try {
+            if (Boolean.TRUE.equals(isVehicleMethod.invoke(null, blueprint))) {
+                Object vehIdObj = getVehicleIdMethod.invoke(null, blueprint);
+                if (vehIdObj == null) return null;
+                ItemStack vehOut = (ItemStack) buildVehicleMethod.invoke(null, blueprint);
+                if (vehOut == null || vehOut.isEmpty()) return null;
+                GenericRecipe vr = com.hbm.inventory.recipes.SteelPactVehicleRecipes
+                        .buildVehicleRecipe(vehIdObj.toString(), vehOut.copy(), 0);
+                if (vr != null) {
+                    vr.blueprintPools = null;
+                }
+                return vr;
+            }
             Object gunIdObj = getGunIdMethod.invoke(null, blueprint);
             if (gunIdObj == null) return null;
             ItemStack outputGun = (ItemStack) buildGunMethod.invoke(null, blueprint);

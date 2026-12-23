@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.6 (SteelPact — Forge 1.20.1)
+
+### Changed
+- **Free Blueprint Box model:** removed artificial family `blueprintPools` locks from `SteelPactTaczRecipes` and `SteelPactVehicleRecipes` (all industrial resource & energy costs remain intact). Every active TaCZ weapon, ammo, attachment, and SBW/VehiclePack vehicle now appears when pressing **`R`** in **REI**, **JEI**, and **EMI** (none hidden behind `secret.*`).
+- **Vehicle Blueprints in Assembly Machine:** extended `SteelPactPresetBridge` so slot `1` accepts `steelpact_tweaks:preset_blueprint` with `Kind = "vehicle"` (reusing `SteelPactVehicleRecipes.buildVehicleRecipe` directly).
+- **Exact NBT recipe viewer matching (`HbmViewerSubtypes`):** registered subtype interpreters for `tacz:modern_kinetic_gun` (`GunId`), `tacz:ammo` (`AmmoId`), `tacz:attachment` (`AttachmentId`), `superbwarfare:container` (`BlockEntityTag.EntityType`), and `steelpact_tweaks:preset_blueprint` (`Kind` + `GunId`/`VehicleId`).
+
+---
+
 ## 0.1.5 (SteelPact — Forge 1.20.1)
 
 ### Fixed

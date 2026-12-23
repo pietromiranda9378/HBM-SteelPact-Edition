@@ -257,9 +257,9 @@ public final class SteelPactTaczRecipes {
                 .inputItems(inputs.toArray(new AStack[0]))
                 .outputItems(out)
                 .setIcon(out.copy());
-        if (pool != null) {
-            r.blueprintPools = new String[]{pool};
-        }
+        // Free Blueprint Box model: no artificial family blueprintPools lock;
+        // industrial HBM resource & energy costs enforce tier progression, and
+        // every weapon appears in REI/JEI/EMI when pressing R.
         r.order = order;
         return r;
     }

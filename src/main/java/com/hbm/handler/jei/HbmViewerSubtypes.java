@@ -64,5 +64,30 @@ public final class HbmViewerSubtypes {
         reg.components(ModMachineBlocks.machine_sawmill.get().asItem(), ModDataComponents.HAS_BLADE);
         reg.components(ModJetpackDependencyItems.ingot_steel_dusted.get(), ModDataComponents.FORGE_COUNT);
         reg.components(ModCustomMachineBlocks.custom_machine_item.get(), ModDataComponents.CUSTOM_MACHINE);
+
+        // SteelPact NBT subtype interpreters so pressing R in REI/JEI/EMI matches exact
+        // TaCZ guns/ammo/attachments, SBW vehicle containers, and Blueprint Box items.
+        registerExternalSubtype(reg, "tacz:modern_kinetic_gun", stack -> nbtString(stack, "GunId"));
+        registerExternalSubtype(reg, "tacz:ammo", stack -> nbtString(stack, "AmmoId"));
+        registerExternalSubtype(reg, "tacz:attachment", stack -> nbtString(stack, "AttachmentId"));
+        registerExternalSubtype(reg, "superbwarfare:container", stack -> nestedNbtString(stack, "BlockEntityTag", "EntityType"));
+        registerExternalSubtype(reg, "steelpact_tweaks:preset_blueprint", stack -> {
+            String kind = nbtString(stack, "Kind");
+            return "vehicle".equals(kind) ? ("v:" + nbtString(stack, "VehicleId")) : ("g:" + nbtString(stack, "GunId"));
+        });
+    }
+
+    private static void registerExternalSubtype(Subtypes reg, String id, java.util.function.Function<net.minecraft.world.item.ItemStack, String> fn) {
+        BuiltInRegistries.ITEM.getOptional(dev.golem.core.Ids.parse(id)).ifPresent(item -> reg.interpreter(item, fn));
+    }
+
+    private static String nbtString(net.minecraft.world.item.ItemStack stack, String key) {
+        if (stack == null || stack.isEmpty() || !stack.hasTag()) return "";
+        return stack.getTag().getString(key);
+    }
+
+    private static String nestedNbtString(net.minecraft.world.item.ItemStack stack, String parent, String key) {
+        if (stack == null || stack.isEmpty() || !stack.hasTag()) return "";
+        return stack.getTag().getCompound(parent).getString(key);
     }
 }
