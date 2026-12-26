@@ -123,12 +123,24 @@ public class JEIGenericRecipeHandler extends HbmRecipeCategory<GenericRecipe> {
         return recipe.inputItem != null && recipe.inputItem.length > 9 ? 18 : 0;
     }
 
-    /** Dynamic blueprint stacks are the pooled recipe requirement, not ordinary recipe ingredients. */
+    /** Dynamic blueprint stacks are the pooled recipe requirement (or SteelPact NBT blueprint for guns/vehicles). */
     protected static List<ItemStack> blueprintTemplates(GenericRecipe recipe) {
-        if (!recipe.isPooled() || recipe.blueprintPools == null) return List.of();
-        List<ItemStack> templates = new ArrayList<>(recipe.blueprintPools.length);
-        for (String pool : recipe.blueprintPools) templates.add(ItemBlueprints.make(pool));
-        return templates;
+        if (recipe.isPooled() && recipe.blueprintPools != null) {
+            List<ItemStack> templates = new ArrayList<>(recipe.blueprintPools.length);
+            for (String pool : recipe.blueprintPools) templates.add(ItemBlueprints.make(pool));
+            return templates;
+        }
+        ItemStack spBlueprint = com.hbm.module.machine.SteelPactPresetBridge.createRequiredBlueprint(recipe);
+        if (spBlueprint != null && !spBlueprint.isEmpty()) {
+            return List.of(spBlueprint);
+        }
+        return List.of();
+    }
+
+    /** Zero-allocation check for whether a recipe renders the tall blueprint pill. */
+    protected static boolean hasBlueprintPill(GenericRecipe recipe) {
+        return (recipe.isPooled() && recipe.blueprintPools != null && recipe.blueprintPools.length > 0)
+                || com.hbm.module.machine.SteelPactPresetBridge.requiresBlueprint(recipe);
     }
 
     @Override
@@ -157,7 +169,10 @@ public class JEIGenericRecipeHandler extends HbmRecipeCategory<GenericRecipe> {
         }
 
         if (!templates.isEmpty()) {
-            builder.addSlot(Role.OUTPUT, 75 + off, 10)
+            // SteelPact NBT blueprints are required inputs (so pressing U on the blueprint finds the recipe);
+            // native HBM pooled templates stay Role.OUTPUT to preserve upstream viewer behavior.
+            Role bpRole = recipe.isPooled() ? Role.OUTPUT : Role.INPUT;
+            builder.addSlot(bpRole, 75 + off, 10)
                     .addItemStacks(templates);
         }
     }
@@ -165,7 +180,7 @@ public class JEIGenericRecipeHandler extends HbmRecipeCategory<GenericRecipe> {
     @Override
     public void draw(GenericRecipe recipe, GuiGraphicsExtractor g, double mouseX, double mouseY) {
         super.draw(recipe, g, mouseX, mouseY);
-        if (blueprintTemplates(recipe).isEmpty()) {
+        if (!hasBlueprintPill(recipe)) {
             machinePill.draw(g, 74 + xOffset(recipe), 14);
         } else {
             blueprintPill.draw(g, 74 + xOffset(recipe), 7);

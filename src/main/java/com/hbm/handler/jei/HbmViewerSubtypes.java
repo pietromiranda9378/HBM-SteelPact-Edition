@@ -65,12 +65,13 @@ public final class HbmViewerSubtypes {
         reg.components(ModJetpackDependencyItems.ingot_steel_dusted.get(), ModDataComponents.FORGE_COUNT);
         reg.components(ModCustomMachineBlocks.custom_machine_item.get(), ModDataComponents.CUSTOM_MACHINE);
 
-        // SteelPact NBT subtype interpreters so pressing R in REI/JEI/EMI matches exact
-        // TaCZ guns/ammo/attachments, SBW vehicle containers, and Blueprint Box items.
+        // SteelPact NBT subtype interpreters so pressing R/U in REI/JEI/EMI matches exact
+        // TaCZ guns/ammo/attachments, SBW/VehiclePack vehicles, and Blueprint Box items.
         registerExternalSubtype(reg, "tacz:modern_kinetic_gun", stack -> nbtString(stack, "GunId"));
         registerExternalSubtype(reg, "tacz:ammo", stack -> nbtString(stack, "AmmoId"));
         registerExternalSubtype(reg, "tacz:attachment", stack -> nbtString(stack, "AttachmentId"));
         registerExternalSubtype(reg, "superbwarfare:container", stack -> nestedNbtString(stack, "BlockEntityTag", "EntityType"));
+        registerExternalSubtype(reg, "berts_vehicle_pack:vehicle", stack -> nestedNbtString(stack, "BvpVehicle", "EntityType"));
         registerExternalSubtype(reg, "steelpact_tweaks:preset_blueprint", stack -> {
             String kind = nbtString(stack, "Kind");
             return "vehicle".equals(kind) ? ("v:" + nbtString(stack, "VehicleId")) : ("g:" + nbtString(stack, "GunId"));

@@ -6,15 +6,19 @@ import com.hbm.inventory.RecipesCommon.TagStack;
 import com.hbm.inventory.recipes.loader.GenericRecipe;
 import dev.golem.core.Ids;
 import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
@@ -78,35 +82,80 @@ public final class SteelPactVehicleRecipes {
         addSimpleTool(out, "sp.tool.sbw_repair_tool", "superbwarfare:repair_tool", order++,
                 tag("c:ingots/steel", 8), tag("c:ingots/aluminium", 4), hbm("hbm:circuit_basic", 1));
 
-        // Active vehicle containers from RegisterContainersEvent.CONTAINERS
+        Set<String> seen = new HashSet<>();
+
+        // 1. Native SuperbWarfare vehicle containers (RegisterContainersEvent.CONTAINERS)
         try {
             Class<?> evtCls = Class.forName("com.atsuishio.superbwarfare.api.event.RegisterContainersEvent");
             Field containersField = evtCls.getField("CONTAINERS");
             Object val = containersField.get(null);
-            if (!(val instanceof List<?> rawList)) {
-                return out;
-            }
-            Set<String> seen = new HashSet<>();
-            for (Object obj : rawList) {
-                if (!(obj instanceof ItemStack containerStack) || containerStack.isEmpty()) {
-                    continue;
-                }
-                CompoundTag tag = containerStack.getTag();
-                if (tag == null) continue;
-                String entityType = tag.getCompound("BlockEntityTag").getString("EntityType");
-                if (entityType == null || entityType.isEmpty()) continue;
-                if (HIDDEN_SBW_VEHICLES.contains(entityType)) continue;
-                if (!seen.add(entityType)) continue;
+            if (val instanceof List<?> rawList) {
+                for (Object obj : rawList) {
+                    if (!(obj instanceof ItemStack containerStack) || containerStack.isEmpty()) {
+                        continue;
+                    }
+                    CompoundTag tag = containerStack.getTag();
+                    if (tag == null) continue;
+                    String entityType = tag.getCompound("BlockEntityTag").getString("EntityType");
+                    if (entityType == null || entityType.isEmpty()) continue;
+                    if (HIDDEN_SBW_VEHICLES.contains(entityType)) continue;
+                    if (!seen.add(entityType)) continue;
 
-                ItemStack output = containerStack.copy();
-                output.setCount(1);
-                GenericRecipe recipe = buildVehicleRecipe(entityType, output, order++);
-                if (recipe != null) {
-                    out.add(recipe);
+                    ItemStack output = containerStack.copy();
+                    output.setCount(1);
+                    GenericRecipe recipe = buildVehicleRecipe(entityType, output, order++);
+                    if (recipe != null) {
+                        out.add(recipe);
+                    }
                 }
             }
         } catch (Throwable ignored) {
             // superbwarfare not loaded or containers not registered yet
+        }
+
+        // 2. Embedded SteelPact Vehicle Pack (uses BvpCreativeCatalog + BvpVehicleItem, NOT RegisterContainersEvent)
+        try {
+            Class<?> catCls = Class.forName("com.yourname.berts_vehicle_pack.init.BvpCreativeCatalog");
+            Class<?> recCls = Class.forName("com.yourname.berts_vehicle_pack.init.BvpCreativeCatalog$Category");
+            Class<?> disCls = Class.forName("com.yourname.berts_vehicle_pack.init.BvpDisabledVehicles");
+            Class<?> itemCls = Class.forName("com.yourname.berts_vehicle_pack.item.BvpVehicleItem");
+
+            Method categoriesM = catCls.getMethod("categories");
+            Method vehicleIdsM = recCls.getMethod("vehicleIds");
+            Method isDisabledM = disCls.getMethod("isDisabled", String.class);
+            Method createM = itemCls.getMethod("create", EntityType.class);
+
+            Object rawMap = categoriesM.invoke(null);
+            if (rawMap instanceof Map<?, ?> catMap) {
+                for (Object catObj : catMap.values()) {
+                    if (catObj == null) continue;
+                    Object idsObj = vehicleIdsM.invoke(catObj);
+                    if (!(idsObj instanceof List<?> rawIds)) continue;
+                    for (Object rawIdObj : rawIds) {
+                        if (rawIdObj == null) continue;
+                        String rawId = rawIdObj.toString().trim();
+                        if (rawId.isEmpty()) continue;
+                        if (Boolean.TRUE.equals(isDisabledM.invoke(null, rawId))) continue;
+
+                        String fullId = rawId.contains(":") ? rawId : ("berts_vehicle_pack:" + rawId);
+                        Identifier rl = Ids.parse(fullId);
+                        EntityType<?> et = BuiltInRegistries.ENTITY_TYPE.getOptional(rl).orElse(null);
+                        if (et == null) continue;
+                        if (!seen.add(fullId)) continue;
+
+                        Object stackObj = createM.invoke(null, et);
+                        if (stackObj instanceof ItemStack vpStack && !vpStack.isEmpty()) {
+                            vpStack.setCount(1);
+                            GenericRecipe recipe = buildVehicleRecipe(fullId, vpStack, order++);
+                            if (recipe != null) {
+                                out.add(recipe);
+                            }
+                        }
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+            // Embedded vehicle pack not loaded
         }
         return out;
     }
@@ -122,6 +171,15 @@ public final class SteelPactVehicleRecipes {
                 .setIcon(stack.copy());
         r.order = order;
         out.add(r);
+    }
+
+    public static int classifyTier(String entityId) {
+        if (entityId == null) return 2;
+        String p = entityId.toLowerCase(Locale.ROOT);
+        if (isAircraft(p)) return 4;
+        if (isModernHeavy(p)) return 3;
+        if (isLightOrTransport(p)) return 1;
+        return 2;
     }
 
     public static GenericRecipe buildVehicleRecipe(String entityId, ItemStack output, int order) {

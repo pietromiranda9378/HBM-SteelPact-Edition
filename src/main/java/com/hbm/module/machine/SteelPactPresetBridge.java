@@ -9,8 +9,11 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -38,6 +41,9 @@ public final class SteelPactPresetBridge {
     private static Method isVehicleMethod;
     private static Method getVehicleIdMethod;
     private static Method buildVehicleMethod;
+    private static Method createGunBlueprintMethod;
+    private static Method createVehicleBlueprintMethod;
+    private static final Map<String, ItemStack> REQUIRED_BP_CACHE = new ConcurrentHashMap<>();
 
     private SteelPactPresetBridge() {
     }
@@ -54,12 +60,106 @@ public final class SteelPactPresetBridge {
                 isVehicleMethod = cls.getMethod("isVehicleBlueprint", ItemStack.class);
                 getVehicleIdMethod = cls.getMethod("getVehicleId", ItemStack.class);
                 buildVehicleMethod = cls.getMethod("buildVehicleContainerFromBlueprint", ItemStack.class);
+                createGunBlueprintMethod = cls.getMethod("createBlueprint",
+                        Identifier.class, String.class, String.class, String.class, Map.class, Item.class);
+                createVehicleBlueprintMethod = cls.getMethod("createVehicleBlueprint",
+                        Identifier.class, String.class, int.class, String.class, Item.class);
                 available = true;
             } catch (Throwable t) {
                 available = false;
             }
             initialized = true;
         }
+    }
+
+    /** Fast O(1) check used per-frame by recipe viewer draw() and machine validation. */
+    public static boolean requiresBlueprint(@Nullable GenericRecipe recipe) {
+        if (recipe == null || recipe.name == null) return false;
+        return recipe.name.startsWith("sp.gun.") || recipe.name.startsWith("sp.veh.");
+    }
+
+    /**
+     * Builds (and caches) the exact NBT {@code steelpact_tweaks:preset_blueprint}
+     * required for any {@code sp.gun.*} or {@code sp.veh.*} Assembly Machine recipe.
+     * Used by JEI/REI/EMI via {@code JEIGenericRecipeHandler}.
+     */
+    public static @Nullable ItemStack createRequiredBlueprint(@Nullable GenericRecipe recipe) {
+        if (!requiresBlueprint(recipe)) return null;
+        ItemStack cached = REQUIRED_BP_CACHE.get(recipe.name);
+        if (cached != null) {
+            return cached.isEmpty() ? null : cached.copy();
+        }
+        ensureInit();
+        if (!available) return null;
+        Item bpItem = BuiltInRegistries.ITEM.getOptional(Ids.parse(PRESET_ITEM_ID)).orElse(null);
+        if (bpItem == null || recipe.outputItem == null || recipe.outputItem.length == 0) {
+            return null;
+        }
+        ItemStack out = recipe.outputItem[0];
+        if (out == null || out.isEmpty() || !out.hasTag()) {
+            return null;
+        }
+        try {
+            ItemStack bp = ItemStack.EMPTY;
+            CompoundTag tag = out.getTag();
+            String baseName = out.getHoverName().getString();
+            if (recipe.name.startsWith("sp.gun.")) {
+                String gunIdStr = tag.getString("GunId");
+                Identifier gunId = gunIdStr.isEmpty() ? null : Ids.parse(gunIdStr);
+                if (gunId != null) {
+                    bp = (ItemStack) createGunBlueprintMethod.invoke(null, gunId, baseName, "", "", null, bpItem);
+                }
+            } else if (recipe.name.startsWith("sp.veh.")) {
+                String vehIdStr = tag.getCompound("BlockEntityTag").getString("EntityType");
+                if (vehIdStr.isEmpty()) {
+                    vehIdStr = tag.getCompound("BvpVehicle").getString("EntityType");
+                }
+                Identifier vehId = vehIdStr.isEmpty() ? null : Ids.parse(vehIdStr);
+                if (vehId != null) {
+                    int tier = com.hbm.inventory.recipes.SteelPactVehicleRecipes.classifyTier(vehIdStr);
+                    bp = (ItemStack) createVehicleBlueprintMethod.invoke(null, vehId, baseName, tier, "", bpItem);
+                }
+            }
+            if (bp != null && !bp.isEmpty()) {
+                REQUIRED_BP_CACHE.put(recipe.name, bp.copy());
+                return bp;
+            }
+        } catch (Throwable ignored) {
+        }
+        return null;
+    }
+
+    /**
+     * Enforces in the Assembly Machine that {@code sp.gun.*} and {@code sp.veh.*} recipes
+     * actually have their matching NBT {@code steelpact_tweaks:preset_blueprint} in slot 1.
+     */
+    public static boolean matchesRequiredBlueprint(@Nullable GenericRecipe recipe, @Nullable ItemStack blueprint) {
+        if (!requiresBlueprint(recipe)) return true;
+        if (!isPresetBlueprint(blueprint)) return false;
+        ensureInit();
+        if (!available || recipe.outputItem == null || recipe.outputItem.length == 0) return false;
+        ItemStack out = recipe.outputItem[0];
+        if (out == null || out.isEmpty() || !out.hasTag()) return false;
+        try {
+            CompoundTag outTag = out.getTag();
+            if (recipe.name.startsWith("sp.gun.")) {
+                if (Boolean.TRUE.equals(isVehicleMethod.invoke(null, blueprint))) return false;
+                Object bpGunId = getGunIdMethod.invoke(null, blueprint);
+                String expected = outTag.getString("GunId");
+                return bpGunId != null && !expected.isEmpty() && expected.equals(bpGunId.toString());
+            }
+            if (recipe.name.startsWith("sp.veh.")) {
+                if (!Boolean.TRUE.equals(isVehicleMethod.invoke(null, blueprint))) return false;
+                Object bpVehId = getVehicleIdMethod.invoke(null, blueprint);
+                String expected = outTag.getCompound("BlockEntityTag").getString("EntityType");
+                if (expected.isEmpty()) {
+                    expected = outTag.getCompound("BvpVehicle").getString("EntityType");
+                }
+                return bpVehId != null && !expected.isEmpty() && expected.equals(bpVehId.toString());
+            }
+        } catch (Throwable ignored) {
+        }
+        return false;
     }
 
     public static boolean isPresetBlueprint(ItemStack stack) {

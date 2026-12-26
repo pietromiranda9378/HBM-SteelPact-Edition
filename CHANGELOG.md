@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.7 (SteelPact — Forge 1.20.1)
+
+### Added
+- **Embedded `SteelPact Vehicle Pack` vehicles (`402` visible vehicles):** updated `SteelPactVehicleRecipes.buildAll()` to index vehicles from `BvpCreativeCatalog.categories()`, `BvpDisabledVehicles.isDisabled(...)`, and `BvpVehicleItem.create(EntityType)` in addition to native `RegisterContainersEvent.CONTAINERS`, plus exposed `classifyTier(String)`.
+- **Full EMI / JEI / REI NBT blueprint display & matching:**
+  - Added `berts_vehicle_pack:vehicle` (`BvpVehicle.EntityType`) subtype interpreter in `HbmViewerSubtypes`, complementing `tacz:modern_kinetic_gun`, `tacz:ammo`, `tacz:attachment`, `superbwarfare:container`, and `steelpact_tweaks:preset_blueprint` across **EMI**, **JEI**, and **REI**.
+  - Added `SteelPactPresetBridge.createRequiredBlueprint(GenericRecipe)` and `matchesRequiredBlueprint(GenericRecipe, ItemStack)` so every weapon (`sp.gun.*`) and vehicle (`sp.veh.*`) recipe displays its exact NBT **`steelpact_tweaks:preset_blueprint`** inside the `blueprintPill` slot (`Role.INPUT`, supporting both **`R`** on the item and **`U`** on the blueprint) in **EMI**, **JEI**, and **REI** via `JEIGenericRecipeHandler` (with O(1) zero-allocation `hasBlueprintPill` in `draw()`).
+  - Enforced the matching NBT blueprint check in `ModuleMachineAssembler.update(...)` so `sp.gun.*` and `sp.veh.*` recipes cannot run without the corresponding blueprint in slot `1`.
+
+---
+
 ## 0.1.6 (SteelPact — Forge 1.20.1)
 
 ### Changed

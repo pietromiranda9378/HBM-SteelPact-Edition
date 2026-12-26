@@ -61,10 +61,19 @@ public class ModuleMachineAssembler extends ModuleMachineBase {
     public void update(double speed, double power, boolean extraCondition, ItemStack blueprint) {
         if (SteelPactPresetBridge.isPresetBlueprint(blueprint)) {
             this.recipe = SteelPactPresetBridge.PRESET_RECIPE_NAME;
-        } else if (SteelPactPresetBridge.PRESET_RECIPE_NAME.equals(this.recipe)) {
-            this.recipe = "null";
-            this.cachedPresetRecipe = null;
-            this.lastPresetHash = 0;
+        } else {
+            if (SteelPactPresetBridge.PRESET_RECIPE_NAME.equals(this.recipe)) {
+                this.recipe = "null";
+                this.cachedPresetRecipe = null;
+                this.lastPresetHash = 0;
+            }
+            GenericRecipe cur = super.getRecipe();
+            if (SteelPactPresetBridge.requiresBlueprint(cur) && !SteelPactPresetBridge.matchesRequiredBlueprint(cur, blueprint)) {
+                this.didProcess = false;
+                this.progress = 0D;
+                this.recipe = "null";
+                return;
+            }
         }
         super.update(speed, power, extraCondition, blueprint);
     }
