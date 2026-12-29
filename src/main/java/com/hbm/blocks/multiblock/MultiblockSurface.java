@@ -11,6 +11,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -21,9 +22,10 @@ import org.jspecify.annotations.Nullable;
 /** Resolves folded cells to their owning core without the old metadata chain. */
 public final class MultiblockSurface {
 
-    private static long @Nullable [] clientCandidates;
+    private static volatile long @Nullable [] clientCandidates;
     private static int clientCandidateRegistrySize;
-    private static @Nullable BlockPos clientCoreHint;
+    private static final Object CLIENT_CANDIDATES_LOCK = new Object();
+    private static final ThreadLocal<@Nullable BlockPos> CLIENT_CORE_HINT = new ThreadLocal<>();
 
     private MultiblockSurface() {}
 
@@ -69,25 +71,39 @@ public final class MultiblockSurface {
      * within reach for every machine small enough to be drawn from such a region.
      */
     private static @Nullable BlockPos clientCoreOf(BlockGetter level, BlockPos cell) {
+        boolean isWorldGen = level instanceof WorldGenRegion;
         boolean bounded = !(level instanceof Level);
-        BlockPos hint = clientCoreHint;
+        BlockPos hint = isWorldGen ? null : CLIENT_CORE_HINT.get();
         if (hint != null && claimsSafely(level, hint, cell, bounded && !withinReach(hint, cell))) return hint;
 
         var block = level.getBlockState(cell).getBlock();
         var core = block instanceof BlockMultiblockCore machine
                 ? machine.findClientCore(level, cell) : findClientCore(level, cell);
-        if (core != null) clientCoreHint = core;
+        if (core != null && !isWorldGen) CLIENT_CORE_HINT.set(core);
         return core;
+    }
+
+    private static long[] getClientCandidates() {
+        int registrySize = BuiltInRegistries.BLOCK.size();
+        long[] candidates = clientCandidates;
+        if (candidates != null && clientCandidateRegistrySize == registrySize) {
+            return candidates;
+        }
+        synchronized (CLIENT_CANDIDATES_LOCK) {
+            registrySize = BuiltInRegistries.BLOCK.size();
+            candidates = clientCandidates;
+            if (candidates == null || clientCandidateRegistrySize != registrySize) {
+                candidates = buildClientCandidates();
+                clientCandidateRegistrySize = registrySize;
+                clientCandidates = candidates;
+            }
+            return candidates;
+        }
     }
 
     static @Nullable BlockPos findClientCore(BlockGetter level, BlockPos cell) {
         boolean bounded = !(level instanceof Level);
-        long[] candidates = clientCandidates;
-        int registrySize = BuiltInRegistries.BLOCK.size();
-        if (candidates == null || clientCandidateRegistrySize != registrySize) {
-            candidates = clientCandidates = buildClientCandidates();
-            clientCandidateRegistrySize = registrySize;
-        }
+        long[] candidates = getClientCandidates();
         BlockPos.MutableBlockPos probe = new BlockPos.MutableBlockPos();
         for (long delta : candidates) {
             probe.set(cell.getX() + BlockPos.getX(delta), cell.getY() + BlockPos.getY(delta),
@@ -111,11 +127,20 @@ public final class MultiblockSurface {
     }
 
     private static boolean claimsSafely(BlockGetter level, BlockPos core, BlockPos cell, boolean mayBeOutOfRange) {
+        if (level instanceof WorldGenRegion region && !region.hasChunk(core.getX() >> 4, core.getZ() >> 4)) {
+            return false;
+        }
         if (!mayBeOutOfRange) return coreClaims(level, core, cell);
         try {
             return coreClaims(level, core, cell);
         } catch (IndexOutOfBoundsException outsideRegion) {
             return false;
+        } catch (RuntimeException outsideRegion) {
+            String msg = outsideRegion.getMessage();
+            if (msg != null && msg.contains("chunk out of bound")) {
+                return false;
+            }
+            throw outsideRegion;
         }
     }
 
