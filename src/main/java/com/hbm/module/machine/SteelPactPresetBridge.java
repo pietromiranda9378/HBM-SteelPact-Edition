@@ -1,9 +1,12 @@
 package com.hbm.module.machine;
 
 import com.hbm.inventory.RecipesCommon.AStack;
-import com.hbm.inventory.RecipesCommon.TagStack;
+import com.hbm.inventory.RecipesCommon.ComparableStack;
+import com.hbm.inventory.RecipesCommon.TagIngredient;
+import com.hbm.inventory.recipes.SteelPactGunRecipeCatalog;
+import com.hbm.inventory.recipes.SteelPactVehicleRecipes;
 import com.hbm.inventory.recipes.loader.GenericRecipe;
-import dev.golem.core.Ids;
+import com.hbm.items.machine.ItemSteelPactBlueprint;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -11,38 +14,33 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.Identifier;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import org.jspecify.annotations.Nullable;
 
 /**
- * SteelPact Edition bridge allowing HBM's Assembly Machine to accept
- * {@code steelpact_tweaks:preset_blueprint} directly in template slot 1.
+ * SteelPact Edition bridge allowing HBM's Assembly Machine to accept native
+ * {@code hbm:steelpact_blueprint} (and legacy {@code steelpact_tweaks:preset_blueprint})
+ * directly in template slot 1.
  *
- * Uses safe reflection so HBM stays completely decoupled from steelpact_tweaks/tacz.
- * Automatically merges base-weapon cost + every attachment cost into a dynamic
- * {@link GenericRecipe} and outputs the ready-made configured weapon (with all
- * attachments + national designation/origin NBT intact).
+ * Uses safe reflection ONLY to construct the final TaCZ gun / SBW vehicle container
+ * ItemStack so HBM remains decoupled from TaCZ and SuperbWarfare.
+ *
+ * Also exposes public UI cost preview queries consumed by the Blueprint Box
+ * and "Editar Armamento" screens inside {@code steelpact_tweaks}.
  */
 public final class SteelPactPresetBridge {
 
     public static final String PRESET_RECIPE_NAME = "sp_preset";
-    private static final String PRESET_ITEM_ID = "steelpact_tweaks:preset_blueprint";
+    public static final String NATIVE_BLUEPRINT_ID = "hbm:steelpact_blueprint";
+    private static final String LEGACY_PRESET_ITEM_ID = "steelpact_tweaks:preset_blueprint";
 
     private static volatile boolean initialized;
     private static volatile boolean available;
     private static Method buildGunMethod;
-    private static Method getGunIdMethod;
-    private static Method getAttachmentsMethod;
-    private static Method isVehicleMethod;
-    private static Method getVehicleIdMethod;
     private static Method buildVehicleMethod;
-    private static Method createGunBlueprintMethod;
-    private static Method createVehicleBlueprintMethod;
     private static final Map<String, ItemStack> REQUIRED_BP_CACHE = new ConcurrentHashMap<>();
 
     private SteelPactPresetBridge() {
@@ -55,15 +53,7 @@ public final class SteelPactPresetBridge {
             try {
                 Class<?> cls = Class.forName("dev.steelpact.tweaks.armorer.PresetBlueprintItem");
                 buildGunMethod = cls.getMethod("buildGunFromBlueprint", ItemStack.class);
-                getGunIdMethod = cls.getMethod("getGunId", ItemStack.class);
-                getAttachmentsMethod = cls.getMethod("getAttachments", ItemStack.class);
-                isVehicleMethod = cls.getMethod("isVehicleBlueprint", ItemStack.class);
-                getVehicleIdMethod = cls.getMethod("getVehicleId", ItemStack.class);
                 buildVehicleMethod = cls.getMethod("buildVehicleContainerFromBlueprint", ItemStack.class);
-                createGunBlueprintMethod = cls.getMethod("createBlueprint",
-                        Identifier.class, String.class, String.class, String.class, Map.class, Item.class);
-                createVehicleBlueprintMethod = cls.getMethod("createVehicleBlueprint",
-                        Identifier.class, String.class, int.class, String.class, Item.class);
                 available = true;
             } catch (Throwable t) {
                 available = false;
@@ -79,8 +69,8 @@ public final class SteelPactPresetBridge {
     }
 
     /**
-     * Builds (and caches) the exact NBT {@code steelpact_tweaks:preset_blueprint}
-     * required for any {@code sp.gun.*} or {@code sp.veh.*} Assembly Machine recipe.
+     * Builds (and caches) the native {@code hbm:steelpact_blueprint} required for any
+     * {@code sp.gun.*} or {@code sp.veh.*} Assembly Machine recipe.
      * Used by JEI/REI/EMI via {@code JEIGenericRecipeHandler}.
      */
     public static @Nullable ItemStack createRequiredBlueprint(@Nullable GenericRecipe recipe) {
@@ -89,10 +79,7 @@ public final class SteelPactPresetBridge {
         if (cached != null) {
             return cached.isEmpty() ? null : cached.copy();
         }
-        ensureInit();
-        if (!available) return null;
-        Item bpItem = BuiltInRegistries.ITEM.getOptional(Ids.parse(PRESET_ITEM_ID)).orElse(null);
-        if (bpItem == null || recipe.outputItem == null || recipe.outputItem.length == 0) {
+        if (recipe.outputItem == null || recipe.outputItem.length == 0) {
             return null;
         }
         ItemStack out = recipe.outputItem[0];
@@ -102,22 +89,27 @@ public final class SteelPactPresetBridge {
         try {
             ItemStack bp = ItemStack.EMPTY;
             CompoundTag tag = out.getTag();
-            String baseName = out.getHoverName().getString();
+            String baseName = "";
+            try {
+                baseName = out.getHoverName().getString();
+            } catch (Throwable ignored) {
+                baseName = "";
+            }
             if (recipe.name.startsWith("sp.gun.")) {
                 String gunIdStr = tag.getString("GunId");
-                Identifier gunId = gunIdStr.isEmpty() ? null : Ids.parse(gunIdStr);
-                if (gunId != null) {
-                    bp = (ItemStack) createGunBlueprintMethod.invoke(null, gunId, baseName, "", "", null, bpItem);
+                if (!gunIdStr.isEmpty()) {
+                    String safeName = (baseName == null || baseName.isBlank()) ? gunIdStr : baseName;
+                    bp = ItemSteelPactBlueprint.createGunBlueprint(gunIdStr, safeName, "", "", null);
                 }
             } else if (recipe.name.startsWith("sp.veh.")) {
                 String vehIdStr = tag.getCompound("BlockEntityTag").getString("EntityType");
                 if (vehIdStr.isEmpty()) {
                     vehIdStr = tag.getCompound("BvpVehicle").getString("EntityType");
                 }
-                Identifier vehId = vehIdStr.isEmpty() ? null : Ids.parse(vehIdStr);
-                if (vehId != null) {
-                    int tier = com.hbm.inventory.recipes.SteelPactVehicleRecipes.classifyTier(vehIdStr);
-                    bp = (ItemStack) createVehicleBlueprintMethod.invoke(null, vehId, baseName, tier, "", bpItem);
+                if (!vehIdStr.isEmpty()) {
+                    String safeName = (baseName == null || baseName.isBlank()) ? vehIdStr : baseName;
+                    int tier = SteelPactVehicleRecipes.classifyTier(vehIdStr);
+                    bp = ItemSteelPactBlueprint.createVehicleBlueprint(vehIdStr, safeName, tier, "");
                 }
             }
             if (bp != null && !bp.isEmpty()) {
@@ -131,41 +123,44 @@ public final class SteelPactPresetBridge {
 
     /**
      * Enforces in the Assembly Machine that {@code sp.gun.*} and {@code sp.veh.*} recipes
-     * actually have their matching NBT {@code steelpact_tweaks:preset_blueprint} in slot 1.
+     * actually have their matching SteelPact blueprint NBT in slot 1 (accepts both native
+     * {@code hbm:steelpact_blueprint} and legacy {@code steelpact_tweaks:preset_blueprint}).
      */
     public static boolean matchesRequiredBlueprint(@Nullable GenericRecipe recipe, @Nullable ItemStack blueprint) {
         if (!requiresBlueprint(recipe)) return true;
         if (!isPresetBlueprint(blueprint)) return false;
-        ensureInit();
-        if (!available || recipe.outputItem == null || recipe.outputItem.length == 0) return false;
+        if (recipe.outputItem == null || recipe.outputItem.length == 0) return false;
         ItemStack out = recipe.outputItem[0];
         if (out == null || out.isEmpty() || !out.hasTag()) return false;
         try {
             CompoundTag outTag = out.getTag();
             if (recipe.name.startsWith("sp.gun.")) {
-                if (Boolean.TRUE.equals(isVehicleMethod.invoke(null, blueprint))) return false;
-                Object bpGunId = getGunIdMethod.invoke(null, blueprint);
+                if (ItemSteelPactBlueprint.isVehicleBlueprint(blueprint)) return false;
+                String bpGunId = ItemSteelPactBlueprint.getGunId(blueprint);
                 String expected = outTag.getString("GunId");
-                return bpGunId != null && !expected.isEmpty() && expected.equals(bpGunId.toString());
+                return !bpGunId.isEmpty() && !expected.isEmpty() && expected.equals(bpGunId);
             }
             if (recipe.name.startsWith("sp.veh.")) {
-                if (!Boolean.TRUE.equals(isVehicleMethod.invoke(null, blueprint))) return false;
-                Object bpVehId = getVehicleIdMethod.invoke(null, blueprint);
+                if (!ItemSteelPactBlueprint.isVehicleBlueprint(blueprint)) return false;
+                String bpVehId = ItemSteelPactBlueprint.getVehicleId(blueprint);
                 String expected = outTag.getCompound("BlockEntityTag").getString("EntityType");
                 if (expected.isEmpty()) {
                     expected = outTag.getCompound("BvpVehicle").getString("EntityType");
                 }
-                return bpVehId != null && !expected.isEmpty() && expected.equals(bpVehId.toString());
+                return !bpVehId.isEmpty() && !expected.isEmpty() && expected.equals(bpVehId);
             }
         } catch (Throwable ignored) {
         }
         return false;
     }
 
-    public static boolean isPresetBlueprint(ItemStack stack) {
+    public static boolean isPresetBlueprint(@Nullable ItemStack stack) {
         if (stack == null || stack.isEmpty()) return false;
+        if (stack.getItem() instanceof ItemSteelPactBlueprint) return true;
         var key = BuiltInRegistries.ITEM.getKey(stack.getItem());
-        return key != null && PRESET_ITEM_ID.equals(key.toString());
+        if (key == null) return false;
+        String id = key.toString();
+        return NATIVE_BLUEPRINT_ID.equals(id) || LEGACY_PRESET_ITEM_ID.equals(id);
     }
 
     public static @Nullable GenericRecipe buildRecipe(ItemStack blueprint) {
@@ -174,125 +169,31 @@ public final class SteelPactPresetBridge {
         if (!available) return null;
 
         try {
-            if (Boolean.TRUE.equals(isVehicleMethod.invoke(null, blueprint))) {
-                Object vehIdObj = getVehicleIdMethod.invoke(null, blueprint);
-                if (vehIdObj == null) return null;
+            if (ItemSteelPactBlueprint.isVehicleBlueprint(blueprint)) {
+                String vehId = ItemSteelPactBlueprint.getVehicleId(blueprint);
+                if (vehId.isEmpty()) return null;
                 ItemStack vehOut = (ItemStack) buildVehicleMethod.invoke(null, blueprint);
                 if (vehOut == null || vehOut.isEmpty()) return null;
-                GenericRecipe vr = com.hbm.inventory.recipes.SteelPactVehicleRecipes
-                        .buildVehicleRecipe(vehIdObj.toString(), vehOut.copy(), 0);
+                GenericRecipe vr = SteelPactVehicleRecipes.buildVehicleRecipe(vehId, vehOut.copy(), 0);
                 if (vr != null) {
                     vr.blueprintPools = null;
                 }
                 return vr;
             }
-            Object gunIdObj = getGunIdMethod.invoke(null, blueprint);
-            if (gunIdObj == null) return null;
+
+            String gunId = ItemSteelPactBlueprint.getGunId(blueprint);
+            if (gunId.isEmpty()) return null;
             ItemStack outputGun = (ItemStack) buildGunMethod.invoke(null, blueprint);
             if (outputGun == null || outputGun.isEmpty()) return null;
 
-            String gunPath = gunIdObj.toString().toLowerCase(java.util.Locale.ROOT);
-            Map<String, Integer> costs = new LinkedHashMap<>();
+            Map<String, String> rawAtts = ItemSteelPactBlueprint.getAttachmentsRaw(blueprint);
+            SteelPactGunRecipeCatalog.GunRecipeSpec baseSpec = SteelPactGunRecipeCatalog.getBaseGunSpec(gunId, null);
+            Map<String, Integer> costs = SteelPactGunRecipeCatalog.computeTotalCostMap(gunId, null, rawAtts);
+            List<AStack> inputs = SteelPactGunRecipeCatalog.toAStacks(costs);
 
-            // Base weapon cost (realistic industrial tiers)
-            if (gunPath.contains("pistol") || gunPath.contains("glock") || gunPath.contains("mp443")
-                    || gunPath.contains("1911") || gunPath.contains("92g") || gunPath.contains("deagle")
-                    || gunPath.contains("tt") || gunPath.contains("pm")) {
-                add(costs, "c:ingots/steel", 6);
-                add(costs, "c:ingots/polymer", 2);
-            } else if (gunPath.contains("rpg") || gunPath.contains("javelin") || gunPath.contains("igla")
-                    || gunPath.contains("stinger") || gunPath.contains("fim92") || gunPath.contains("fgm")) {
-                add(costs, "c:ingots/steel", 16);
-                add(costs, "c:ingots/titanium", 6);
-                add(costs, "c:ingots/polymer", 6);
-                add(costs, "hbm:circuit_advanced", 2);
-            } else if (gunPath.contains("rpk") || gunPath.contains("pkm") || gunPath.contains("m249")
-                    || gunPath.contains("m240") || gunPath.contains("m60") || gunPath.contains("mg")) {
-                add(costs, "c:ingots/steel", 22);
-                add(costs, "c:ingots/polymer", 8);
-                add(costs, "c:ingots/titanium", 4);
-                add(costs, "hbm:circuit_basic", 1);
-            } else if (gunPath.contains("awp") || gunPath.contains("awm") || gunPath.contains("m82")
-                    || gunPath.contains("bfg") || gunPath.contains("ak50") || gunPath.contains("m200")
-                    || gunPath.contains("sv98") || gunPath.contains("dvl") || gunPath.contains("sniper")) {
-                add(costs, "c:ingots/steel", 18);
-                add(costs, "c:ingots/titanium", 6);
-                add(costs, "c:ingots/polymer", 4);
-                add(costs, "hbm:circuit_basic", 2);
-            } else if (gunPath.contains("svd") || gunPath.contains("sks") || gunPath.contains("sr25")
-                    || gunPath.contains("mk14") || gunPath.contains("m110")) {
-                add(costs, "c:ingots/steel", 16);
-                add(costs, "c:ingots/polymer", 6);
-                add(costs, "c:ingots/titanium", 2);
-                add(costs, "hbm:circuit_basic", 1);
-            } else if (gunPath.contains("mp5") || gunPath.contains("mp7") || gunPath.contains("p90")
-                    || gunPath.contains("pp19") || gunPath.contains("ump") || gunPath.contains("vector")
-                    || gunPath.contains("m870") || gunPath.contains("spas") || gunPath.contains("saiga")
-                    || gunPath.contains("mp153")) {
-                add(costs, "c:ingots/steel", 10);
-                add(costs, "c:ingots/polymer", 4);
-                add(costs, "c:ingots/copper", 2);
-            } else {
-                // Standard rifle / carbine
-                add(costs, "c:ingots/steel", 14);
-                add(costs, "c:ingots/polymer", 6);
-                add(costs, "c:ingots/copper", 2);
-            }
-
-            // Sum per-attachment cost dynamically
-            int attCount = 0;
-            Object attMapObj = getAttachmentsMethod.invoke(null, blueprint);
-            if (attMapObj instanceof Map<?, ?> attMap) {
-                for (Map.Entry<?, ?> e : attMap.entrySet()) {
-                    if (e.getKey() == null || e.getValue() == null) continue;
-                    String slot = e.getKey().toString();
-                    attCount++;
-                    switch (slot) {
-                        case "SCOPE" -> {
-                            add(costs, "c:ingots/steel", 3);
-                            add(costs, "c:ingots/polymer", 2);
-                            add(costs, "hbm:circuit_basic", 1);
-                        }
-                        case "MUZZLE" -> {
-                            add(costs, "c:ingots/steel", 4);
-                            add(costs, "c:ingots/titanium", 2);
-                        }
-                        case "STOCK" -> {
-                            add(costs, "c:ingots/steel", 2);
-                            add(costs, "c:ingots/polymer", 2);
-                        }
-                        case "GRIP" -> add(costs, "c:ingots/polymer", 2);
-                        case "LASER" -> {
-                            add(costs, "c:ingots/polymer", 2);
-                            add(costs, "hbm:circuit_analog", 1);
-                        }
-                        case "EXTENDED_MAG" -> {
-                            add(costs, "c:ingots/steel", 4);
-                            add(costs, "c:ingots/polymer", 2);
-                        }
-                        default -> add(costs, "c:ingots/steel", 2);
-                    }
-                }
-            }
-
-            List<AStack> inputs = new ArrayList<>();
-            for (Map.Entry<String, Integer> e : costs.entrySet()) {
-                if (inputs.size() >= 12) break;
-                String key = e.getKey();
-                int count = e.getValue();
-                if (key.startsWith("hbm:")) {
-                    Item item = BuiltInRegistries.ITEM.getOptional(Ids.parse(key)).orElse(null);
-                    if (item != null) {
-                        inputs.add(new com.hbm.inventory.RecipesCommon.ComparableStack(item, count));
-                    }
-                } else {
-                    TagKey<Item> tag = TagKey.create(Registries.ITEM, Ids.parse(key));
-                    inputs.add(new TagStack(tag, count));
-                }
-            }
-
+            int attCount = rawAtts.size();
             GenericRecipe recipe = new GenericRecipe(PRESET_RECIPE_NAME);
-            recipe.setup(200 + attCount * 60, 150L);
+            recipe.setup(baseSpec.duration() + attCount * 60, baseSpec.power() + attCount * 15L);
             recipe.inputItems(inputs.toArray(new AStack[0]));
             recipe.outputItems(outputGun.copy());
             recipe.setIcon(outputGun.copy());
@@ -302,7 +203,61 @@ public final class SteelPactPresetBridge {
         }
     }
 
-    private static void add(Map<String, Integer> map, String key, int amount) {
-        map.merge(key, amount, Integer::sum);
+    // -------------------------------------------------------------------------
+    // Public UI cost query helpers (called via reflection by steelpact_tweaks)
+    // -------------------------------------------------------------------------
+
+    /** Total display material stacks for a gun + optional attachment map (slot -> attachmentId). */
+    public static List<ItemStack> getGunCostStacks(String gunId, @Nullable Map<String, String> attachments) {
+        return SteelPactGunRecipeCatalog.toDisplayStacks(
+                SteelPactGunRecipeCatalog.computeTotalCostMap(gunId, null, attachments));
+    }
+
+    /** Base display material stacks for a stock gun (no attachments). */
+    public static List<ItemStack> getGunBaseCostStacks(String gunId) {
+        return SteelPactGunRecipeCatalog.toDisplayStacks(
+                SteelPactGunRecipeCatalog.computeBaseCostMap(gunId, null));
+    }
+
+    /** Additional display material stacks added by the given attachment map (slot -> attachmentId). */
+    public static List<ItemStack> getAttachmentDeltaStacks(@Nullable Map<String, String> attachments) {
+        return SteelPactGunRecipeCatalog.toDisplayStacks(
+                SteelPactGunRecipeCatalog.computeAttachmentDeltaMap(attachments));
+    }
+
+    /** Total merged display material stacks for a vehicle recipe (e.g. 3x64 steel -> 192 ingot_steel). */
+    public static List<ItemStack> getVehicleCostStacks(String vehicleId) {
+        if (vehicleId == null || vehicleId.isBlank()) {
+            return List.of();
+        }
+        GenericRecipe vr = SteelPactVehicleRecipes.buildVehicleRecipe(vehicleId, ItemStack.EMPTY, 0);
+        if (vr == null || vr.inputItem == null || vr.inputItem.length == 0) {
+            return List.of();
+        }
+        Map<Item, Integer> merged = new LinkedHashMap<>();
+        for (AStack a : vr.inputItem) {
+            if (a == null || a.stacksize <= 0) continue;
+            Item item = Items.AIR;
+            if (a instanceof TagIngredient ti && ti.tag != null) {
+                item = SteelPactGunRecipeCatalog.resolveDisplayItem("#" + ti.tag.location());
+            } else if (a instanceof ComparableStack cs && cs.item != null) {
+                item = cs.item;
+            } else {
+                ItemStack disp = a.getDisplayStack();
+                if (disp != null && !disp.isEmpty()) {
+                    item = disp.getItem();
+                }
+            }
+            if (item != null && item != Items.AIR) {
+                merged.merge(item, a.stacksize, Integer::sum);
+            }
+        }
+        List<ItemStack> out = new ArrayList<>(merged.size());
+        for (Map.Entry<Item, Integer> e : merged.entrySet()) {
+            if (e.getValue() > 0) {
+                out.add(new ItemStack(e.getKey(), e.getValue()));
+            }
+        }
+        return out;
     }
 }

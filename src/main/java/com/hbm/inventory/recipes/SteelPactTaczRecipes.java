@@ -47,7 +47,41 @@ public final class SteelPactTaczRecipes {
             "cib:error"
     );
 
+    private static volatile boolean revisionResolved;
+    private static volatile Method getAllGunsMethod;
+    private static volatile Method getAllAmmoMethod;
+    private static volatile Method getAllAttsMethod;
+
     private SteelPactTaczRecipes() {
+    }
+
+    /** Fast revision hash of live TaCZ index sizes so AssemblyMachineRecipes rebuilds after late sync. */
+    public static long catalogRevision() {
+        if (!revisionResolved) {
+            synchronized (SteelPactTaczRecipes.class) {
+                if (!revisionResolved) {
+                    try {
+                        Class<?> api = Class.forName("com.tacz.guns.api.TimelessAPI");
+                        getAllGunsMethod = api.getMethod("getAllCommonGunIndex");
+                        getAllAmmoMethod = api.getMethod("getAllCommonAmmoIndex");
+                        getAllAttsMethod = api.getMethod("getAllCommonAttachmentIndex");
+                    } catch (Throwable ignored) {
+                        getAllGunsMethod = null;
+                        getAllAmmoMethod = null;
+                        getAllAttsMethod = null;
+                    }
+                    revisionResolved = true;
+                }
+            }
+        }
+        try {
+            int g = getAllGunsMethod != null ? ((Set<?>) getAllGunsMethod.invoke(null)).size() : 0;
+            int a = getAllAmmoMethod != null ? ((Set<?>) getAllAmmoMethod.invoke(null)).size() : 0;
+            int t = getAllAttsMethod != null ? ((Set<?>) getAllAttsMethod.invoke(null)).size() : 0;
+            return (g * 1009L + a) * 1009L + t;
+        } catch (Throwable ignored) {
+            return 0L;
+        }
     }
 
     @SuppressWarnings("unchecked")
@@ -80,6 +114,11 @@ public final class SteelPactTaczRecipes {
             Method isHiddenAtt = loadStaticPredicate("dev.steelpact.tweaks.AttachmentDebloatManager", "isHiddenAttachment");
 
             int order = 120_000;
+            int gunCount = 0;
+            int ammoCount = 0;
+            int attCount = 0;
+            int gunSkipped = 0;
+            Throwable firstError = null;
 
             // --- 1. Active TaCZ Guns ---
             Set<Map.Entry<?, ?>> guns = (Set<Map.Entry<?, ?>>) getAllGuns.invoke(null);
@@ -94,12 +133,20 @@ public final class SteelPactTaczRecipes {
                     Object b = gunCreate.invoke(null);
                     gunSetId.invoke(b, idObj);
                     ItemStack stack = (ItemStack) gunBuild.invoke(b);
-                    if (stack == null || stack.isEmpty()) continue;
+                    if (stack == null || stack.isEmpty()) {
+                        gunSkipped++;
+                        continue;
+                    }
 
                     String type = readGunType(entry.getValue());
                     GenericRecipe r = buildGunRecipe(idStr, type, stack, order++);
-                    if (r != null) out.add(r);
-                } catch (Throwable ignored) {
+                    if (r != null) {
+                        out.add(r);
+                        gunCount++;
+                    }
+                } catch (Throwable t) {
+                    gunSkipped++;
+                    if (firstError == null) firstError = t;
                 }
             }
 
@@ -127,7 +174,9 @@ public final class SteelPactTaczRecipes {
                             .setIcon(stack.copy());
                     r.order = order++;
                     out.add(r);
-                } catch (Throwable ignored) {
+                    ammoCount++;
+                } catch (Throwable t) {
+                    if (firstError == null) firstError = t;
                 }
             }
 
@@ -148,112 +197,34 @@ public final class SteelPactTaczRecipes {
                     if (stack == null || stack.isEmpty()) continue;
 
                     GenericRecipe r = buildAttachmentRecipe(idStr, attType, stack, order++);
-                    if (r != null) out.add(r);
-                } catch (Throwable ignored) {
+                    if (r != null) {
+                        out.add(r);
+                        attCount++;
+                    }
+                } catch (Throwable t) {
+                    if (firstError == null) firstError = t;
                 }
             }
-        } catch (Throwable ignored) {
-            // TaCZ not loaded or not yet indexed
+            com.hbm.Constants.LOG.info(
+                    "[HBM-SteelPact] Built {} TaCZ Assembly recipes (guns={}, skipped={}, ammo={}, attachments={})",
+                    out.size(), gunCount, gunSkipped, ammoCount, attCount);
+            if (firstError != null) {
+                com.hbm.Constants.LOG.warn("[HBM-SteelPact] First error while building TaCZ Assembly recipes: {}",
+                        firstError.toString());
+            }
+        } catch (Throwable t) {
+            com.hbm.Constants.LOG.warn("[HBM-SteelPact] TaCZ Assembly recipes unavailable: {}", t.toString());
         }
         return out;
     }
 
     private static GenericRecipe buildGunRecipe(String idStr, String type, ItemStack out, int order) {
-        String p = idStr.toLowerCase(Locale.ROOT);
-        String pool = null;
-        int duration = 300;
-        long power = 120L;
-        List<AStack> inputs = new ArrayList<>();
-
-        boolean isGuided = containsAny(p, "javelin", "igla", "stinger", "fim92", "fgm172", "fgm148", "kornet", "konkurs", "metis", "nlaw", "tow", "starstreak");
-        boolean isAntiMateriel = containsAny(p, "awp", "awm", "m82", "barrett", "bfg", "ak50", "m200", "cheytac", "ntw", "ptrs", "ptrd", "dvl", "t5000", "sv98", "ax50", "m95", "vssk", "m107");
-        boolean isModern = containsAny(p, "ak12", "ak15", "ak19", "mk18", "mcx", "spear", "mp7", "p90", "vector", "ash12", "ks23", "qbz191", "cz805", "bren2", "acr", "hk416", "hk417", "g28", "sa58", "scar", "mpx", "sig_", "rpk16", "m17", "m18");
-        boolean isSurplus = containsAny(p, "mosin", "m9130", "kar98", "k98", "lee", "enfield", "sks", "garand", "m1_", "m1903", "m1911", "tt33", "makarov", "pm", "ppsh", "mp40", "sten", "sterling", "thompson", "m3", "luger", "p38", "nagant", "tokarev", "db_", "m1897", "m870", "toz", "svt", "avt", "mg42", "dp28", "bren", "type99", "arisaka", "mp443", "92g");
-
-        if (isGuided) {
-            pool = POOL_T3_GUIDED;
-            duration = 600;
-            power = 250L;
-            inputs.add(tag("c:ingots/titanium", 16));
-            inputs.add(tag("c:ingots/polymer", 12));
-            inputs.add(hbm("hbm:circuit_advanced", 4));
-            inputs.add(hbm("hbm:circuit_controller", 2));
-        } else if (isAntiMateriel) {
-            pool = POOL_T3_AM;
-            duration = 520;
-            power = 200L;
-            inputs.add(tag("c:ingots/steel", 24));
-            inputs.add(tag("c:ingots/titanium", 12));
-            inputs.add(tag("c:ingots/tungsten", 6));
-            inputs.add(tag("c:ingots/polymer", 4));
-            inputs.add(hbm("hbm:circuit_basic", 2));
-        } else if ("rpg".equals(type) || containsAny(p, "rpg", "at4", "m72", "law", "m79", "gl40", "gp25", "m203", "m320", "panzer")) {
-            pool = POOL_T2_AT;
-            duration = 320;
-            power = 150L;
-            inputs.add(tag("c:ingots/steel", 14));
-            inputs.add(tag("c:ingots/tungsten", 4));
-            inputs.add(tag("c:ingots/polymer", 4));
-            inputs.add(hbm("hbm:circuit_analog", 1));
-        } else if ("pistol".equals(type) || ("shotgun".equals(type) && isSurplus)) {
-            pool = null; // T1 free
-            duration = 160;
-            power = 80L;
-            inputs.add(tag("c:ingots/steel", 6));
-            inputs.add(tag("c:ingots/copper", 2));
-        } else if (isSurplus) {
-            pool = null; // T1 free
-            duration = 200;
-            power = 100L;
-            inputs.add(tag("c:ingots/steel", 8));
-            inputs.add(tag("c:ingots/copper", 2));
-        } else if (isModern) {
-            pool = POOL_T3_MODERN;
-            duration = 420;
-            power = 180L;
-            inputs.add(tag("c:ingots/steel", 14));
-            inputs.add(tag("c:ingots/titanium", 8));
-            inputs.add(tag("c:ingots/polymer", 10));
-            inputs.add(hbm("hbm:circuit_basic", 2));
-        } else if ("mg".equals(type) || containsAny(p, "rpk", "pkm", "pkp", "m249", "m240", "m60", "negev", "mg3", "rpd")) {
-            pool = POOL_T2_LMG;
-            duration = 380;
-            power = 150L;
-            inputs.add(tag("c:ingots/steel", 20));
-            inputs.add(tag("c:ingots/polymer", 6));
-            inputs.add(tag("c:ingots/aluminium", 4));
-        } else if ("sniper".equals(type) || containsAny(p, "svd", "vss", "asval", "sr25", "mk14", "m110", "psl")) {
-            pool = POOL_T2_DMR;
-            duration = 360;
-            power = 150L;
-            inputs.add(tag("c:ingots/steel", 16));
-            inputs.add(tag("c:ingots/polymer", 6));
-            inputs.add(hbm("hbm:circuit_analog", 1));
-        } else if ("smg".equals(type) || "shotgun".equals(type)) {
-            pool = POOL_T2_SMG;
-            duration = 240;
-            power = 110L;
-            inputs.add(tag("c:ingots/steel", 10));
-            inputs.add(tag("c:ingots/polymer", 4));
-            inputs.add(tag("c:ingots/copper", 2));
-        } else if (containsAny(p, "ak", "vz", "saiga", "vpo", "galil", "rk", "type56", "val", "groza", "pp19", "an94", "rpk")) {
-            pool = POOL_T2_AK;
-            duration = 280;
-            power = 120L;
-            inputs.add(tag("c:ingots/steel", 12));
-            inputs.add(tag("c:ingots/polymer", 4));
-            inputs.add(tag("c:ingots/copper", 2));
-        } else {
-            pool = POOL_T2_NATO;
-            duration = 280;
-            power = 120L;
-            inputs.add(tag("c:ingots/steel", 10));
-            inputs.add(tag("c:ingots/aluminium", 6));
-            inputs.add(tag("c:ingots/polymer", 6));
-        }
+        SteelPactGunRecipeCatalog.GunRecipeSpec spec = SteelPactGunRecipeCatalog.getBaseGunSpec(idStr, type);
+        Map<String, Integer> costMap = SteelPactGunRecipeCatalog.computeBaseCostMap(idStr, type);
+        List<AStack> inputs = SteelPactGunRecipeCatalog.toAStacks(costMap);
 
         GenericRecipe r = new GenericRecipe("sp.gun." + sanitize(idStr))
-                .setup(duration, power)
+                .setup(spec.duration(), spec.power())
                 .inputItems(inputs.toArray(new AStack[0]))
                 .outputItems(out)
                 .setIcon(out.copy());
@@ -265,43 +236,17 @@ public final class SteelPactTaczRecipes {
     }
 
     private static GenericRecipe buildAttachmentRecipe(String idStr, String type, ItemStack out, int order) {
-        List<AStack> inputs = new ArrayList<>();
+        Map<String, Integer> costMap = SteelPactGunRecipeCatalog.getAttachmentCosts(type, idStr);
+        List<AStack> inputs = SteelPactGunRecipeCatalog.toAStacks(costMap);
         int duration = 120;
         long power = 80L;
-        switch (type) {
-            case "SCOPE" -> {
-                inputs.add(tag("c:ingots/steel", 3));
-                inputs.add(tag("c:ingots/polymer", 2));
-                inputs.add(hbm("hbm:circuit_basic", 1));
-                duration = 180;
-                power = 120L;
-            }
-            case "MUZZLE" -> {
-                inputs.add(tag("c:ingots/steel", 4));
-                inputs.add(tag("c:ingots/titanium", 2));
-                duration = 140;
-            }
-            case "STOCK" -> {
-                inputs.add(tag("c:ingots/steel", 2));
-                inputs.add(tag("c:ingots/polymer", 2));
-            }
-            case "GRIP" -> {
-                inputs.add(tag("c:ingots/polymer", 2));
-                inputs.add(tag("c:ingots/steel", 1));
-            }
-            case "LASER" -> {
-                inputs.add(tag("c:ingots/polymer", 2));
-                inputs.add(hbm("hbm:circuit_analog", 1));
-                duration = 160;
-            }
-            case "EXTENDED_MAG" -> {
-                inputs.add(tag("c:ingots/steel", 4));
-                inputs.add(tag("c:ingots/polymer", 2));
-            }
-            default -> {
-                inputs.add(tag("c:ingots/steel", 2));
-                inputs.add(tag("c:ingots/polymer", 1));
-            }
+        if ("SCOPE".equalsIgnoreCase(type)) {
+            duration = 180;
+            power = 120L;
+        } else if ("MUZZLE".equalsIgnoreCase(type)) {
+            duration = 140;
+        } else if ("LASER".equalsIgnoreCase(type)) {
+            duration = 160;
         }
         GenericRecipe r = new GenericRecipe("sp.att." + sanitize(idStr))
                 .setup(duration, power)

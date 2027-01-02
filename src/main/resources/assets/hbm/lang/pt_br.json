@@ -3249,6 +3249,7 @@
   "gui.recipe.atPressure": "a",
   "hbm.cyclotron.name": "Ciclotron",
   "item.hbm.blueprints": "Projetos",
+  "item.hbm.steelpact_blueprint": "Blueprint SteelPact",
   "item.hbm.blueprint_folder": "Livro de Projetos",
   "item.hbm.blueprint_folder_discover": "Livro de Projetos",
   "item.hbm.blueprint_folder_secret": "Livro de Projetos",

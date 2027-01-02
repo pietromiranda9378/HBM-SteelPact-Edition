@@ -83,6 +83,7 @@ public final class ModItemModels {
     private static final String[] SPRITE_ITEMS_0 = {
             "bedrock_ore_fragment_bismuth",
             "blueprints_528", "blueprints_discover", "blueprints_secret",
+            "blueprints_sp_aircraft", "blueprints_sp_gun_edited",
             "bolt"
     };
 

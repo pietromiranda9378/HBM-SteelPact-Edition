@@ -67,7 +67,37 @@ public final class SteelPactVehicleRecipes {
         "superbwarfare:yx_100"
     );
 
+    private static volatile boolean tierApiResolved;
+    private static volatile java.lang.reflect.Method resolveVehicleTierMethod;
+    private static volatile int lastSbwCount = -1;
+    private static volatile int lastBvpCount = -1;
+
     private SteelPactVehicleRecipes() {
+    }
+
+    /** Cheap revision hash so AssemblyMachineRecipes rebuilds after late SBW/BVP registration. */
+    public static long catalogRevision() {
+        int sbw = 0;
+        int bvp = 0;
+        try {
+            Class<?> evtCls = Class.forName("com.atsuishio.superbwarfare.api.event.RegisterContainersEvent");
+            Object val = evtCls.getField("CONTAINERS").get(null);
+            if (val instanceof List<?> rawList) {
+                sbw = rawList.size();
+            }
+        } catch (Throwable ignored) {
+        }
+        try {
+            Class<?> catCls = Class.forName("com.yourname.berts_vehicle_pack.init.BvpCreativeCatalog");
+            Object rawMap = catCls.getMethod("categories").invoke(null);
+            if (rawMap instanceof Map<?, ?> catMap) {
+                bvp = catMap.size();
+            }
+        } catch (Throwable ignored) {
+        }
+        lastSbwCount = sbw;
+        lastBvpCount = bvp;
+        return sbw * 1009L + bvp;
     }
 
     public static List<GenericRecipe> buildAll() {
@@ -175,11 +205,41 @@ public final class SteelPactVehicleRecipes {
 
     public static int classifyTier(String entityId) {
         if (entityId == null) return 2;
+        int spTier = lookupSteelPactVehicleTier(entityId);
+        if (spTier >= 1 && spTier <= 5) {
+            return spTier;
+        }
         String p = entityId.toLowerCase(Locale.ROOT);
         if (isAircraft(p)) return 4;
         if (isModernHeavy(p)) return 3;
         if (isLightOrTransport(p)) return 1;
         return 2;
+    }
+
+    private static int lookupSteelPactVehicleTier(String entityId) {
+        if (!tierApiResolved) {
+            synchronized (SteelPactVehicleRecipes.class) {
+                if (!tierApiResolved) {
+                    try {
+                        Class<?> cls = Class.forName("steelpact.common.stock.equipment.EquipmentManager");
+                        resolveVehicleTierMethod = cls.getMethod("resolveVehicleTier", String.class);
+                    } catch (Throwable ignored) {
+                        resolveVehicleTierMethod = null;
+                    }
+                    tierApiResolved = true;
+                }
+            }
+        }
+        java.lang.reflect.Method m = resolveVehicleTierMethod;
+        if (m == null) return 0;
+        try {
+            Object res = m.invoke(null, entityId);
+            if (res instanceof Integer i && i >= 1 && i <= 5) {
+                return i;
+            }
+        } catch (Throwable ignored) {
+        }
+        return 0;
     }
 
     public static GenericRecipe buildVehicleRecipe(String entityId, ItemStack output, int order) {
@@ -249,20 +309,26 @@ public final class SteelPactVehicleRecipes {
         return r;
     }
 
-    private static boolean isAircraft(String p) {
+    public static boolean isAircraft(String entityId) {
+        if (entityId == null || entityId.isBlank()) return false;
+        String p = entityId.toLowerCase(Locale.ROOT);
         return containsAny(p,
             "heli_", "plane_", "jet_", "aircraft", "chopper", "drone", "uav",
-            "f_14", "f14", "f_15", "f15", "f_16", "f16", "f_18", "f18", "f_22", "f22", "f_35", "f35",
-            "f_4", "f_5", "a_10", "a10", "av_8", "av8", "harrier", "tornado", "typhoon", "eurofighter",
-            "rafale", "gripen", "mirage", "su_25", "su25", "su_27", "su27", "su_30", "su30",
-            "su_33", "su33", "su_34", "su34", "su_35", "su35", "su_37", "su37", "su_57", "su57",
-            "mig_", "mig1", "mig2", "mig3", "j_10", "j_11", "j_16", "j_20", "jf_17", "jf17",
-            "ju_87", "bf_109", "fw_190", "spitfire", "mustang", "p_51", "p_47", "il_2", "yak_",
-            "b_17", "b_24", "b_25", "b_29", "b_52", "tu_95", "tu_160", "c_130", "ac_130",
-            "ah_1", "ah_6", "ah_64", "apache", "uh_1", "uh_60", "ch_47", "ch_53",
+            "f_14", "f14", "f_15", "f15", "f_16", "f16", "f_18", "f18", "fa_18", "f_22", "f22", "f_35", "f35",
+            "f_4", "f_5", "f_8", "f_10", "f_11", "f2h", "f3h", "f8f", "f9f", "f_ck_1",
+            "a_10", "a10", "a_4", "a_7", "av_8", "av8", "ea_", "harrier", "tornado", "typhoon", "eurofighter",
+            "rafale", "gripen", "saab", "mirage", "kfir", "alpha_jet", "hawk", "l_39", "buccaneer", "vulcan",
+            "su_9", "su_15", "su_17", "su_22", "su_24", "su_25", "su25", "su_27", "su27", "su_30", "su30",
+            "su_33", "su33", "su_34", "su34", "su_35", "su35", "su_37", "su37", "su_39", "su_57", "su57",
+            "mig_", "mig1", "mig2", "mig3", "j_2", "j_5", "j_7", "j_8", "j_10", "j_11", "j_15", "j_16", "j_20",
+            "jf_17", "jf17", "jh_7", "fc_1", "fc_31", "q_5", "h_6", "h_20", "hy_6", "y_8",
+            "ju_87", "bf_109", "fw_190", "spitfire", "mustang", "p_51", "p_47", "me_262", "ho_229", "meteor", "sabre", "g_91",
+            "il_", "yak_", "an_12", "b_1", "b_17", "b_21", "b_24", "b_25", "b_29", "b_47", "b_52",
+            "tu_", "c_130", "ac_130", "md_11", "757",
+            "ah_1", "ah_6", "ah_64", "apache", "uh_1", "uh_60", "ch_47", "ch_53", "cv_22", "rah_66", "mh_53", "mh_60", "md_500",
             "mi_4", "mi_6", "mi_8", "mi_17", "mi_24", "mi_26", "mi_28", "mi_35",
-            "ka_27", "ka_50", "ka_52", "z_9", "z_10", "z_11", "z_19", "z_20",
-            "gazelle", "bo_105", "nh90", "oh_1", "as350", "lch", "tiger_heli"
+            "ka_27", "ka_29", "ka_31", "ka_50", "ka_52", "ka_60", "z_8", "z_9", "z_10", "z_11", "z_19", "z_20",
+            "gazelle", "bo_105", "ec135", "aw101", "sa_330", "sa_342", "wildcat", "nh90", "oh_1", "as350", "lch", "tiger_heli", "tiger_hac", "tiger_uht"
         );
     }
 

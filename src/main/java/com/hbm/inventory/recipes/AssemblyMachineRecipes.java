@@ -56,8 +56,12 @@ public class AssemblyMachineRecipes extends DataGenericRecipes<GenericRecipe> {
     @Override
     protected long derivedInputRevision() {
         // Resolving a placed fluid's metadata may discover other declared exact resources.
+        // Also track TaCZ and SBW/BVP catalog sizes so late client/server sync triggers a rebuild.
         Fluids.resolveDeclaredResources();
-        return Fluids.catalogRevision();
+        long rev = Fluids.catalogRevision();
+        rev = rev * 31L + SteelPactTaczRecipes.catalogRevision();
+        rev = rev * 31L + SteelPactVehicleRecipes.catalogRevision();
+        return rev;
     }
 
     @Override

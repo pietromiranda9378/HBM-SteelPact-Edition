@@ -109,6 +109,7 @@ public final class HbmRecipeViewer implements ViewerPlugin {
     private HbmRecipeViewer() {}
 
     // Categories are created in categories() and reused in recipes() (each viewer calls both, in that order).
+    private static volatile Set<String> registeredSpAssemblyNames = Set.of();
     private static JEIGenericRecipeHandler assembly;
     private static JEIGenericRecipeHandler precisionAssembler;
     private static JEIGenericRecipeHandler chemplant;
@@ -420,7 +421,15 @@ public final class HbmRecipeViewer implements ViewerPlugin {
         ElectrolyserFluidRecipes.register();
         ElectrolyserMetalRecipes.register();
 
-         reg.add(HbmJeiRecipeTypes.ASSEMBLY_MACHINE, assembly.buildRecipes());
+        List<com.hbm.inventory.recipes.loader.GenericRecipe> assemblyList = assembly.buildRecipes();
+        Set<String> spNames = new java.util.HashSet<>();
+        for (com.hbm.inventory.recipes.loader.GenericRecipe r : assemblyList) {
+            if (r != null && r.getInternalName() != null && r.getInternalName().startsWith("sp.")) {
+                spNames.add(r.getInternalName());
+            }
+        }
+        registeredSpAssemblyNames = Set.copyOf(spNames);
+        reg.add(HbmJeiRecipeTypes.ASSEMBLY_MACHINE, assemblyList);
          reg.add(HbmJeiRecipeTypes.PRECISION_ASSEMBLER, precisionAssembler.buildRecipes());
         reg.add(HbmJeiRecipeTypes.CHEMICAL_PLANT, chemplant.buildRecipes());
         reg.add(HbmJeiRecipeTypes.MIXER, mixer.buildRecipes());
@@ -708,6 +717,23 @@ public final class HbmRecipeViewer implements ViewerPlugin {
                 .furnacePass(runtime.smeltingRecipes());
         runtime.addRecipes(HbmJeiRecipeTypes.ARC_FURNACE_SOLID, pass);
         Constants.LOG.info("[{}] arc furnace furnace pass: {} recipe(s)", runtime.viewer(), pass.size());
+
+        // Ensure SteelPact TaCZ/SBW/BVP Assembly recipes that became available after REI END reload are registered.
+        if (assembly != null) {
+            AssemblyMachineRecipes.INSTANCE.registerRecipes();
+            List<com.hbm.inventory.recipes.loader.GenericRecipe> lateSp = new ArrayList<>();
+            Set<String> already = registeredSpAssemblyNames;
+            for (com.hbm.inventory.recipes.loader.GenericRecipe r : assembly.buildRecipes()) {
+                String name = r != null ? r.getInternalName() : null;
+                if (name != null && name.startsWith("sp.") && !already.contains(name)) {
+                    lateSp.add(r);
+                }
+            }
+            if (!lateSp.isEmpty()) {
+                runtime.addRecipes(HbmJeiRecipeTypes.ASSEMBLY_MACHINE, lateSp);
+                Constants.LOG.info("[{}] late SteelPact Assembly pass: {} recipe(s)", runtime.viewer(), lateSp.size());
+            }
+        }
     }
 
     /** The category title, from the {@code hbm.<path>.name} lang key (the old title-key convention). */

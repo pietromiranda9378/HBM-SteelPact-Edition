@@ -72,6 +72,10 @@ public final class HbmViewerSubtypes {
         registerExternalSubtype(reg, "tacz:attachment", stack -> nbtString(stack, "AttachmentId"));
         registerExternalSubtype(reg, "superbwarfare:container", stack -> nestedNbtString(stack, "BlockEntityTag", "EntityType"));
         registerExternalSubtype(reg, "berts_vehicle_pack:vehicle", stack -> nestedNbtString(stack, "BvpVehicle", "EntityType"));
+        reg.interpreter(ModMachineItems.steelpact_blueprint.get(), stack -> {
+            String kind = nbtString(stack, "Kind");
+            return "vehicle".equals(kind) ? ("v:" + nbtString(stack, "VehicleId")) : ("g:" + nbtString(stack, "GunId"));
+        });
         registerExternalSubtype(reg, "steelpact_tweaks:preset_blueprint", stack -> {
             String kind = nbtString(stack, "Kind");
             return "vehicle".equals(kind) ? ("v:" + nbtString(stack, "VehicleId")) : ("g:" + nbtString(stack, "GunId"));

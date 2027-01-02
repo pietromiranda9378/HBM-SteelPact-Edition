@@ -12,6 +12,7 @@ import com.hbm.inventory.material.NTMMaterial.SmeltingBehavior;
 import com.hbm.items.machine.ItemBlades;
 import com.hbm.items.machine.ItemBlueprints;
 import com.hbm.items.machine.ItemBlueprintFolder;
+import com.hbm.items.machine.ItemSteelPactBlueprint;
 import com.hbm.items.machine.ItemBroken;
 import com.hbm.items.machine.ItemFELCrystal;
 import com.hbm.items.machine.ItemFELCrystal.EnumWavelengths;
@@ -72,6 +73,17 @@ public final class ModMachineItems {
             .icon(d -> d.models(Models.generated("hbm:items/blueprints"))
                     // hbm:model_state: the pool's prefix (ItemBlueprints.modelState), never stored
                     .definition(ItemModels.select("hbm:model_state").when("1", ItemModels.model("hbm:item/blueprints_discover")).when("2", ItemModels.model("hbm:item/blueprints_secret")).when("3", ItemModels.model("hbm:item/blueprints_528")).fallback(ItemModels.model("hbm:item/blueprints"))));
+
+    /** Native HBM blueprint carrying SteelPact weapon/vehicle NBT presets. */
+    public static final RegistryObject<ItemSteelPactBlueprint> steelpact_blueprint = REG.<ItemSteelPactBlueprint>item(
+            "steelpact_blueprint", ItemSteelPactBlueprint::new, p -> p.stacksTo(1))
+            .icon(d -> d.models(Models.generated("hbm:items/blueprints"))
+                    .definition(ItemModels.select("hbm:model_state")
+                            .when("1", ItemModels.model("hbm:item/blueprints"))
+                            .when("2", ItemModels.model("hbm:item/blueprints_secret"))
+                            .when("3", ItemModels.model("hbm:item/blueprints_sp_gun_edited"))
+                            .when("4", ItemModels.model("hbm:item/blueprints_sp_aircraft"))
+                            .fallback(ItemModels.model("hbm:item/blueprints"))));
     /**
      * The booklet which turns into a randomly selected blueprint on right-click: 1.7 metadata 0 ({@code blueprint_folder})
      * and 1 ({@code blueprint_folder_discover}), one item each as in ntm-next.
@@ -197,6 +209,7 @@ public final class ModMachineItems {
     static {
         ModTabs.addTo(HbmTab.TEMPLATES, blueprint_plate);
         ModTabs.addTo(HbmTab.TEMPLATES, blueprints);
+        ModTabs.addTo(HbmTab.TEMPLATES, steelpact_blueprint);
         ModTabs.addTo(HbmTab.TEMPLATES, blueprint_folder);
         ModTabs.addTo(HbmTab.TEMPLATES, blueprint_folder_discover); // 1.7 getSubItems: metadata 0 and 1
         ModTabs.addTo(HbmTab.CONTROL, laser_crystal_co2);

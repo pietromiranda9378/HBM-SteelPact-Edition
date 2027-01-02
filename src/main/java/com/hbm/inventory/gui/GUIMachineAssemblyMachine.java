@@ -70,7 +70,8 @@ public class GUIMachineAssemblyMachine extends CompatContainerScreen<ContainerMa
         // key off the inserted blueprint template (a recipe pool is configured) so the orange standby
         // light is actually visible, not just the rare 1-tick gap between auto-selected recipes.
         GenericRecipe recipe = te.assemblerModule.getRecipe();
-        boolean configured = recipe != null || ItemBlueprints.grabPool(te.getItem(1)) != null;
+        boolean configured = recipe != null || ItemBlueprints.grabPool(te.getItem(1)) != null
+                || com.hbm.module.machine.SteelPactPresetBridge.isPresetBlueprint(te.getItem(1));
         boolean powered = recipe != null ? te.power >= recipe.power : te.power > 0;
         boolean processing = te.didProcess;
 
